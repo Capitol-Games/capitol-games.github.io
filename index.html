@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Capitolio | Arquitectura, Historia y Poder Legislativo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navegación -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">EL CAPITOLIO</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#espacios">Espacios Clave</a>
+        <a href="#cronologia">Historia</a>
+        <a href="#visita">Planifica tu Visita</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="badge">Patrimonio Neoclásico • Sede Legislativa</span>
+      <h1>El Corazón de la Democracia y la Arquitectura Monumental</h1>
+      <p>Explora la historia, la imponente cúpula de hierro fundido y las cámaras donde se debate el futuro de la nación.</p>
+      <div class="hero-actions">
+        <a href="#espacios" class="btn btn-primary">Explorar el Edificio</a>
+        <a href="#cronologia" class="btn btn-outline">Línea del Tiempo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas rápidas -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-target="88">0</span><span class="stat-unit">m</span>
+        <p>Altura de la Cúpula</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="540">0</span><span class="stat-unit">+</span>
+        <p>Salas y Cámaras</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="1793">0</span>
+        <p>Primera Piedra</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-target="4000">0</span><span class="stat-unit">t</span>
+        <p>Peso de Hierro Fundido</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arquitectura -->
+  <section id="arquitectura" class="section">
+    <div class="container split-layout">
+      <div class="split-text">
+        <span class="section-tag">Diseño Neoclásico</span>
+        <h2>Inspiración Romana y Republicana</h2>
+        <p>El Capitolio fue concebido bajo los principios del estilo neoclásico estadounidense, evocando las antiguas repúblicas de Grecia y Roma como símbolo de estabilidad, ley y representación ciudadana.</p>
+        <ul class="feature-list">
+          <li><strong>La Gran Cúpula:</strong> Construida entre 1855 y 1866 en hierro fundido pintado de blanco para imitar el mármol.</li>
+          <li><strong>Columnatas Corintias:</strong> Más de 100 columnas exteriores que sostienen los frontones esculpidos.</li>
+          <li><strong>Estatua de la Libertad:</strong> Figura de bronce de 6 metros que corona el punto más alto del edificio.</li>
+        </ul>
+      </div>
+      <div class="split-card">
+        <div class="blueprint-box">
+          <h3>Ficha Técnica</h3>
+          <div class="spec-row"><span>Estilo:</span><strong>Neoclásico Federal</strong></div>
+          <div class="spec-row"><span>Longitud:</span><strong>229 metros</strong></div>
+          <div class="spec-row"><span>Anchura:</span><strong>107 metros</strong></div>
+          <div class="spec-row"><span>Materiales:</span><strong>Mármol, Arenisca y Hierro</strong></div>
+          <div class="spec-row"><span>Arquitecto inicial:</span><strong>William Thornton</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Explorador Interactivo de Espacios -->
+  <section id="espacios" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Recorrido Virtual</span>
+        <h2>Espacios Emblemáticos</h2>
+        <p>Selecciona un ala o cámara para conocer su función histórica y arquitectónica.</p>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs-buttons" role="tablist">
+          <button class="tab-btn active" data-tab="rotonda">La Rotonda</button>
+          <button class="tab-btn" data-tab="senado">Cámara del Senado</button>
+          <button class="tab-btn" data-tab="representantes">Cámara de Representantes</button>
+          <button class="tab-btn" data-tab="cripta">La Cripta</button>
+        </div>
+
+        <div class="tab-content-card" id="tabDisplay">
+          <!-- El contenido se actualiza dinámicamente vía JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cronología -->
+  <section id="cronologia" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Evolución Histórica</span>
+        <h2>Hitos en la Construcción</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1793</div>
+          <div class="timeline-body">
+            <h3>Colocación de la Primera Piedra</h3>
+            <p>George Washington preside la ceremonia ceremonial el 18 de septiembre en la colina Jenkins.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1814</div>
+          <div class="timeline-body">
+            <h3>Incendio y Reconstrucción</h3>
+            <p>Tras sufrir graves daños durante la Guerra de 1812, el arquitecto Benjamin Henry Latrobe lidera su restauración.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1863</div>
+          <div class="timeline-body">
+            <h3>Coronación de la Cúpula</h3>
+            <p>En plena Guerra Civil, se instala la Estatua de la Libertad en la cima como símbolo de unidad nacional.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2008</div>
+          <div class="timeline-body">
+            <h3>Centro de Visitantes Subterráneo</h3>
+            <p>Se inaugura una ampliación subterránea de 54,000 m² sin alterar la fachada histórica exterior.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulador / Reserva de Visita -->
+  <section id="visita" class="section section-accent">
+    <div class="container visit-grid">
+      <div>
+        <span class="section-tag">Acceso Público</span>
+        <h2>Planifica tu Recorrido Guiado</h2>
+        <p>Las visitas guiadas son gratuitas y recorren la Cripta, la Rotonda y el Salón Nacional de las Estatuas.</p>
+        <p class="schedule-note"><strong>Horario:</strong> Lunes a Sábado, de 8:30 a 16:30 h.</p>
+      </div>
+      <form class="visit-form" id="visitForm">
+        <h3>Solicitar Pase Informativo</h3>
+        <label>
+          Nombre completo
+          <input type="text" id="visitorName" required placeholder="Ej. Ana García" />
+        </label>
+        <label>
+          Fecha deseada
+          <input type="date" id="visitDate" required />
+        </label>
+        <label>
+          Número de visitantes
+          <select id="visitorCount">
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3-5">Grupo pequeño (3-5)</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Generar Pase Simulado</button>
+        <p class="form-feedback" id="formFeedback"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>EL CAPITOLIO</strong> — Proyecto web estático informativo.</p>
+      <p class="footer-sub">Desplegado en GitHub Pages • HTML5, CSS3 & Vanilla JS</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
