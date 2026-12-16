@@ -1,11 +1,5 @@
-/* =========================================================
-   VICTORIAS + TRIBUTOS · hoja de estilos propia
-   Organizada en capas. Tailwind v4 usa: theme, base, components, utilities.
-   Aquí añadimos "animaciones" y "movimiento-reducido" al final para que manden.
-   ========================================================= */
 @layer theme, base, components, utilities, animaciones, movimiento-reducido;
 
-/* ---------- BASE ---------- */
 @layer base {
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -34,10 +28,9 @@
   .skip-link:focus { top: 1rem; }
 }
 
-/* ---------- COMPONENTES ---------- */
 @layer components {
 
-  /* Botón MENÚ (la placa dorada del diseño) */
+  /* menu: igual que en styles.css */
   .menu-btn {
     position: relative;
     padding: .7rem 2.6rem .7rem 3rem;
@@ -77,13 +70,13 @@
     padding-left: 1.4rem;
   }
 
-  /* Hero */
+  /* hero */
   .hero__bg { will-change: transform; }
   .hero__fade { background: linear-gradient(to bottom, transparent, var(--color-sangre)); }
   .hero__cta { transition: color .2s; }
   .hero__cta:hover, .hero__cta:focus-visible { color: var(--color-oro-claro); }
 
-  /* Tributos: carril */
+  /* tributos: cada tarjeta ocupa 100vw y el carril (track) se mueve con gsap */
   .tributos__viewport { min-height: 0; }
   .tributos__track { width: max-content; }
 
@@ -106,7 +99,7 @@
     .tributo__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
   }
 
-  /* Retrato con marco dorado y esquina cortada (como en Figma) */
+  /* retrato: marco dorado con la esquina cortada, --cut cambia el tamaño del corte */
   .tributo__photo {
     --cut: 22%;
     position: relative;
@@ -183,7 +176,7 @@
   @media (min-width: 64rem) { .tributo__seal { margin-inline: 8rem 0; } }
   @media (max-width: 39.99rem) { .tributo__seal { display: none; } }
 
-  /* Progreso */
+  /* progreso: las rayitas de arriba, se pintan con la clase is-done */
   .progress li {
     width: clamp(1.75rem, 4vw, 4rem);
     height: 4px;
@@ -193,7 +186,7 @@
   }
   .progress li.is-done { background: var(--color-oro); }
 
-  /* Flechas */
+  /* flechas */
   .arrow-btn {
     display: grid;
     place-items: center;
@@ -213,7 +206,7 @@
   }
   .arrow-btn:disabled { opacity: .3; cursor: default; transform: none; background: transparent; }
 
-  /* Candado */
+  /* candado: cambia a is-open cuando llegas al ultimo tributo */
   .lock-badge {
     display: flex;
     align-items: center;
@@ -234,6 +227,7 @@
   .lock-badge.is-open { background: var(--color-oro); border-color: var(--color-oro-claro); }
   .lock-badge.is-open .lock-badge__tag { color: #fff; }
 
+  /* boton final */
   .btn-oro {
     padding: .9rem 1.8rem;
     background: var(--color-oro);
@@ -245,13 +239,12 @@
   .btn-oro:hover, .btn-oro:focus-visible { background: var(--color-oro-claro); color: var(--color-hollin); transform: translateY(-2px); }
 }
 
-/* ---------- ANIMACIONES PROPIAS (@keyframes) ---------- */
+/* animaciones hechas con @keyframes (flecha, candado, brasas) */
 @layer animaciones {
   .hero__arrow { animation: bajar 1.6s ease-in-out infinite; }
   .lock-badge:not(.is-open) .lock-badge__tag { animation: latido 2.2s ease-in-out infinite; }
   .lock-badge.is-open { animation: desbloqueo .6s ease both; }
 
-  /* Brasas que suben en la arena */
   .embers { pointer-events: none; }
   .embers span {
     position: absolute;
@@ -297,8 +290,7 @@
   }
 }
 
-/* ---------- MOVIMIENTO REDUCIDO ----------
-   Sin pin ni scroll horizontal: los tributos se apilan en vertical. */
+/* reducir movimiento: los tributos se ponen en vertical, sin pin */
 @layer movimiento-reducido {
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

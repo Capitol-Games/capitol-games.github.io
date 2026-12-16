@@ -1,18 +1,9 @@
-/* =========================================================
-   VICTORIAS + TRIBUTOS
-   - Lenis (scroll suave) sincronizado con ScrollTrigger
-   - Timeline de entrada del hero (SplitText)
-   - Sección TRIBUTOS fijada (pin) con scroll horizontal en scrub:
-     hasta que no pasan los 5 tributos no se puede seguir bajando.
-   - Animaciones al entrar en pantalla (toggleActions)
-   - Respeta prefers-reduced-motion
-   ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- 1. Lenis + ScrollTrigger ---------- */
+  // lenis: scroll suave conectado con scrolltrigger
   let lenis = null;
   if (!reduceMotion.matches) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
@@ -29,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  /* ---------- 2. Menú desplegable ---------- */
+  // menu: abrir/cerrar, se cierra con escape o clicando fuera
   const menuBtn = document.getElementById("menuBtn");
   const menuPanel = document.getElementById("menuPanel");
 
@@ -45,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!menuPanel.hidden && !e.target.closest("nav")) toggleMenu(false);
   });
 
-  // Enlaces internos con Lenis
   document.querySelectorAll("[data-lenis-link]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
@@ -54,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------- 3. Tributos: elementos ---------- */
+  // tributos: actualiza contador, rayitas, flechas y candado segun el tributo que se ve
   const section = document.getElementById("tributos");
   const track = document.getElementById("tribTrack");
   const cards = gsap.utils.toArray(".tributo");
@@ -88,13 +78,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   setActive(0);
 
-  /* ---------- 4. Animaciones (con matchMedia de GSAP) ---------- */
+  // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();
 
-  // ===== Con movimiento =====
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
-    // 4a. Timeline de entrada del hero
     const split = new SplitText(".hero__title", { type: "chars" });
     const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
     heroTl
@@ -104,14 +92,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .from(".hero__cta", { y: 20, opacity: 0, duration: 0.8 }, "-=0.5")
       .from(".menu-btn", { x: -30, opacity: 0, duration: 0.8 }, "<");
 
-    // 4b. Parallax del hero con scrub
     gsap.to(".hero__bg", {
       yPercent: 18,
       ease: "none",
       scrollTrigger: { trigger: "#victorias", start: "top top", end: "bottom top", scrub: true }
     });
 
-    // 4c. TRIBUTOS: pin + scroll horizontal en scrub
+    // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, y snap para que pare en cada tributo
     const getDistance = () => track.scrollWidth - window.innerWidth;
 
     const horizontal = gsap.to(track, {
@@ -136,8 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // 4d. Cada tributo se anima al entrar en pantalla (toggleActions).
-    //     El primero entra con el scroll vertical; el resto, dentro del carril (containerAnimation).
     const revealCard = (card) => gsap.timeline()
       .from(card.querySelector(".tributo__photo"), { x: -60, opacity: 0, duration: 0.8, ease: "power3.out" })
       .from(card.querySelector(".tributo__photo img"), { scale: 1.25, duration: 1.2, ease: "power3.out" }, 0)
@@ -150,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
         : { trigger: card, containerAnimation: horizontal, start: "left 70%", animation: tl, toggleActions: "play none none reverse" });
     });
 
-    // 4e. Flechas y teclado → saltan al tributo con Lenis
+    // flechas y teclado: llevan al tributo anterior/siguiente con lenis
     const st = ScrollTrigger.getById("tributos");
     const goTo = (i) => {
       const idx = gsap.utils.clamp(0, total - 1, i);
@@ -168,13 +153,11 @@ document.addEventListener("DOMContentLoaded", () => {
     nextBtn.addEventListener("click", onNext);
     window.addEventListener("keydown", onKey);
 
-    // 4f. Sección final
     gsap.from("#despues .reveal > *", {
       y: 40, opacity: 0, stagger: 0.15, duration: 0.8,
       scrollTrigger: { trigger: "#despues", start: "top 75%", toggleActions: "play none none reverse" }
     });
 
-    // Limpieza si cambia la preferencia
     return () => {
       split.revert();
       prevBtn.removeEventListener("click", onPrev);
@@ -183,12 +166,10 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 
-  // ===== Movimiento reducido: lista vertical, sin pin =====
   mm.add("(prefers-reduced-motion: reduce)", () => {
     setActive(total - 1);
     gsap.set(track, { x: 0 });
   });
 
-  // Recalcular cuando cargan las imágenes (cambian altura/ancho)
   window.addEventListener("load", () => ScrollTrigger.refresh());
 });
