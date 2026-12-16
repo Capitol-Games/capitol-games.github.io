@@ -3,231 +3,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPITOL TV | Red Oficial del Ministerio de Información de Panem</title>
+  <title>El Capitolio | Los Juegos del Hambre</title>
+  <meta name="description" content="Bienvenido al Capitolio: los Juegos del Hambre, el Presidente Snow, el mapa de Panem y los vencedores." />
+
+  <!-- Tipografías del diseño de Figma -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v4 (Play CDN) + sistema de diseño propio -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme static {
+      /* Colores con nombre propio (sacados de Figma) */
+      --color-sangre: #421a12;      /* fondo granate */
+      --color-sangre-oscura: #230d09;
+      --color-brasa: #5d2a1e;
+      --color-oro: #9a6c3c;
+      --color-oro-claro: #d8b27a;
+      --color-oro-palido: #f5e9bf;
+      --color-oro-viejo: #7b673d;
+      --color-ceniza: #f3ece4;
+      --color-hollin: #1b0b07;
+
+      /* Tipografías con nombre propio */
+      --font-capitolio: "Orbitron", system-ui, sans-serif;
+      --font-panem: "Montserrat", system-ui, sans-serif;
+      --font-boletin: "Inter", system-ui, sans-serif;
+    }
+  </style>
+
+  <!-- Hoja de estilos propia (capas + @keyframes) -->
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 </head>
-<body>
-  <!-- CAPA DE INTERFERENCIA / HACKEO DE LA REBELIÓN (DISTRITO 13) -->
-  <div class="hack-overlay" id="hackOverlay" aria-hidden="true">
-    <div class="scanlines"></div>
-    <div class="hack-modal">
-      <div class="hack-header">
-        <span class="blink-dot"></span>
-        <span>SEÑAL INTERCEPTADA // CANAL CLANDESTINO D-13 [BEETEE_PROTOCOL]</span>
-      </div>
 
-      <!-- Emblema SVG del Sinsajo Rebelde -->
-      <div class="mockingjay-emblem">
-        <svg viewBox="0 0 200 200" width="145" height="145" aria-label="Símbolo del Sinsajo">
-          <circle cx="100" cy="100" r="84" fill="none" stroke="#ff5500" stroke-width="5" stroke-dasharray="14 6" />
-          <circle cx="100" cy="100" r="74" fill="rgba(255, 85, 0, 0.12)" stroke="#ffb703" stroke-width="2" />
-          <line x1="42" y1="145" x2="158" y2="55" stroke="#ffb703" stroke-width="4" stroke-linecap="round" />
-          <polygon points="164,50 146,54 156,66" fill="#ffb703" />
-          <path d="M58,118 C75,92 92,72 128,62 C116,78 112,92 124,104 C105,103 95,112 88,128 C78,122 68,120 58,118 Z" fill="#ff6b00" />
-          <path d="M92,90 C78,68 62,56 42,54 C56,70 66,84 80,98 Z" fill="#ffb703" />
-        </svg>
-      </div>
+<body class="bg-sangre text-ceniza font-panem antialiased is-intro">
+  <a href="#juegos" class="skip-link">Saltar al contenido</a>
 
-      <h2 class="glitch-text">EL CAPITOLIO MIENTE</h2>
-      <p class="hack-msg" id="hackTypedText"></p>
-
-      <div class="hack-actions">
-        <button class="btn-rebel" id="stayRebelBtn">MANTENER SEÑAL REBELDE</button>
-        <button class="btn-restore" id="restoreCapitolBtn">Restaurar señal del Capitolio</button>
-      </div>
+  <!-- ============ PANTALLA DE INICIO (carga) ============ -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bienvenido al Capitolio">
+    <div class="intro__bg" aria-hidden="true">
+      <img src="img/home/capitolio.webp" alt="" />
     </div>
+    <p class="intro__words font-capitolio font-medium uppercase" aria-label="Bienvenido a el Capitolio">
+      <span class="intro__word texto-oro" style="--y: 39%">Bienvenido</span>
+      <span class="intro__word texto-oro" style="--y: 52%">A</span>
+      <span class="intro__word texto-oro" style="--y: 72%">El</span>
+      <span class="intro__word intro__word--final texto-oro" style="--y: 50%">Capitolio</span>
+    </p>
   </div>
 
-  <!-- Barra superior oficial -->
-  <div class="top-banner" id="topBanner">
-    <span class="live-pill" id="livePill">● EN DIRECTO</span>
-    <span id="bannerText">CAPITOL TV • TRANSMISIÓN OFICIAL DEL MINISTERIO DE INFORMACIÓN DE PANEM</span>
-  </div>
+  <!-- ============ NAVEGACIÓN ============ -->
+  <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
+    <nav class="relative flex items-start justify-between" aria-label="Navegación principal">
+      <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
+              aria-expanded="false" aria-controls="menuPanel">MENÚ</button>
 
-  <!-- Navegación -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo" id="brandLogo">CAPITOL <span>TV</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#capitolio">La Capital</a>
-        <a href="#mapa">Mapa de Panem</a>
-        <a href="#vencedores" id="navVictorsLink">Vencedores VIP</a>
-        <a href="#comunicado" id="navDecreeLink">Decreto Oficial</a>
-        <button class="signal-btn" id="triggerHackBtn" title="Pulsa o escribe SINSAJO">Señal: 99.8%</button>
-      </nav>
-    </div>
+      <ul id="menuPanel" class="menu-panel" hidden>
+        <li><a href="#inicio" class="menu-link" data-lenis-link>Inicio</a></li>
+        <li><a href="#juegos" class="menu-link" data-lenis-link>Los Juegos</a></li>
+        <li><a href="#presidente" class="menu-link" data-lenis-link>El Presidente</a></li>
+        <li><a href="#mapa" class="menu-link" data-lenis-link>Mapa de Panem</a></li>
+        <li><a href="#victorias" class="menu-link" data-lenis-link>Victorias</a></li>
+        <li><a href="victorias.html" class="menu-link">Archivo de vencedores →</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <!-- Portada -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge" id="heroBadge">BOLETÍN INFORMATIVO • PAZ Y PROSPERIDAD</span>
-        <h1 id="heroTitle">El Capitolio: Garantía de Orden en Todo Panem</h1>
-        <p id="heroDesc">Desde las Montañas Rocosas, el Presidente Coriolanus Snow y el Ministerio de Información velan por la armonía entre los doce distritos. Explora el mapa territorial y los perfiles de nuestros vencedores.</p>
-        <div class="hero-actions">
-          <a href="#mapa" class="btn btn-gold">Explorar Mapa de Distritos</a>
-          <a href="#vencedores" class="btn btn-outline" id="heroSecondaryBtn">Ver Vencedores</a>
-        </div>
+  <main>
+    <!-- ============ 1. HERO · CAPITOLIO ============ -->
+    <section id="inicio" class="hero relative grid h-svh place-items-center overflow-hidden bg-black" aria-label="El Capitolio">
+      <div class="hero__city absolute inset-0" aria-hidden="true">
+        <img src="img/home/capitolio.webp" alt="" class="h-full w-full object-cover" fetchpriority="high" />
       </div>
+      <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-sangre" aria-hidden="true"></div>
 
-      <div class="status-card">
-        <h3 id="statusCardTitle">Estado de la Red Nacional</h3>
-        <div class="data-row"><span>Emisora:</span><strong id="stationName">Capitol TV Central</strong></div>
-        <div class="data-row"><span>Sede:</span><strong id="hqLocation">Círculo de la Ciudad</strong></div>
-        <div class="data-row"><span>Estado de Distritos:</span><strong id="districtStatus">En calma y producción</strong></div>
-        <div class="data-row"><span>Distrito 13:</span><strong id="d13Status">Destruido (Inhabitable)</strong></div>
-        <div class="data-row"><span>Consigna:</span><strong id="mottoText">Panem hoy, mañana y siempre</strong></div>
-      </div>
-    </div>
-  </section>
+      <h1 class="sr-only">El Capitolio</h1>
 
-  <!-- Información del Capitolio -->
-  <section id="capitolio" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" id="capitolTag">Infraestructura Imperial</span>
-        <h2 id="capitolHeading">El Corazón de la Nación</h2>
-        <p id="capitolSub">Arquitectura monumental, vanguardia tecnológica y protección absoluta en las Montañas Rocosas.</p>
-      </div>
+      <!-- Emblema 3D (model-viewer) con pantalla de carga propia -->
+      <div class="hero__emblem relative z-10 aspect-square w-[min(78vw,44rem)]">
+        <model-viewer id="emblema3d" class="emblema3d"
+          src="models/emblema.glb"
+          alt="Emblema dorado del Capitolio girando en 3D"
+          auto-rotate auto-rotate-delay="0" rotation-per-second="28deg"
+          camera-orbit="0deg 90deg auto" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto"
+          disable-zoom disable-pan interaction-prompt="none"
+          environment-image="neutral" exposure="1.15" shadow-intensity="0"
+          loading="eager">
+          <div slot="progress-bar"></div>
+        </model-viewer>
 
-      <div class="cards-3" id="capitolCards">
-        <article class="info-card">
-          <h3>La Mansión Presidencial</h3>
-          <p>Centro ejecutivo desde donde se coordinan las políticas de suministro, seguridad interior y la organización anual de los Juegos del Hambre.</p>
-        </article>
-        <article class="info-card">
-          <h3>Avenida de los Tributos</h3>
-          <p>Bulevar ceremonial de mármol blanco donde millones de ciudadanos celebran la unidad de Panem durante la ceremonia de apertura.</p>
-        </article>
-        <article class="info-card">
-          <h3>Red Ferroviaria Central</h3>
-          <p>Conexión directa de alta velocidad entre los doce distritos productores y la capital para garantizar el abastecimiento continuo.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mapa Interactivo de Panem -->
-  <section id="mapa" class="section section-dark">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" id="mapTag">Monitor Territorial</span>
-        <h2 id="mapHeading">Mapa de los Distritos de Panem</h2>
-        <p id="mapSub">Pasa el ratón por encima de cada distrito para ver qué territorio es y cuál es su industria. (Cuidado con explorar el Distrito 12 o el área restringida...)</p>
-      </div>
-
-      <div class="map-layout">
-        <div class="map-wrapper">
-          <svg viewBox="0 0 800 520" class="panem-map" id="panemMap" role="img" aria-label="Mapa interactivo de Panem">
-            <rect width="800" height="520" fill="#090b12" rx="12" />
-            <g stroke="rgba(212,175,55,0.08)" stroke-width="1">
-              <line x1="0" y1="130" x2="800" y2="130" />
-              <line x1="0" y1="260" x2="800" y2="260" />
-              <line x1="0" y1="390" x2="800" y2="390" />
-              <line x1="200" y1="0" x2="200" y2="520" />
-              <line x1="400" y1="0" x2="400" y2="520" />
-              <line x1="600" y1="0" x2="600" y2="520" />
-            </g>
-
-            <!-- Distritos -->
-            <path class="region" data-id="d4" d="M 85,110 L 145,110 L 155,280 L 185,360 L 135,365 L 95,250 Z" />
-            <path class="region" data-id="d7" d="M 145,65 L 285,65 L 285,155 L 145,155 Z" />
-            <path class="region" data-id="d1" d="M 285,75 L 385,75 L 375,185 L 285,185 Z" />
-            <path class="region" data-id="d5" d="M 150,155 L 285,155 L 270,255 L 155,255 Z" />
-            <path class="region" data-id="d2" d="M 270,225 L 375,225 L 385,345 L 255,345 Z" />
-            <path class="region" data-id="d3" d="M 385,75 L 515,75 L 505,175 L 385,175 Z" />
-            <path class="region" data-id="d9" d="M 375,175 L 505,175 L 505,275 L 375,275 Z" />
-            <path class="region" data-id="d10" d="M 340,345 L 485,345 L 455,445 L 365,435 Z" />
-            <path class="region" data-id="d6" d="M 505,95 L 635,95 L 620,195 L 505,195 Z" />
-            <path class="region" data-id="d8" d="M 505,195 L 625,195 L 615,280 L 505,280 Z" />
-            <path class="region" data-id="d12" d="M 625,140 L 710,125 L 695,245 L 620,245 Z" />
-            <path class="region" data-id="d11" d="M 485,280 L 665,245 L 645,415 L 485,385 Z" />
-
-            <!-- Distrito 13 (Oculto / Noreste) -->
-            <path class="region d13-region" data-id="d13" d="M 635,55 L 745,55 L 735,125 L 635,125 Z" />
-
-            <!-- El Capitolio -->
-            <circle class="region capitol-node" data-id="capitolio" cx="315" cy="200" r="22" />
-
-            <!-- Etiquetas -->
-            <g class="map-labels" pointer-events="none">
-              <text x="122" y="235">D-4</text>
-              <text x="215" y="115">D-7</text>
-              <text x="332" y="130">D-1</text>
-              <text x="210" y="210">D-5</text>
-              <text x="320" y="295">D-2</text>
-              <text x="445" y="130">D-3</text>
-              <text x="440" y="230">D-9</text>
-              <text x="412" y="395">D-10</text>
-              <text x="565" y="150">D-6</text>
-              <text x="560" y="242">D-8</text>
-              <text x="662" y="195">D-12</text>
-              <text x="570" y="335">D-11</text>
-              <text x="690" y="95" id="d13MapLabel">D-13 [X]</text>
-              <text x="315" y="204" class="capitol-label">★</text>
-            </g>
+        <div id="emblemaLoader" class="mv-loader" role="status" aria-live="polite">
+          <svg class="mv-loader__ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" class="mv-loader__track" />
+            <circle cx="60" cy="60" r="52" class="mv-loader__bar" id="emblemaLoaderBar" />
           </svg>
+          <p class="mv-loader__text">Cargando emblema<br /><span id="emblemaLoaderPct" class="font-capitolio text-2xl">0%</span></p>
+        </div>
+      </div>
 
-          <!-- Tooltip al pasar el ratón -->
-          <div class="map-tooltip" id="mapTooltip"></div>
+    </section>
+
+    <!-- ============ 2. LOS JUEGOS + CUENTA ATRÁS ============ -->
+    <section id="juegos" class="juegos relative overflow-hidden px-6 pb-24 pt-20 sm:px-10 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
+      <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div class="reveal">
+          <p class="font-boletin text-sm font-light uppercase sm:text-lg">The Capitol presents</p>
+          <h2 id="juegosTitle" class="texto-oro mt-3 font-capitolio text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium uppercase leading-[1.15]">
+            <span class="whitespace-nowrap">The Hunger</span><br />Games
+          </h2>
+          <a href="#presidente" data-lenis-link class="btn-capitolio mt-10">Conoce los juegos</a>
         </div>
 
-        <!-- Panel lateral informativo -->
-        <aside class="region-detail-panel">
-          <span class="detail-badge" id="detailBadge">SEDE CENTRAL</span>
-          <h3 id="detailTitle">El Capitolio</h3>
-          <p class="detail-industry" id="detailIndustry">Industria: Gobierno, Finanzas y Espectáculo</p>
-          <p class="detail-desc" id="detailDesc">
-            Pasa el ratón por encima de cualquier distrito del mapa para consultar su producción oficial y estado de seguridad.
-          </p>
-          <div class="detail-meta">
-            <div><span>Nivel de vida:</span> <strong id="detailWealth">Opulencia</strong></div>
-            <div><span>Estado actual:</span> <strong id="detailLoyalty">Control total</strong></div>
+        <div class="reveal">
+          <p class="mb-3 text-xs uppercase tracking-[0.2em] text-oro-claro sm:text-sm">Próxima cosecha en</p>
+          <div class="countdown" role="timer" aria-live="off" aria-label="Cuenta atrás para la próxima cosecha">
+            <div><span class="texto-oro" id="cdDays">000</span><small>Días</small></div>
+            <b class="texto-oro" aria-hidden="true">:</b>
+            <div><span class="texto-oro" id="cdHours">00</span><small>Horas</small></div>
+            <b class="texto-oro" aria-hidden="true">:</b>
+            <div><span class="texto-oro" id="cdMinutes">00</span><small>Minutos</small></div>
+            <b class="texto-oro" aria-hidden="true">:</b>
+            <div><span class="texto-oro" id="cdSeconds">00</span><small>Segundos</small></div>
           </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección Vencedores / Archivos Filtrados -->
-  <section id="vencedores" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" id="victorsTag">Orgullo de Panem</span>
-        <h2 id="victorsHeading">Vencedores Destacados de los Juegos</h2>
-        <p id="victorsSub">Celebridades amadas por todo el Capitolio y ejemplos de superación en la Arena.</p>
+        </div>
       </div>
 
-      <div class="cards-3" id="victorsGrid">
-        <!-- Renderizado dinámicamente por JS según modo Capitolio o Rebelión -->
-      </div>
-    </div>
-  </section>
+      <!-- Escenas flotantes (parallax) -->
+      <ul class="escenas relative mt-20 h-[22rem] sm:h-[26rem] lg:h-[24rem]" aria-label="Escenas de los Juegos">
+        <li class="escena left-[0%]  top-[20%]" data-speed="-60"><img src="img/home/escena-1.webp" alt="Tributo caminando entre las ruinas de la arena" loading="lazy" /></li>
+        <li class="escena left-[28%] top-[50%]" data-speed="40"><img src="img/home/escena-2.webp" alt="El Presidente Snow saludando desde su atril" loading="lazy" /></li>
+        <li class="escena left-[54%] top-[0%]"  data-speed="-90"><img src="img/home/escena-3.webp" alt="Katniss y Peeta en el bosque" loading="lazy" /></li>
+        <li class="escena left-[80%] top-[30%]" data-speed="70"><img src="img/home/escena-4.webp" alt="Un vencedor en plena arena" loading="lazy" /></li>
+      </ul>
+    </section>
 
-  <!-- Comunicado Presidencial / Mensaje Rebelde -->
-  <section id="comunicado" class="section section-alt">
-    <div class="container decree-box">
-      <span class="section-tag" id="decreeTag">Ministerio de Información</span>
-      <h2 id="decreeTitle">Comunicado Oficial del Presidente Snow</h2>
-      <p id="decreeText">
-        "Ciudadanos de Panem: gracias al sacrificio y la cooperación de nuestros doce distritos, la paz prevalece. Recordad que el orden nos protege del caos de los Días Oscuros. Cualquier difusión de símbolos subversivos será sancionada con todo el peso de la ley."
+    <!-- ============ 3. EL PRESIDENTE ============ -->
+    <section id="presidente" class="presidente px-6 py-24 sm:px-10 lg:py-32" aria-labelledby="presidenteTitle">
+      <h2 id="presidenteTitle" class="sr-only">El Presidente Coriolanus Snow</h2>
+      <figure class="presidente__figure mx-auto max-w-5xl">
+        <img src="img/home/snow.webp" alt="El Presidente Snow sentado en su despacho bajo el águila dorada del Capitolio" loading="lazy" class="w-full" />
+        <figcaption class="mt-6 text-center text-sm font-light uppercase tracking-[0.2em] text-oro-claro sm:text-base">
+          Presidente Coriolanus Snow · Panem hoy, mañana y siempre
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 4. MAPA DE PANEM ============ -->
+    <section id="mapa" class="mapa relative overflow-hidden bg-hollin" aria-labelledby="mapaTitle">
+      <h2 id="mapaTitle" class="sr-only">Mapa de los distritos de Panem</h2>
+      <img src="img/home/mapa.webp" alt="Mapa de Panem con los 13 distritos y el Capitolio en el centro" loading="lazy" class="mapa__img w-full" />
+    </section>
+
+    <!-- ============ 5. LEMA (fijado + scrub) ============ -->
+    <section id="lema" class="lema grid h-svh place-items-center px-6" aria-label="Lema de Panem">
+      <p class="lema__text texto-oro text-center font-capitolio text-[clamp(3rem,9.5vw,8.5rem)] font-medium leading-[1.15]">
+        One Panem<br />One Future
       </p>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <p id="footerText"><strong>CAPITOL TV</strong> • Red Oficial de Panem • Todos los derechos reservados al Capitolio</p>
-      <p class="footer-hint" id="footerHint">Consejo: Prueba a pasar el cursor sobre el Distrito 12 o 13, o escribe <strong>SINSAJO</strong> en tu teclado.</p>
-    </div>
+    <!-- ============ 6. VICTORIAS (entrada al archivo) ============ -->
+    <section id="victorias" class="victorias relative grid min-h-svh place-items-center overflow-hidden" aria-labelledby="victoriasTitle">
+      <div class="victorias__bg absolute inset-0" aria-hidden="true">
+        <img src="img/victorias/arena.webp" alt="" loading="lazy" class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-brasa/25" aria-hidden="true"></div>
+      <div class="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-sangre to-transparent" aria-hidden="true"></div>
+      <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-sangre to-transparent" aria-hidden="true"></div>
+
+      <div class="relative z-10 px-4 text-center">
+        <h2 id="victoriasTitle" class="victorias__title font-capitolio font-semibold uppercase leading-none text-[clamp(3rem,11vw,8.5rem)] tracking-[0.14em]">Victorias</h2>
+        <p class="mt-6 text-sm font-medium uppercase sm:text-lg lg:text-xl">Los Juegos del Hambre · Archivo oficial de distritos</p>
+        <a href="victorias.html" class="btn-capitolio mt-12">Ver a los vencedores</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
+    <p>Que la suerte esté siempre de vuestra parte</p>
   </footer>
 
+  <!-- GSAP + ScrollTrigger + SplitText, y Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>
