@@ -6,17 +6,14 @@
   <title>El Capitolio | Los Juegos del Hambre</title>
   <meta name="description" content="Bienvenido al Capitolio: los Juegos del Hambre, el Presidente Snow, el mapa de Panem y los vencedores." />
 
-  <!-- Tipografías del diseño de Figma -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS v4 (Play CDN) + sistema de diseño propio -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme static {
-      /* Colores con nombre propio (sacados de Figma) */
-      --color-sangre: #421a12;      /* fondo granate */
+      --color-sangre: #421a12;
       --color-sangre-oscura: #230d09;
       --color-brasa: #5d2a1e;
       --color-oro: #9a6c3c;
@@ -26,21 +23,19 @@
       --color-ceniza: #f3ece4;
       --color-hollin: #1b0b07;
 
-      /* Tipografías con nombre propio */
       --font-capitolio: "Orbitron", system-ui, sans-serif;
       --font-panem: "Montserrat", system-ui, sans-serif;
       --font-boletin: "Inter", system-ui, sans-serif;
     }
   </style>
 
-  <!-- Hoja de estilos propia (capas + @keyframes) -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
 <body class="bg-sangre text-ceniza font-panem antialiased is-intro">
   <a href="#juegos" class="skip-link">Saltar al contenido</a>
 
-  <!-- ============ PANTALLA DE INICIO (carga) ============ -->
+  <!-- intro: pantalla de carga con BIENVENIDO A EL CAPITOLIO (se quita sola desde script.js) -->
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bienvenido al Capitolio">
     <div class="intro__bg" aria-hidden="true">
       <img src="img/home/capitolio.webp" alt="" />
@@ -53,7 +48,7 @@
     </p>
   </div>
 
-  <!-- ============ NAVEGACIÓN ============ -->
+  <!-- menu: boton dorado que abre el desplegable, los enlaces con data-lenis-link hacen scroll suave -->
   <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
     <nav class="relative flex items-start justify-between" aria-label="Navegación principal">
       <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
@@ -71,7 +66,7 @@
   </header>
 
   <main>
-    <!-- ============ 1. HERO · CAPITOLIO ============ -->
+    <!-- hero: fondo del capitolio + emblema 3d girando (models/emblema.glb) -->
     <section id="inicio" class="hero relative grid h-svh place-items-center overflow-hidden bg-black" aria-label="El Capitolio">
       <div class="hero__city absolute inset-0" aria-hidden="true">
         <img src="img/home/capitolio.webp" alt="" class="h-full w-full object-cover" fetchpriority="high" />
@@ -80,7 +75,6 @@
 
       <h1 class="sr-only">El Capitolio</h1>
 
-      <!-- Emblema 3D (model-viewer) con pantalla de carga propia -->
       <div class="hero__emblem relative z-10 aspect-square w-[min(78vw,44rem)]">
         <model-viewer id="emblema3d" class="emblema3d"
           src="models/emblema.glb"
@@ -104,7 +98,7 @@
 
     </section>
 
-    <!-- ============ 2. LOS JUEGOS + CUENTA ATRÁS ============ -->
+    <!-- juegos: titulo + cuenta atras para la cosecha -->
     <section id="juegos" class="juegos relative overflow-hidden px-6 pb-24 pt-20 sm:px-10 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
       <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div class="reveal">
@@ -129,7 +123,7 @@
         </div>
       </div>
 
-      <!-- Escenas flotantes (parallax) -->
+      <!-- escenas: fotos flotando, data-speed es lo que se mueven con el scroll (negativo sube, positivo baja) -->
       <ul class="escenas relative mt-20 h-[22rem] sm:h-[26rem] lg:h-[24rem]" aria-label="Escenas de los Juegos">
         <li class="escena left-[0%]  top-[20%]" data-speed="-60"><img src="img/home/escena-1.webp" alt="Tributo caminando entre las ruinas de la arena" loading="lazy" /></li>
         <li class="escena left-[28%] top-[50%]" data-speed="40"><img src="img/home/escena-2.webp" alt="El Presidente Snow saludando desde su atril" loading="lazy" /></li>
@@ -138,7 +132,7 @@
       </ul>
     </section>
 
-    <!-- ============ 3. EL PRESIDENTE ============ -->
+    <!-- presidente: la foto se va abriendo al hacer scroll -->
     <section id="presidente" class="presidente px-6 py-24 sm:px-10 lg:py-32" aria-labelledby="presidenteTitle">
       <h2 id="presidenteTitle" class="sr-only">El Presidente Coriolanus Snow</h2>
       <figure class="presidente__figure mx-auto max-w-5xl">
@@ -149,20 +143,20 @@
       </figure>
     </section>
 
-    <!-- ============ 4. MAPA DE PANEM ============ -->
+    <!-- mapa de panem -->
     <section id="mapa" class="mapa relative overflow-hidden bg-hollin" aria-labelledby="mapaTitle">
       <h2 id="mapaTitle" class="sr-only">Mapa de los distritos de Panem</h2>
       <img src="img/home/mapa.webp" alt="Mapa de Panem con los 13 distritos y el Capitolio en el centro" loading="lazy" class="mapa__img w-full" />
     </section>
 
-    <!-- ============ 5. LEMA (fijado + scrub) ============ -->
+    <!-- lema: se queda fijo (pin) y las palabras se van encendiendo -->
     <section id="lema" class="lema grid h-svh place-items-center px-6" aria-label="Lema de Panem">
       <p class="lema__text texto-oro text-center font-capitolio text-[clamp(3rem,9.5vw,8.5rem)] font-medium leading-[1.15]">
         One Panem<br />One Future
       </p>
     </section>
 
-    <!-- ============ 6. VICTORIAS (entrada al archivo) ============ -->
+    <!-- victorias: entrada a victorias.html -->
     <section id="victorias" class="victorias relative grid min-h-svh place-items-center overflow-hidden" aria-labelledby="victoriasTitle">
       <div class="victorias__bg absolute inset-0" aria-hidden="true">
         <img src="img/victorias/arena.webp" alt="" loading="lazy" class="h-full w-full object-cover" />
@@ -179,11 +173,12 @@
     </section>
   </main>
 
+  <!-- footer -->
   <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
     <p>Que la suerte esté siempre de vuestra parte</p>
   </footer>
 
-  <!-- GSAP + ScrollTrigger + SplitText, y Lenis -->
+  <!-- librerias: gsap, scrolltrigger, splittext, lenis y model-viewer -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>

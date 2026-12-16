@@ -1,13 +1,10 @@
-# macOS: archivos ocultos que crea el Finder en cada carpeta
 .DS_Store
 .AppleDouble
 .LSOverride
 ._*
 
-# Windows
 Thumbs.db
 desktop.ini
 
-# Dependencias y temporales
 node_modules/
 *.log

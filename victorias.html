@@ -6,37 +6,32 @@
   <title>Victorias | Los Juegos del Hambre · Archivo oficial de distritos</title>
   <meta name="description" content="Archivo de vencedores de Los Juegos del Hambre: Beetee, Mags, Katniss, Peeta y Haymitch." />
 
-  <!-- Tipografías del diseño de Figma -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS v4 (Play CDN) + sistema de diseño propio -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme static {
-      /* Colores con nombre propio (sacados de Figma) */
-      --color-sangre: #411a12;      /* fondo granate de Tributos */
-      --color-brasa: #5d2a1e;       /* velo cálido sobre la arena */
-      --color-oro: #9a6c3c;         /* marcos y laureles */
-      --color-oro-claro: #d8b27a;   /* hover / focus */
-      --color-ceniza: #f3ece4;      /* texto */
-      --color-hollin: #1b0b07;      /* sombras */
+      --color-sangre: #411a12;
+      --color-brasa: #5d2a1e;
+      --color-oro: #9a6c3c;
+      --color-oro-claro: #d8b27a;
+      --color-ceniza: #f3ece4;
+      --color-hollin: #1b0b07;
 
-      /* Tipografías con nombre propio */
       --font-capitolio: "Orbitron", system-ui, sans-serif;
       --font-panem: "Montserrat", system-ui, sans-serif;
     }
   </style>
 
-  <!-- Hoja de estilos propia (capas + @keyframes) -->
   <link rel="stylesheet" href="css/victorias.css" />
 </head>
 
 <body class="bg-sangre text-ceniza font-panem antialiased">
   <a href="#tributos" class="skip-link">Saltar a los tributos</a>
 
-  <!-- ============ NAVEGACIÓN ============ -->
+  <!-- menu: igual que en el index -->
   <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
     <nav class="relative flex items-start justify-between" aria-label="Navegación principal">
       <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
@@ -54,7 +49,7 @@
   </header>
 
   <main>
-    <!-- ============ HERO · VICTORIAS ============ -->
+    <!-- hero: portada de victorias con brasas animadas -->
     <section id="victorias" class="hero relative grid min-h-svh place-items-center overflow-hidden" aria-labelledby="victoriasTitle">
       <div class="hero__bg absolute inset-0" aria-hidden="true">
         <img src="img/victorias/arena.webp" alt="" class="h-full w-full object-cover" />
@@ -80,11 +75,10 @@
       </a>
     </section>
 
-    <!-- ============ TRIBUTOS · SCROLL HORIZONTAL FIJADO ============ -->
+    <!-- tributos: la seccion se queda fija y los 5 pasan en horizontal, hasta el ultimo no se puede seguir bajando -->
     <section id="tributos" class="tributos relative bg-sangre" aria-labelledby="tributosTitle">
       <div class="tributos__pin flex min-h-svh flex-col">
 
-        <!-- Cabecera: título, contador y progreso -->
         <div class="flex flex-wrap items-end justify-between gap-4 px-4 pt-24 sm:px-8 sm:pt-28 lg:px-16">
           <div>
             <h2 id="tributosTitle" class="font-capitolio text-3xl font-semibold uppercase tracking-[0.14em] sm:text-4xl lg:text-5xl">Tributos</h2>
@@ -102,8 +96,8 @@
           </div>
         </div>
 
-        <!-- Carril horizontal -->
         <div class="tributos__viewport relative flex-1 overflow-hidden">
+          <!-- tarjetas: para añadir un tributo se copia un <li class="tributo"> entero, el contador se actualiza solo -->
           <ol id="tribTrack" class="tributos__track flex h-full" aria-label="Lista de vencedores">
 
             <li class="tributo" data-name="Beetee Latier">
@@ -203,7 +197,6 @@
           </ol>
         </div>
 
-        <!-- Pie: flechas + candado -->
         <div class="flex flex-wrap items-center justify-between gap-4 px-4 pb-6 sm:px-8 lg:px-16 lg:pb-8">
           <div class="flex gap-3">
             <button id="prevBtn" class="arrow-btn" aria-label="Tributo anterior">←</button>
@@ -217,7 +210,7 @@
       </div>
     </section>
 
-    <!-- ============ DESPUÉS DE LOS TRIBUTOS ============ -->
+    <!-- final: lo que aparece al desbloquear -->
     <section id="despues" class="grid min-h-[70svh] place-items-center bg-hollin px-4 text-center">
       <div class="reveal">
         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oro-claro sm:text-sm">Archivo completado</p>
@@ -227,7 +220,7 @@
     </section>
   </main>
 
-  <!-- GSAP + ScrollTrigger + SplitText, y Lenis -->
+  <!-- librerias: gsap, scrolltrigger, splittext y lenis -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>

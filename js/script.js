@@ -1,18 +1,9 @@
-/* =========================================================
-   EL CAPITOLIO · home
-   - Lenis (scroll suave) sincronizado con ScrollTrigger
-   - Timeline de entrada del hero
-   - Parallax con scrub, lema fijado (pin + scrub)
-   - Animaciones al entrar en pantalla (toggleActions)
-   - Cuenta atrás en JavaScript nativo
-   - Respeta prefers-reduced-motion
-   ========================================================= */
 document.addEventListener("DOMContentLoaded", () => {
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  /* ---------- 1. Lenis + ScrollTrigger ---------- */
+  // lenis: scroll suave conectado con scrolltrigger
   let lenis = null;
   if (!reduceMotion.matches) {
     lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
@@ -26,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else document.querySelector(target).scrollIntoView();
   };
 
-  /* ---------- 1b. Pantalla de inicio: BIENVENIDO · A · EL · CAPITOLIO ---------- */
+  // intro: las palabras cruzan de izq a der, y cuando acaban Y ha cargado la web se quita
   const intro = document.getElementById("intro");
   let resolveIntro;
   const introDone = new Promise((r) => (resolveIntro = r));
@@ -39,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     intro.dataset.closing = "1";
     document.body.classList.remove("is-intro");
     if (lenis) lenis.start();
-    resolveIntro(); // el emblema 3D aparece mientras la intro se desvanece
+    resolveIntro();
     const finish = () => { intro.remove(); ScrollTrigger.refresh(); };
     if (reduceMotion.matches) return finish();
     gsap.to(intro, { opacity: 0, duration: 1.6, ease: "power1.inOut", onComplete: finish });
@@ -50,10 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const words = gsap.utils.toArray(".intro__word");
 
     if (reduceMotion.matches) {
-      // Sin movimiento: solo la palabra final, y fuera cuando cargue
       pageLoaded.then(() => setTimeout(closeIntro, 900));
     } else {
-      // Cada palabra cruza la pantalla de izquierda a derecha, una detrás de otra
       const tl = gsap.timeline({ paused: true });
       words.forEach((w, i) => {
         tl.fromTo(w,
@@ -63,13 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       tl.play();
 
-      // Sale cuando han pasado todas las palabras Y la página ha cargado
       Promise.all([new Promise((r) => tl.eventCallback("onComplete", r)), pageLoaded])
         .then(closeIntro);
     }
   }
 
-  /* ---------- 2. Menú desplegable ---------- */
+  // menu: abrir/cerrar, se cierra con escape o clicando fuera
   const menuBtn = document.getElementById("menuBtn");
   const menuPanel = document.getElementById("menuPanel");
 
@@ -93,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------- 3. Cuenta atrás para la próxima cosecha (4 de julio, 12:00) ---------- */
+  // cuenta atras hasta el 4 de julio a las 12:00 (si ya ha pasado, cuenta al del año siguiente)
   const cd = {
     d: document.getElementById("cdDays"),
     h: document.getElementById("cdHours"),
@@ -119,12 +107,12 @@ document.addEventListener("DOMContentLoaded", () => {
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- 4. Emblema 3D: pantalla de carga y giro ---------- */
+  // emblema 3d: actualiza la carga con el evento progress y lo muestra al terminar la intro
   const emblema = document.getElementById("emblema3d");
   const loader = document.getElementById("emblemaLoader");
   const loaderBar = document.getElementById("emblemaLoaderBar");
   const loaderPct = document.getElementById("emblemaLoaderPct");
-  const RING = 327; // longitud del círculo (2·π·52)
+  const RING = 327;
 
   emblema.addEventListener("progress", (e) => {
     const p = e.detail.totalProgress;
@@ -143,7 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Con movimiento reducido, el emblema se queda quieto de frente
   const syncRotation = () => {
     if (reduceMotion.matches) emblema.removeAttribute("auto-rotate");
     else emblema.setAttribute("auto-rotate", "");
@@ -151,24 +138,21 @@ document.addEventListener("DOMContentLoaded", () => {
   syncRotation();
   reduceMotion.addEventListener("change", syncRotation);
 
-  /* ---------- 5. Animaciones ---------- */
+  // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
-    // 4a. Timeline de entrada del hero
     const heroTl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } })
       .from(".menu-btn", { x: -30, opacity: 0, duration: 0.8 }, 0.4);
     introDone.then(() => heroTl.play());
 
-    // 4b. Al bajar, la ciudad se aleja y el emblema sube (scrub)
     gsap.timeline({
       scrollTrigger: { trigger: "#inicio", start: "top top", end: "bottom top", scrub: true }
     })
       .to(".hero__city", { yPercent: 20, scale: 1.08, ease: "none" }, 0)
       .to(".hero__emblem", { yPercent: -35, scale: 0.85, opacity: 0, ease: "none" }, 0);
 
-    // 4c. Elementos que aparecen al entrar en pantalla
     gsap.utils.toArray(".reveal").forEach((el) => {
       gsap.from(el.children, {
         y: 40, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out",
@@ -176,7 +160,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // 4d. Escenas flotantes: entran y se mueven a distinta velocidad
     gsap.utils.toArray(".escena").forEach((el, i) => {
       gsap.from(el, {
         opacity: 0, scale: 0.85, rotate: i % 2 ? 4 : -4, duration: 0.9, ease: "back.out(1.6)",
@@ -190,7 +173,6 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    // 4e. El Presidente: la imagen se abre con el scroll
     gsap.fromTo(".presidente__figure img",
       { clipPath: "inset(18% 22% 18% 22%)", scale: 1.15 },
       {
@@ -198,13 +180,11 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollTrigger: { trigger: "#presidente", start: "top 85%", end: "center 55%", scrub: true }
       });
 
-    // 4f. Mapa: se acerca al entrar
     gsap.fromTo(".mapa__img", { scale: 1.25 }, {
       scale: 1, ease: "none",
       scrollTrigger: { trigger: "#mapa", start: "top bottom", end: "bottom bottom", scrub: true }
     });
 
-    // 4g. Lema fijado: las letras se encienden con el scroll (pin + scrub)
     const lemaSplit = new SplitText(".lema__text", { type: "words" });
     gsap.timeline({
       scrollTrigger: { trigger: "#lema", start: "top top", end: "+=120%", pin: true, scrub: 1 }
@@ -212,7 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
       .from(".lema__text", { scale: 0.7, letterSpacing: "0.25em", ease: "none" }, 0)
       .from(lemaSplit.words, { opacity: 0.08, stagger: 0.25, ease: "none" }, 0);
 
-    // 4h. Victorias: parallax del fondo + título letra a letra
     gsap.fromTo(".victorias__bg", { yPercent: -12 }, {
       yPercent: 12, ease: "none",
       scrollTrigger: { trigger: "#victorias", start: "top bottom", end: "bottom top", scrub: true }
