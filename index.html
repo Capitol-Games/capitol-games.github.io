@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>El Capitolio | Los Juegos del Hambre</title>
-  <meta name="description" content="Bienvenido al Capitolio: los Juegos del Hambre, el Presidente Snow, el mapa de Panem y los vencedores." />
+  <meta name="description" content="Bienvenidos al Capitolio: los Juegos del Hambre, el Presidente Snow, el mapa de Panem y los vencedores." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,32 +35,31 @@
 <body class="bg-sangre text-ceniza font-panem antialiased is-intro">
   <a href="#juegos" class="skip-link">Saltar al contenido</a>
 
-  <!-- intro: pantalla de carga con BIENVENIDO A EL CAPITOLIO (se quita sola desde script.js) -->
-  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bienvenido al Capitolio">
+  <!-- intro: pantalla de carga con BIENVENIDOS AL CAPITOLIO (se quita sola desde script.js) -->
+  <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bienvenidos al Capitolio">
     <div class="intro__bg" aria-hidden="true">
       <img src="img/home/capitolio.webp" alt="" />
     </div>
-    <p class="intro__words font-capitolio font-medium uppercase" aria-label="Bienvenido a el Capitolio">
-      <span class="intro__word texto-oro" style="--y: 39%">Bienvenido</span>
-      <span class="intro__word texto-oro" style="--y: 52%">A</span>
-      <span class="intro__word texto-oro" style="--y: 72%">El</span>
+    <p class="intro__words font-capitolio font-medium uppercase" aria-label="Bienvenidos al Capitolio">
+      <span class="intro__word texto-oro" style="--y: 39%">Bienvenidos</span>
+      <span class="intro__word texto-oro" style="--y: 66%">Al</span>
       <span class="intro__word intro__word--final texto-oro" style="--y: 50%">Capitolio</span>
     </p>
   </div>
 
   <!-- menu: boton dorado que abre el desplegable, los enlaces con data-lenis-link hacen scroll suave -->
   <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
-    <nav class="relative flex items-start justify-between" aria-label="Navegación principal">
+    <nav class="menu" aria-label="Navegación principal">
       <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
               aria-expanded="false" aria-controls="menuPanel">MENÚ</button>
 
-      <ul id="menuPanel" class="menu-panel" hidden>
+      <ul id="menuPanel" class="menu-panel" inert>
         <li><a href="#inicio" class="menu-link" data-lenis-link>Inicio</a></li>
         <li><a href="#juegos" class="menu-link" data-lenis-link>Los Juegos</a></li>
         <li><a href="#presidente" class="menu-link" data-lenis-link>El Presidente</a></li>
         <li><a href="#mapa" class="menu-link" data-lenis-link>Mapa de Panem</a></li>
         <li><a href="#victorias" class="menu-link" data-lenis-link>Victorias</a></li>
-        <li><a href="victorias.html" class="menu-link">Archivo de vencedores</a></li>
+        <li><a href="victorias.html" class="menu-link">Ver vencedores</a></li>
       </ul>
     </nav>
   </header>

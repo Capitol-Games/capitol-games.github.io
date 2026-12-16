@@ -30,31 +30,51 @@
 
 @layer components {
 
-  /* menu: igual que en styles.css */
+  /* menu: igual que en styles.css, el desplegable sale debajo del boton, desde el borde izquierdo hasta donde empieza el corte */
   .menu-btn {
     position: relative;
-    padding: .7rem 2.6rem .7rem 3rem;
+    width: var(--menu-w);
+    height: clamp(2.6rem, 3.3vw, 2.95rem);
+    text-align: center;
     color: #322323;
     letter-spacing: .04em;
     background: linear-gradient(90deg, #a08a68 0%, #e6d6b6 55%, #a08a68 100%);
-    clip-path: polygon(6% 0, 100% 0, 100% 62%, 94% 100%, 0 100%, 0 38%);
+    clip-path: polygon(var(--menu-corte) 0, 100% 0, 100% calc(100% - var(--menu-corte)), calc(100% - var(--menu-corte)) 100%, 0 100%, 0 var(--menu-corte));
     cursor: pointer;
     transition: filter .25s, transform .25s;
   }
   .menu-btn:hover, .menu-btn:focus-visible { filter: brightness(1.15); transform: translateY(-1px); }
   .menu-btn[aria-expanded="true"] { filter: brightness(1.2); }
 
+  .menu {
+    --menu-w: clamp(11.5rem, 18vw, 16.25rem);
+    --menu-corte: 18px;
+    position: relative;
+    width: var(--menu-w);
+  }
+
   .menu-panel {
     position: absolute;
-    top: calc(100% + .75rem);
+    top: 100%;
     left: 0;
-    min-width: 15rem;
-    padding: .5rem;
+    width: calc(var(--menu-w) - var(--menu-corte));
+    padding: .5rem 0 .75rem;
     background: color-mix(in srgb, var(--color-hollin) 92%, transparent);
     border: 1px solid color-mix(in srgb, var(--color-oro) 60%, transparent);
+    border-top: 0;
     backdrop-filter: blur(8px);
   }
-  .menu-panel:not([hidden]) { animation: menuIn .3s ease both; }
+  /* apertura: el panel baja desde el boton, como una persiana */
+  .menu-panel {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path .5s cubic-bezier(.65, 0, .35, 1), visibility 0s linear .5s;
+  }
+  .menu-panel.is-open {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition: clip-path .5s cubic-bezier(.65, 0, .35, 1), visibility 0s;
+  }
 
   .menu-link {
     display: block;
@@ -225,10 +245,6 @@
     0%   { transform: translate(0, 0); opacity: 0; }
     10%  { opacity: 1; }
     100% { transform: translate(40px, -90vh); opacity: 0; }
-  }
-  @keyframes menuIn {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0); }
   }
 }
 

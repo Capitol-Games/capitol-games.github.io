@@ -63,14 +63,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const toggleMenu = (open) => {
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuPanel.hidden = !open;
+    menuPanel.classList.toggle("is-open", open);
+    menuPanel.inert = !open;
   };
-  menuBtn.addEventListener("click", () => toggleMenu(menuPanel.hidden));
+  menuBtn.addEventListener("click", () => toggleMenu(!menuPanel.classList.contains("is-open")));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menuPanel.hidden) { toggleMenu(false); menuBtn.focus(); }
+    if (e.key === "Escape" && menuPanel.classList.contains("is-open")) { toggleMenu(false); menuBtn.focus(); }
   });
   document.addEventListener("click", (e) => {
-    if (!menuPanel.hidden && !e.target.closest("nav")) toggleMenu(false);
+    if (menuPanel.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
   });
 
   document.querySelectorAll("[data-lenis-link]").forEach((link) => {
@@ -144,7 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
   mm.add("(prefers-reduced-motion: no-preference)", () => {
 
     const heroTl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } })
-      .from(".menu-btn", { x: -30, opacity: 0, duration: 0.8 }, 0.4);
+      .from(".menu-btn", { opacity: 0, duration: 0.8 }, 0.4);
     introDone.then(() => heroTl.play());
 
     gsap.timeline({
