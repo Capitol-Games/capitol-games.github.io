@@ -33,13 +33,13 @@
 
   <!-- menu: igual que en el index -->
   <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
-    <nav class="relative flex items-start justify-between" aria-label="Navegación principal">
+    <nav class="menu" aria-label="Navegación principal">
       <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
               aria-expanded="false" aria-controls="menuPanel">
         <span class="menu-btn__label">MENÚ</span>
       </button>
 
-      <ul id="menuPanel" class="menu-panel" hidden>
+      <ul id="menuPanel" class="menu-panel" inert>
         <li><a href="index.html" class="menu-link">Inicio</a></li>
         <li><a href="#victorias" class="menu-link" data-lenis-link>Victorias</a></li>
         <li><a href="#tributos" class="menu-link" data-lenis-link>Tributos</a></li>

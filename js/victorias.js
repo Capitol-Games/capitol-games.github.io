@@ -26,14 +26,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const toggleMenu = (open) => {
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuPanel.hidden = !open;
+    menuPanel.classList.toggle("is-open", open);
+    menuPanel.inert = !open;
   };
-  menuBtn.addEventListener("click", () => toggleMenu(menuPanel.hidden));
+  menuBtn.addEventListener("click", () => toggleMenu(!menuPanel.classList.contains("is-open")));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !menuPanel.hidden) { toggleMenu(false); menuBtn.focus(); }
+    if (e.key === "Escape" && menuPanel.classList.contains("is-open")) { toggleMenu(false); menuBtn.focus(); }
   });
   document.addEventListener("click", (e) => {
-    if (!menuPanel.hidden && !e.target.closest("nav")) toggleMenu(false);
+    if (menuPanel.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
   });
 
   document.querySelectorAll("[data-lenis-link]").forEach((link) => {
@@ -75,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .from(split.chars, { yPercent: 110, opacity: 0, stagger: 0.06, duration: 0.9 }, 0.3)
       .from(".hero__sub", { y: 20, opacity: 0, duration: 0.8 }, "-=0.4")
       .from(".hero__cta", { y: 20, opacity: 0, duration: 0.8 }, "-=0.5")
-      .from(".menu-btn", { x: -30, opacity: 0, duration: 0.8 }, "<");
+      .from(".menu-btn", { opacity: 0, duration: 0.8 }, "<");
 
     gsap.to(".hero__bg", {
       yPercent: 18,
