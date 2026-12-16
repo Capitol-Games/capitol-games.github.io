@@ -153,7 +153,6 @@
   }
   @media (min-width: 64rem) { .tributo__laurel { justify-content: flex-start; } }
   .tributo__laurel img { width: clamp(1.6rem, 3vw, 3.4rem); height: auto; flex-shrink: 0; }
-  .tributo__laurel .laurel-r { transform: scaleX(-1); }
   .tributo__laurel p {
     display: flex;
     flex-direction: column;
@@ -186,47 +185,6 @@
   }
   .progress li.is-done { background: var(--color-oro); }
 
-  /* flechas */
-  .arrow-btn {
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 999px;
-    border: 2px solid var(--color-oro);
-    font-size: 1.3rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background .2s, border-color .2s, transform .2s, opacity .2s;
-  }
-  .arrow-btn:hover, .arrow-btn:focus-visible {
-    background: var(--color-oro);
-    border-color: var(--color-oro-claro);
-    transform: scale(1.06);
-  }
-  .arrow-btn:disabled { opacity: .3; cursor: default; transform: none; background: transparent; }
-
-  /* candado: cambia a is-open cuando llegas al ultimo tributo */
-  .lock-badge {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    padding: .8rem 1.2rem;
-    border: 1px solid color-mix(in srgb, var(--color-oro) 55%, transparent);
-    background: rgb(0 0 0 / .25);
-    font-size: .85rem;
-    transition: background .4s, border-color .4s;
-  }
-  .lock-badge__tag {
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--color-oro-claro);
-  }
-  .lock-badge__text { font-weight: 300; }
-  .lock-badge.is-open { background: var(--color-oro); border-color: var(--color-oro-claro); }
-  .lock-badge.is-open .lock-badge__tag { color: #fff; }
-
   /* boton final */
   .btn-oro {
     padding: .9rem 1.8rem;
@@ -239,11 +197,8 @@
   .btn-oro:hover, .btn-oro:focus-visible { background: var(--color-oro-claro); color: var(--color-hollin); transform: translateY(-2px); }
 }
 
-/* animaciones hechas con @keyframes (flecha, candado, brasas) */
+/* animaciones hechas con @keyframes (las brasas de la arena) */
 @layer animaciones {
-  .hero__arrow { animation: bajar 1.6s ease-in-out infinite; }
-  .lock-badge:not(.is-open) .lock-badge__tag { animation: latido 2.2s ease-in-out infinite; }
-  .lock-badge.is-open { animation: desbloqueo .6s ease both; }
 
   .embers { pointer-events: none; }
   .embers span {
@@ -266,19 +221,6 @@
   .embers span:nth-child(7) { left: 86%; animation-delay: 5.2s; }
   .embers span:nth-child(8) { left: 95%; animation-delay: 1.2s; animation-duration: 8.5s; }
 
-  @keyframes bajar {
-    0%, 100% { transform: translateY(0); opacity: 1; }
-    50%      { transform: translateY(10px); opacity: .5; }
-  }
-  @keyframes latido {
-    0%, 100% { opacity: 1; }
-    50%      { opacity: .45; }
-  }
-  @keyframes desbloqueo {
-    0%   { transform: scale(.94); }
-    60%  { transform: scale(1.05); }
-    100% { transform: scale(1); }
-  }
   @keyframes brasa {
     0%   { transform: translate(0, 0); opacity: 0; }
     10%  { opacity: 1; }
@@ -300,6 +242,6 @@
     .embers { display: none; }
     .tributos__track { flex-direction: column; width: 100%; }
     .tributo { flex-basis: auto; width: 100%; padding-block: 3rem; }
-    .tributos__meta, .arrow-btn, .lock-badge, .tributos__hint { display: none; }
+    .tributos__meta, .tributos__hint { display: none; }
   }
 }
