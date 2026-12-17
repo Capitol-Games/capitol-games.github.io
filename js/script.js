@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else document.querySelector(target).scrollIntoView();
   };
 
-  // intro: las palabras cruzan de izq a der, y cuando acaban Y ha cargado la web se quita
+  // intro: las 3 palabras entran a la vez (cada una por su lado), se juntan en el centro, se quedan un momento y suben. Cuando acaba Y ha cargado la web, aparece el 3d
   const intro = document.getElementById("intro");
   let resolveIntro;
   const introDone = new Promise((r) => (resolveIntro = r));
@@ -43,13 +43,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (reduceMotion.matches) {
       pageLoaded.then(() => setTimeout(closeIntro, 900));
     } else {
-      const tl = gsap.timeline({ paused: true });
-      words.forEach((w, i) => {
+      const tl = gsap.timeline({ paused: true, delay: 0.3 });
+      words.forEach((w) => {
+        const lado = w.dataset.desde === "derecha" ? 1 : -1;
         tl.fromTo(w,
-          { x: () => -w.offsetWidth, opacity: 1 },
-          { x: () => window.innerWidth, duration: 5.6, ease: "power1.inOut" },
-          i * 2.1);
+          { x: () => lado * window.innerWidth, opacity: 1 },
+          { x: 0, duration: 2.4, ease: "power3.out" },
+          0);
       });
+      tl.to(words, { y: () => -window.innerHeight * 0.7, opacity: 0, duration: 0.9, ease: "power2.in", stagger: 0.08 }, "+=0.3");
       tl.play();
 
       Promise.all([new Promise((r) => tl.eventCallback("onComplete", r)), pageLoaded])
@@ -138,6 +140,24 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   syncRotation();
   reduceMotion.addEventListener("change", syncRotation);
+
+  // al cogerlo se para en el momento, y al soltarlo vuelve a girar solo
+  let reanudar;
+  let cogido = false;
+  emblema.addEventListener("pointerdown", () => {
+    cogido = true;
+    clearTimeout(reanudar);
+    emblema.removeAttribute("auto-rotate");
+  });
+  const soltar = () => {
+    if (!cogido) return;
+    cogido = false;
+    clearTimeout(reanudar);
+    reanudar = setTimeout(syncRotation, 1200);
+  };
+  window.addEventListener("pointerup", soltar);
+  window.addEventListener("pointercancel", soltar);
+
 
   // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();

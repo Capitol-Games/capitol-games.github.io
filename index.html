@@ -35,15 +35,15 @@
 <body class="bg-sangre text-ceniza font-panem antialiased is-intro">
   <a href="#juegos" class="skip-link">Saltar al contenido</a>
 
-  <!-- intro: pantalla de carga con BIENVENIDOS AL CAPITOLIO (se quita sola desde script.js) -->
+  <!-- intro: BIENVENIDOS y CAPITOLIO entran por la izquierda, AL por la derecha, se juntan en el centro y luego suben (data-desde marca el lado) -->
   <div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Bienvenidos al Capitolio">
     <div class="intro__bg" aria-hidden="true">
       <img src="img/home/capitolio.webp" alt="" />
     </div>
     <p class="intro__words font-capitolio font-medium uppercase" aria-label="Bienvenidos al Capitolio">
-      <span class="intro__word texto-oro" style="--y: 39%">Bienvenidos</span>
-      <span class="intro__word texto-oro" style="--y: 66%">Al</span>
-      <span class="intro__word intro__word--final texto-oro" style="--y: 50%">Capitolio</span>
+      <span class="intro__word texto-oro" data-desde="izquierda">Bienvenidos</span>
+      <span class="intro__word intro__word--al texto-oro" data-desde="derecha">Al</span>
+      <span class="intro__word texto-oro" data-desde="izquierda">Capitolio</span>
     </p>
   </div>
 
@@ -65,7 +65,7 @@
   </header>
 
   <main>
-    <!-- hero: fondo del capitolio + emblema 3d girando (models/emblema.glb) -->
+    <!-- hero: fondo del capitolio + emblema 3d girando (models/emblema.glb). Se puede coger y girar con el raton o el dedo, y al soltarlo sigue girando solo -->
     <section id="inicio" class="hero relative grid h-svh place-items-center overflow-hidden bg-black" aria-label="El Capitolio">
       <div class="hero__city absolute inset-0" aria-hidden="true">
         <img src="img/home/capitolio.webp" alt="" class="h-full w-full object-cover" fetchpriority="high" />
@@ -78,9 +78,10 @@
         <model-viewer id="emblema3d" class="emblema3d"
           src="models/emblema.glb"
           alt="Emblema dorado del Capitolio girando en 3D"
-          auto-rotate auto-rotate-delay="0" rotation-per-second="28deg"
+          auto-rotate auto-rotate-delay="1200" rotation-per-second="28deg"
+          camera-controls touch-action="pan-y"
           camera-orbit="0deg 90deg auto" min-camera-orbit="auto 90deg auto" max-camera-orbit="auto 90deg auto"
-          disable-zoom disable-pan interaction-prompt="none"
+          disable-zoom disable-pan disable-tap interaction-prompt="none"
           environment-image="neutral" exposure="1.15" shadow-intensity="0"
           loading="eager">
           <div slot="progress-bar"></div>

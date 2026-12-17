@@ -140,18 +140,25 @@
     inset: 0;
     background: linear-gradient(to bottom, rgb(0 0 0 / .3), transparent 50%, var(--color-sangre));
   }
-  .intro__words { position: absolute; inset: 0; margin: 0; }
-  .intro__word {
+  .intro__words {
     position: absolute;
-    left: 0;
-    top: var(--y);
-    translate: 0 -50%;
-    font-size: clamp(3rem, 11vw, 10rem);
-    line-height: 1;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .15em;
+    font-size: clamp(2.4rem, 8.5vw, 8.5rem);
+  }
+  .intro__word {
+    display: block;
+    line-height: 1.05;
     white-space: nowrap;
     opacity: 0;
     filter: drop-shadow(0 4px 18px rgb(0 0 0 / .65));
   }
+  .intro__word--al { font-size: .55em; letter-spacing: .3em; margin-right: -.3em; }
 
   /* hero */
   .hero__city, .hero__emblem, .victorias__bg { will-change: transform; }
@@ -167,6 +174,8 @@
     transition: opacity .8s ease;
   }
   .emblema3d.is-loaded { opacity: 1; }
+  .emblema3d { cursor: grab; }
+  .emblema3d:active { cursor: grabbing; }
 
   /* carga del modelo: circulo que se rellena con el % de carga */
   .mv-loader {
@@ -289,7 +298,6 @@
       transition-duration: .01ms !important;
     }
     .lema { height: auto; padding-block: 8rem; }
-    .intro__word { display: none; }
-    .intro__word--final { display: block; opacity: 1; left: 50%; translate: -50% -50%; }
+    .intro__word { opacity: 1; }
   }
 }
