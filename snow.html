@@ -1,65 +1,119 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Capitolio | Los Juegos del Hambre</title>
-  <meta name="description" content="Bienvenidos al Capitolio: los Juegos del Hambre, el Presidente Snow, el mapa de Panem y los vencedores." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Capitolio | Presidente Snow</title>
+    <meta name="description" content="El Capitolio: el Presidente Snow, el orden de Panem y el simbolismo de la rosa blanca." />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
 
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
-    @theme static {
-      --color-sangre: #421a12;
-      --color-sangre-oscura: #230d09;
-      --color-brasa: #5d2a1e;
-      --color-oro: #9a6c3c;
-      --color-oro-claro: #d8b27a;
-      --color-oro-palido: #f5e9bf;
-      --color-oro-viejo: #7b673d;
-      --color-ceniza: #f3ece4;
-      --color-hollin: #1b0b07;
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        --color-sangre: #421a12;
+        --color-sangre-oscura: #230d09;
+        --color-brasa: #5d2a1e;
+        --color-oro: #9a6c3c;
+        --color-oro-claro: #d8b27a;
+        --color-oro-palido: #f5e9bf;
+        --color-oro-viejo: #7b673d;
+        --color-ceniza: #f3ece4;
+        --color-hollin: #1b0b07;
 
-      --font-capitolio: "Orbitron", system-ui, sans-serif;
-      --font-panem: "Montserrat", system-ui, sans-serif;
-      --font-boletin: "Inter", system-ui, sans-serif;
-    }
-  </style>
+        --font-capitolio: "Orbitron", system-ui, sans-serif;
+        --font-panem: "Montserrat", system-ui, sans-serif;
+        --font-boletin: "Inter", system-ui, sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="css/styles.css" />
 
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
+  </head>
 
-<body>
-    <!-- menu: boton dorado que abre el desplegable, los enlaces con data-lenis-link hacen scroll suave -->
-  <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
-    <nav class="menu" aria-label="Navegación principal">
-      <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
-              aria-expanded="false" aria-controls="menuPanel">MENÚ</button>
+  <body class="bg-hollin text-ceniza font-panem">
+    <main>
+      <section
+          id="hero-snow"
+          aria-labelledby="hs-titulo"
+          class="relative isolate overflow-hidden bg-hollin font-panem"
+          style="background-image: url('img/snow/SNOWcabecera.webp'); background-size: cover; background-position: center;"
+        >
+        <div
+          class="hs-hero relative min-h-[420px] sm:min-h-[540px] lg:min-h-[720px] flex items-end px-5 py-7 sm:px-10 sm:py-12 lg:px-[90px] lg:py-[70px]"
+        >
+        <div
+          class="hs-layer hs-drape -inset-[3%] -z-10 will-change-transform"
+          data-depth="10"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="hs-layer hs-photo -inset-[3%] -z-10 will-change-transform"
+          data-depth="18"
+          role="img"
+          aria-label="Retrato del Presidente Snow"
+        ></div>
+        <div
+          class="hs-shade inset-0 -z-10 pointer-events-none"
+          aria-hidden="true"
+        ></div>
+        <div class="hs-copy relative max-w-[640px]">
+          <p
+            class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[18px] tracking-[0.2em] text-ceniza/80 m-0 mb-1.5"
+            style="--d: .15s"
+          >
+            PRESIDENTE
+          </p>
+          <h1
+            id="hs-titulo"
+            class="hs-in texto-oro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.03em] text-[58px] sm:text-[96px] lg:text-[160px]"
+            style="--d: .3s"
+          >
+          SNOW
+          </h1>
+          <div
+            class="hs-line hs-in w-[92px] h-[1px] my-4 sm:my-5 lg:mt-[26px] lg:mb-3.5"
+            style="--d: .7s"
+            aria-hidden="true"
+          ></div>
+          <p
+            class="hs-sub hs-in text-[9px] sm:text-[10px] lg:text-[11px] tracking-[0.2em] text-oro-claro m-0"
+            style="--d: .85s"
+          >
+            EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM
+          </p>
+          </div>
+        </div>
+        <div
+          class="hs-band hs-in relative z-10 flex items-center justify-center text-center px-5 py-5 sm:px-10 lg:px-[90px] lg:py-[32px]"
+          style="--d: 1.1s"
+        >
+          <p
+            class="font-capitolio m-0 text-[11px] sm:text-sm lg:text-[16px] tracking-[0.14em] leading-[1.7] text-ceniza/90"
+          >
+            «PANEM HOY, PANEM MAÑANA, PANEM PARA SIEMPRE».
+          </p>
+        </div>
+       
+     </section>
+    </main>
 
-      <ul id="menuPanel" class="menu-panel" inert>
-        <li><a href="#inicio" class="menu-link" data-lenis-link>Inicio</a></li>
-        <li><a href="#juegos" class="menu-link" data-lenis-link>Los Juegos</a></li>
-        <li><a href="#presidente" class="menu-link" data-lenis-link>El Presidente</a></li>
-        <li><a href="#mapa" class="menu-link" data-lenis-link>Mapa de Panem</a></li>
-        <li><a href="#victorias" class="menu-link" data-lenis-link>Victorias</a></li>
-        <li><a href="victorias.html" class="menu-link">Ver vencedores</a></li>
-      </ul>
-    </nav>
-  </header>
-  <!-- footer -->
-  <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
-    <p>Que la suerte esté siempre de vuestra parte</p>
-  </footer>
+    
 
-  <!-- librerias: gsap, scrolltrigger, splittext, lenis y model-viewer -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-  <script src="js/script.js"></script>
 
-</body>
+    <!-- footer -->
+    <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
+      <p>Que la suerte esté siempre de vuestra parte</p>
+    </footer>
+
+    <!-- librerias: gsap, scrolltrigger, splittext, lenis y model-viewer -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="js/script.js"></script>
+
+  </body>
+</html>

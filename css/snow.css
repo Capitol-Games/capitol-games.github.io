@@ -1,0 +1,7 @@
+@layer components {
+  #hero-snow .hs-band {
+    background: color-mix(in srgb, var(--color-sangre-oscura) 88%, var(--color-hollin));
+    border-top: 1px solid color-mix(in srgb, var(--color-oro-claro) 24%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-oro-claro) 16%, transparent);
+  }
+}
