@@ -228,3 +228,92 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 });
+
+// momentos: scroll horizontal del index con 6 fotos que se van colocando
+// necesita gsap y ScrollTrigger cargados antes. Lenis no se crea aqui, se usa el que ya tiene la web
+(() => {
+  const section = document.querySelector("#momentos");
+  if (!section || !window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const pin = section.querySelector(".momentos__pin");
+  const track = section.querySelector(".momentos__track");
+  const line = section.querySelector(".momentos__line");
+  const link = section.querySelector(".momentos__final a");
+  const fotos = gsap.utils.toArray(".momento", section);
+
+  // de donde sale cada foto antes de colocarse (una linea por foto, si hay mas se repiten)
+  const salidas = [
+    { xPercent: 35, yPercent: 45, rotation: 14 },
+    { xPercent: 20, yPercent: -60, rotation: -12 },
+    { xPercent: 50, yPercent: 30, rotation: -16 },
+    { xPercent: 25, yPercent: 55, rotation: 10 },
+    { xPercent: 40, yPercent: -40, rotation: 15 },
+    { xPercent: 20, yPercent: -55, rotation: -9 },
+  ];
+
+  const mm = gsap.matchMedia();
+
+  // si el sistema pide menos movimiento no se ejecuta y se ve la cuadricula del css
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    section.classList.add("is-horizontal");
+
+    const distancia = () => track.offsetWidth - pin.clientWidth;
+
+    // 1. la tira entera se mueve hacia la izquierda mientras la seccion esta fija
+    // ease "none" es obligatorio para que funcione containerAnimation
+    const scrollTween = gsap.to(track, {
+      x: () => -distancia(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: pin,
+        pin: true,
+        start: "top top",
+        end: () => "+=" + distancia(),
+        scrub: true,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => gsap.set(line, { scaleX: self.progress }),
+      },
+    });
+
+    // 2. cada foto entra torcida y se endereza en su sitio segun pasa por la pantalla
+    fotos.forEach((foto, i) => {
+      // las que ya se ven al llegar se colocan mientras la seccion sube, el resto en horizontal
+      const yaSeVe = foto.getBoundingClientRect().left < window.innerWidth * 0.92;
+
+      gsap
+        .timeline({
+          defaults: { ease: "power2.out", duration: 1 },
+          scrollTrigger: yaSeVe
+            ? { trigger: section, start: "top 70%", end: "top top", scrub: true }
+            : {
+                trigger: foto,
+                containerAnimation: scrollTween,
+                start: "left 92%",
+                end: () => `left ${Math.max(window.innerWidth * 0.4, foto.getBoundingClientRect().left - track.getBoundingClientRect().left - distancia() + window.innerWidth * 0.04)}px`,
+                scrub: true,
+              },
+        })
+        .from(foto.querySelector(".momento__photo"), { ...salidas[i % salidas.length], scale: 0.7 })
+        .from(foto.querySelector("img"), { scale: 1.5 }, 0)
+        .from(foto.querySelector(".momento__info"), { autoAlpha: 0, y: 24, duration: 0.4 }, 0.6);
+    });
+
+    // 3. si se llega al enlace final con el tabulador, se lleva el scroll hasta el
+    const irAlFinal = () => {
+      const st = scrollTween.scrollTrigger;
+      if (link.matches(":focus-visible") && st.progress < 0.95) window.scrollTo(0, st.end - 1);
+    };
+    link?.addEventListener("focus", irAlFinal);
+
+    // ordena los triggers por posicion, por si hay otras secciones fijas en la pagina
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+
+    return () => {
+      link?.removeEventListener("focus", irAlFinal);
+      section.classList.remove("is-horizontal");
+    };
+  });
+})();
