@@ -301,3 +301,137 @@
     .intro__word { opacity: 1; }
   }
 }
+
+/* ---------- momentos: scroll horizontal del index ---------- */
+@layer components {
+  /* base: sin JS o con movimiento reducido es una cuadricula normal */
+  .momentos {
+    --momentos-oro: var(--color-oro-claro, #e6c777);
+    color: #fff;
+  }
+  .momentos__track { padding: 6rem 1rem; }
+  .momentos__list {
+    display: grid;
+    gap: 3rem 2rem;
+    margin: 3rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .momento__figure { margin: 0; }
+  .momento__photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35);
+  }
+  .momento--ancha .momento__photo { aspect-ratio: 3 / 2; }
+  .momento__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .momento__info { margin-top: 1rem; max-width: 24rem; line-height: 1.5; }
+  .momento__name {
+    font-family: var(--font-capitolio, serif);
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--momentos-oro);
+  }
+  .momentos__link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.875rem 1.5rem;
+    border: 1px solid var(--momentos-oro);
+    color: var(--momentos-oro);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .momentos__link:hover { background-color: var(--momentos-oro); color: #1a0506; }
+  .momentos__link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .momentos__line { display: none; }
+
+  @media (min-width: 40rem) {
+    .momentos__track { padding-inline: 2rem; }
+    .momentos__list { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  }
+  @media (min-width: 64rem) {
+    .momentos__track { padding-inline: 4rem; }
+    .momentos__list { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* version horizontal: la clase .is-horizontal la pone momentos.js */
+  .momentos.is-horizontal .momentos__pin {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .momentos.is-horizontal .momentos__track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    padding: 5.5rem 0 3.5rem;
+    will-change: transform;
+  }
+  .momentos.is-horizontal .momentos__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 88vw;
+    padding-inline: 1rem 4vw;
+  }
+  .momentos.is-horizontal .momentos__list {
+    display: flex;
+    gap: clamp(2.5rem, 7vw, 8rem);
+    height: 100%;
+    margin: 0 0 0 8vw;
+  }
+  .momentos.is-horizontal .momento {
+    flex: none;
+    align-self: flex-start;
+    width: min(72vw, 38svh); /* fotos verticales: sube 38svh para hacerlas mas grandes */
+  }
+  .momentos.is-horizontal .momento--ancha { width: min(80vw, 62svh); } /* fotos apaisadas */
+  .momentos.is-horizontal .momento--abajo { align-self: flex-end; }
+  .momentos.is-horizontal .momentos__final {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: 88vw;
+    padding-inline: 10vw 1rem;
+  }
+  .momentos.is-horizontal .momentos__line {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--momentos-oro);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  @media (min-width: 64rem) {
+    .momentos.is-horizontal .momentos__intro { padding-left: 4rem; }
+    .momentos.is-horizontal .momentos__final { width: 62vw; }
+  }
+}
+
+/* momentos: ajustes */
+@layer components {
+  .momentos.is-horizontal .momentos__list { margin: 0 8vw; }
+
+  /* movil: todas las fotos iguales, centradas y a la misma altura */
+  @media (max-width: 39.99rem) {
+    .momentos.is-horizontal .momentos__list { gap: 10vw; margin: 0 14vw; }
+    .momentos.is-horizontal .momento,
+    .momentos.is-horizontal .momento--ancha,
+    .momentos.is-horizontal .momento--abajo {
+      align-self: center;
+      width: min(72vw, 44svh);
+    }
+    .momentos.is-horizontal .momento .momento__photo { aspect-ratio: 4 / 5; }
+    .momentos.is-horizontal .momento__info { min-height: 6.5rem; }
+  }
+}

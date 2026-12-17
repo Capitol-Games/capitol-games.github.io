@@ -102,9 +102,9 @@
     <section id="juegos" class="juegos relative overflow-hidden px-6 pb-24 pt-20 sm:px-10 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
       <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div class="reveal">
-          <p class="font-boletin text-sm font-light uppercase sm:text-lg">The Capitol presents</p>
+          <p class="font-boletin text-sm font-light uppercase sm:text-lg">El Capitolio presenta</p>
           <h2 id="juegosTitle" class="texto-oro mt-3 font-capitolio text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium uppercase leading-[1.15]">
-            <span class="whitespace-nowrap">The Hunger</span><br />Games
+            <span class="whitespace-nowrap">Los juegos</span><br />del hambre
           </h2>
           <a href="#presidente" data-lenis-link class="btn-capitolio mt-10">Conoce los juegos</a>
         </div>
@@ -123,13 +123,90 @@
         </div>
       </div>
 
-      <!-- escenas: fotos flotando, data-speed es lo que se mueven con el scroll (negativo sube, positivo baja) -->
-      <ul class="escenas relative mt-20 h-[22rem] sm:h-[26rem] lg:h-[24rem]" aria-label="Escenas de los Juegos">
-        <li class="escena left-[0%]  top-[20%]" data-speed="-60"><img src="img/home/escena-1.webp" alt="Tributo caminando entre las ruinas de la arena" loading="lazy" /></li>
-        <li class="escena left-[28%] top-[50%]" data-speed="40"><img src="img/home/escena-2.webp" alt="El Presidente Snow saludando desde su atril" loading="lazy" /></li>
-        <li class="escena left-[54%] top-[0%]"  data-speed="-90"><img src="img/home/escena-3.webp" alt="Katniss y Peeta en el bosque" loading="lazy" /></li>
-        <li class="escena left-[80%] top-[30%]" data-speed="70"><img src="img/home/escena-4.webp" alt="Un vencedor en plena arena" loading="lazy" /></li>
-      </ul>
+          </section>
+
+    <!-- momentos destacados de los juegos (scroll horizontal) -->
+    <section id="momentos" class="momentos relative bg-sangre" aria-labelledby="momentosTitle">
+      <div class="momentos__pin">
+        <div class="momentos__track">
+
+          <h2 id="momentosTitle" class="sr-only">Así empiezan los Juegos</h2>
+
+          <!-- fotos: para añadir otra se copia un <li class="momento"> entero -->
+          <ol class="momentos__list">
+            <li class="momento">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1cosecha.webp" alt="Describe aquí la foto 1" width="800" height="1000" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">La cosecha</h3>
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento momento--ancha momento--abajo">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1presentacion.webp" alt="Describe aquí la foto 2" width="1200" height="800" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">La presentación</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1carrozas.webp" alt="Describe aquí la foto 3" width="800" height="1000" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">El desfile</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento momento--ancha momento--abajo">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1entrevistas.webp" alt="Describe aquí la foto 4" width="1200" height="800" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">Las entrevistas</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1calentamiento.webp" alt="Describe aquí la foto 5" width="800" height="1000" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">Los entrenamientos</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento momento--ancha momento--abajo">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1campo de batalla.webp" alt="Describe aquí la foto 6" width="1200" height="800" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">La arena</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+
+            <li class="momento">
+              <figure class="momento__figure">
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1ganador.webp" alt="Describe aquí la foto 7" width="800" height="1000" /></div>
+                <figcaption class="momento__info">
+                  <h3 class="momento__name">El ganador</h3>
+                  
+                </figcaption>
+              </figure>
+            </li>
+          </ol>
+
+        </div>
+        <div class="momentos__line" aria-hidden="true"></div>
+      </div>
     </section>
 
     <!-- presidente: la foto se va abriendo al hacer scroll -->
