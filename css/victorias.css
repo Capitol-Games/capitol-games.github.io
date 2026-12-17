@@ -109,29 +109,33 @@
   @media (min-width: 40rem) { .tributo { padding: 2rem; } }
   @media (min-width: 64rem) { .tributo { padding: 1.5rem 4rem; } }
 
+  /* hoja del tributo: foto + texto, centrada en la pantalla */
   .tributo__card {
     width: min(100%, 78rem);
     display: grid;
+    grid-template-columns: min(100%, 36rem);
+    justify-content: center;
     gap: 1.5rem;
     align-items: center;
   }
   @media (min-width: 64rem) {
-    .tributo__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; }
+    .tributo__card { grid-template-columns: auto min(36rem, 42vw); gap: 4rem; }
   }
 
-  /* retrato: marco dorado con la esquina cortada, --cut cambia el tamaño del corte */
+  /* retrato: marco dorado con la esquina cortada, todos con la misma altura (--alto) y el ancho se calcula a partir de ella. --cut cambia el tamaño del corte */
   .tributo__photo {
     --cut: 22%;
     position: relative;
-    aspect-ratio: 675 / 754;
-    max-height: 30svh;
+    --alto: 30svh;
+    height: var(--alto);
+    width: calc(var(--alto) * 675 / 754);
     margin-inline: auto;
     padding: 6px;
     background: var(--color-oro);
     clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
   }
-  @media (min-width: 40rem) { .tributo__photo { max-height: 38svh; } }
-  @media (min-width: 64rem) { .tributo__photo { max-height: 64svh; margin-inline: 0 0; justify-self: end; } }
+  @media (min-width: 40rem) { .tributo__photo { --alto: 38svh; } }
+  @media (min-width: 64rem) { .tributo__photo { --alto: min(64svh, 41rem); margin-inline: 0 0; justify-self: end; } }
 
   .tributo__photo img {
     width: 100%;
@@ -143,7 +147,7 @@
   }
   .tributo__card:hover .tributo__photo img { transform: scale(1.03); }
 
-  .tributo__info { display: flex; flex-direction: column; gap: 1rem; text-align: center; }
+  .tributo__info { display: flex; flex-direction: column; gap: 1rem; text-align: center; container-type: inline-size; }
   @media (min-width: 64rem) { .tributo__info { text-align: left; gap: 1.4rem; max-width: 36rem; } }
 
   .tributo__district {
@@ -157,9 +161,11 @@
   @media (min-width: 64rem) { .tributo__district { justify-content: flex-start; } }
   .tributo__district img { width: clamp(2.6rem, 5vw, 5.5rem); height: auto; }
 
+  /* nombre: siempre en una sola linea, el tamaño se ajusta al ancho de la columna (cqi) */
   .tributo__name {
     font-family: var(--font-capitolio);
-    font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+    font-size: min(2.9rem, 6.5cqi);
+    white-space: nowrap;
     letter-spacing: .03em;
     text-transform: uppercase;
     line-height: 1.1;
@@ -174,6 +180,7 @@
   @media (min-width: 64rem) { .tributo__laurel { justify-content: flex-start; } }
   .tributo__laurel img { width: clamp(1.6rem, 3vw, 3.4rem); height: auto; flex-shrink: 0; }
   .tributo__laurel p {
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -185,14 +192,16 @@
   .tributo__laurel strong { font-weight: 600; }
   .tributo__laurel span { font-weight: 300; }
 
+  /* el texto reserva siempre 4 lineas para que todas las hojas queden iguales */
   .tributo__text {
+    min-height: calc(1.55em * 4);
     font-weight: 300;
     font-size: clamp(.85rem, 1.2vw, 1.15rem);
     line-height: 1.55;
     color: color-mix(in srgb, var(--color-ceniza) 88%, transparent);
   }
-  .tributo__seal { width: clamp(3rem, 6vw, 6rem); height: auto; margin-inline: auto; }
-  @media (min-width: 64rem) { .tributo__seal { margin-inline: 8rem 0; } }
+  /* sello: centrado en la columna del texto */
+  .tributo__seal { width: clamp(3rem, 6vw, 6rem); height: auto; margin-inline: auto; align-self: center; }
   @media (max-width: 39.99rem) { .tributo__seal { display: none; } }
 
   /* progreso: las rayitas de arriba, se pintan con la clase is-done */
