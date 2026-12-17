@@ -1,0 +1,122 @@
+/* distritos.css: solo lo de la pagina de distritos. El menu, .texto-oro y los botones vienen de styles.css */
+@layer theme, base, components, utilities, animaciones, movimiento-reducido;
+
+@layer components {
+
+  /* fondo: degradado granate, mas claro a la izquierda (detras de la foto) como en el figma */
+  .distrito {
+    background: linear-gradient(180deg, #6a3125 0%, var(--color-sangre) 55%, #2e120c 100%);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-oro) 25%, transparent);
+  }
+  @media (min-width: 64rem) {
+    .distrito { background: linear-gradient(90deg, #6a3125 0%, var(--color-sangre) 50%, #2e120c 100%); }
+  }
+
+  /* panel: margen en todos los lados. Movil: foto arriba y texto abajo. lg: foto a la izquierda y texto a la derecha */
+  .distrito__panel {
+    display: grid;
+    align-content: center;
+    gap: 2rem;
+    min-height: 100svh;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding: 6.5rem clamp(1.5rem, 6vw, 6rem) 4rem;
+  }
+  @media (min-width: 64rem) {
+    .distrito__panel {
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: clamp(2rem, 5vw, 6rem);
+      padding-block: clamp(5rem, 10svh, 8rem);
+    }
+  }
+
+  /* foto: persona recortada sin fondo, centrada en su columna y con margen alrededor */
+  .distrito__foto {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .distrito__foto img {
+    width: auto;
+    height: 40svh;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 20px 40px rgb(0 0 0 / .4));
+  }
+  @media (min-width: 64rem) {
+    .distrito__foto img { height: min(78svh, 52rem); }
+  }
+
+  /* bloque de texto: es un contenedor, asi el numero y el titulo se ajustan a su ancho en cualquier pantalla */
+  .distrito__info {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    /* tamaño del numero gigante segun el ancho del bloque */
+    --num: clamp(7rem, 64cqi, 30rem);
+  }
+
+  /* numero gigante: solo el contorno dorado, alineado a la derecha */
+  .distrito__num {
+    align-self: flex-end;
+    font-family: var(--font-capitolio);
+    font-weight: 600;
+    font-size: var(--num);
+    line-height: .78;
+    color: transparent;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--color-oro-claro) 55%, transparent);
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* titulo + industria: suben y se montan sobre la parte de abajo del numero */
+  .distrito__cabecera {
+    position: relative;
+    margin-top: calc(var(--num) * -.42);
+  }
+  .distrito__titulo {
+    font-family: var(--font-capitolio);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 11.5cqi, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    filter: drop-shadow(0 3px 10px rgb(0 0 0 / .35));
+  }
+  .distrito__industria {
+    margin-top: .3rem;
+    font-family: var(--font-capitolio);
+    font-size: clamp(1rem, 5.5cqi, 2.6rem);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--color-ceniza);
+  }
+
+  /* descripcion: siempre por debajo del numero, para que las lineas doradas no la tapen */
+  .distrito__texto {
+    margin-top: clamp(1.5rem, 8cqi, 3.5rem);
+    font-size: clamp(.95rem, 3.6cqi, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-ceniza);
+  }
+}
+
+/* animaciones hechas con @keyframes */
+@layer animaciones {
+  /* el contorno del numero brilla suavemente, como el texto dorado */
+  .distrito__num { animation: destello 5s ease-in-out infinite alternate; }
+
+  @keyframes destello {
+    from { -webkit-text-stroke-color: color-mix(in srgb, var(--color-oro-claro) 35%, transparent); }
+    to   { -webkit-text-stroke-color: color-mix(in srgb, var(--color-oro-claro) 70%, transparent); }
+  }
+}
+
+/* reducir movimiento: se quitan las animaciones y todo se ve en su sitio */
+@layer movimiento-reducido {
+  @media (prefers-reduced-motion: reduce) {
+    .distrito__num { animation: none; }
+  }
+}

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Los Distritos | El Capitolio</title>
+  <meta name="description" content="Los doce distritos de Panem y la industria con la que cada uno sirve al Capitolio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme static {
+      --color-sangre: #421a12;
+      --color-sangre-oscura: #230d09;
+      --color-brasa: #5d2a1e;
+      --color-oro: #9a6c3c;
+      --color-oro-claro: #d8b27a;
+      --color-oro-palido: #f5e9bf;
+      --color-oro-viejo: #7b673d;
+      --color-ceniza: #f3ece4;
+      --color-hollin: #1b0b07;
+
+      --font-capitolio: "Orbitron", system-ui, sans-serif;
+      --font-panem: "Montserrat", system-ui, sans-serif;
+      --font-boletin: "Inter", system-ui, sans-serif;
+    }
+  </style>
+
+  <!-- styles.css trae el menu, el texto dorado y los botones (comun a todas las paginas). distritos.css solo lo de esta pagina -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/distritos.css" />
+</head>
+
+<body class="bg-sangre text-ceniza font-panem antialiased">
+  <a href="#distritos" class="skip-link">Saltar a los distritos</a>
+
+  <!-- menu: igual que en el index -->
+  <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
+    <nav class="menu" aria-label="Navegación principal">
+      <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
+              aria-expanded="false" aria-controls="menuPanel">MENÚ</button>
+
+      <ul id="menuPanel" class="menu-panel" inert>
+        <li><a href="index.html" class="menu-link">Inicio</a></li>
+        <li><a href="#distritos" class="menu-link" data-lenis-link>Los distritos</a></li>
+        <li><a href="#despues" class="menu-link" data-lenis-link>Seguir explorando</a></li>
+        <li><a href="victorias.html" class="menu-link">Ver vencedores</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- distritos: uno debajo de otro, cada uno ocupa la pantalla. Al llegar, el numero se coloca y la foto hace un zoom suave -->
+    <section id="distritos" class="distritos" aria-labelledby="distritosTitle">
+      <h2 id="distritosTitle" class="sr-only">Los distritos de Panem</h2>
+
+      <!-- para añadir o quitar un distrito se copia o borra un <li class="distrito"> entero -->
+      <ol class="distritos__lista" aria-label="Los doce distritos">
+
+            <li class="distrito" id="distrito-01">
+              <article class="distrito__panel" aria-labelledby="distrito-01-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-01.webp" alt="Joyero del Distrito 1" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">01</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-01-titulo" class="distrito__titulo texto-oro">Distrito 01</h3>
+                    <p class="distrito__industria">Joyas y lujo</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 1 es uno de los principales centros de producción de artículos de lujo de Panem. Está especializado en la fabricación de joyería, objetos decorativos y productos exclusivos destinados principalmente al Capitolio. Su industria representa la sofisticación, la elegancia y el alto nivel de vida de nuestra nación.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-02">
+              <article class="distrito__panel" aria-labelledby="distrito-02-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-02.webp" alt="Cantero del Distrito 2" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">02</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-02-titulo" class="distrito__titulo texto-oro">Distrito 02</h3>
+                    <p class="distrito__industria">Cantería y defensa</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 2 desempeña un papel fundamental en la infraestructura y protección de Panem. Su actividad se centra en la cantería, la construcción y la producción de materiales destinados a grandes proyectos arquitectónicos y militares. También destaca por la formación de agentes de paz y su contribución a la seguridad nacional.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-03">
+              <article class="distrito__panel" aria-labelledby="distrito-03-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-03.webp" alt="Técnica del Distrito 3" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">03</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-03-titulo" class="distrito__titulo texto-oro">Distrito 03</h3>
+                    <p class="distrito__industria">Tecnología</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 3 es el motor tecnológico de Panem. En sus fábricas se diseñan y ensamblan aparatos electrónicos, ordenadores y maquinaria de precisión. Gracias al ingenio de sus trabajadores, el Capitolio dispone de los avances que hacen posible el progreso de nuestra nación.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-04">
+              <article class="distrito__panel" aria-labelledby="distrito-04-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-04.webp" alt="Pescador del Distrito 4" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">04</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-04-titulo" class="distrito__titulo texto-oro">Distrito 04</h3>
+                    <p class="distrito__industria">Pesca</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 4 abastece a Panem con los frutos del mar. Sus pescadores dominan las redes, los anzuelos y la navegación, y su trabajo llena cada día las mesas del Capitolio de pescado y marisco. Es un distrito próspero y orgulloso de su tradición marinera.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-05">
+              <article class="distrito__panel" aria-labelledby="distrito-05-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-05.webp" alt="Operario del Distrito 5" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">05</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-05-titulo" class="distrito__titulo texto-oro">Distrito 05</h3>
+                    <p class="distrito__industria">Energía</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 5 genera la electricidad que ilumina Panem. Sus centrales y presas trabajan sin descanso para que el Capitolio, sus calles y sus pantallas nunca se queden a oscuras. Su labor garantiza el funcionamiento de toda la nación.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-06">
+              <article class="distrito__panel" aria-labelledby="distrito-06-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-06.webp" alt="Maquinista del Distrito 6" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">06</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-06-titulo" class="distrito__titulo texto-oro">Distrito 06</h3>
+                    <p class="distrito__industria">Transporte</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 6 es el corazón de la red de transportes de Panem. En sus talleres se construyen y reparan los trenes, aerodeslizadores y vehículos que conectan el Capitolio con cada rincón del país, asegurando que nada ni nadie quede fuera de su alcance.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-07">
+              <article class="distrito__panel" aria-labelledby="distrito-07-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-07.webp" alt="Leñadora del Distrito 7" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">07</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-07-titulo" class="distrito__titulo texto-oro">Distrito 07</h3>
+                    <p class="distrito__industria">Madera</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 7 cuida los grandes bosques de Panem. Sus trabajadores talan, transportan y transforman la madera en tablones, muebles y papel. Su esfuerzo levanta las construcciones de nuestra nación y abastece de materia prima al Capitolio.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-08">
+              <article class="distrito__panel" aria-labelledby="distrito-08-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-08.webp" alt="Tejedora del Distrito 8" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">08</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-08-titulo" class="distrito__titulo texto-oro">Distrito 08</h3>
+                    <p class="distrito__industria">Textil</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 8 viste a Panem. En sus telares y fábricas se producen los tejidos con los que se confecciona la ropa del Capitolio y los uniformes blancos de los agentes de paz. Su industria une la precisión y la constancia al servicio de la nación.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-09">
+              <article class="distrito__panel" aria-labelledby="distrito-09-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-09.webp" alt="Agricultor del Distrito 9" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">09</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-09-titulo" class="distrito__titulo texto-oro">Distrito 09</h3>
+                    <p class="distrito__industria">Cereales</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 9 cultiva y procesa el grano de Panem. Sus extensos campos de trigo y sus molinos producen la harina con la que se elabora el pan que alimenta a toda la nación, desde los distritos hasta el Capitolio.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-10">
+              <article class="distrito__panel" aria-labelledby="distrito-10-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-10.webp" alt="Ganadero del Distrito 10" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">10</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-10-titulo" class="distrito__titulo texto-oro">Distrito 10</h3>
+                    <p class="distrito__industria">Ganadería</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 10 se dedica a la cría de ganado. Sus granjas y ranchos proporcionan la carne, la leche y el cuero que consume Panem. Su trabajo, paciente y constante, es esencial para el abastecimiento del Capitolio.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-11">
+              <article class="distrito__panel" aria-labelledby="distrito-11-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-11.webp" alt="Recolectora del Distrito 11" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">11</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-11-titulo" class="distrito__titulo texto-oro">Distrito 11</h3>
+                    <p class="distrito__industria">Agricultura</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 11 es el gran huerto de Panem. En sus inmensos campos se cultivan frutas, verduras y algodón que llegan cada temporada al Capitolio. Sus cosechas sostienen la abundancia de la que disfruta nuestra nación.</p>
+                </div>
+              </article>
+            </li>
+
+            <li class="distrito" id="distrito-12">
+              <article class="distrito__panel" aria-labelledby="distrito-12-titulo">
+                <figure class="distrito__foto">
+                  <img src="img/distritos/distrito-12.webp" alt="Minero del Distrito 12" loading="lazy" width="800" height="1000" />
+                </figure>
+                <div class="distrito__info">
+                  <span class="distrito__num" aria-hidden="true">12</span>
+                  <div class="distrito__cabecera">
+                    <h3 id="distrito-12-titulo" class="distrito__titulo texto-oro">Distrito 12</h3>
+                    <p class="distrito__industria">Minería</p>
+                  </div>
+                  <p class="distrito__texto">El Distrito 12 extrae el carbón que mueve las fábricas y calienta los hogares de Panem. Sus mineros descienden cada día a las profundidades de la tierra para abastecer a la nación con el combustible que impulsa su industria.</p>
+                </div>
+              </article>
+            </li>
+
+      </ol>
+    </section>
+
+    <!-- final: lo que aparece despues de pasar los distritos -->
+    <section id="despues" class="grid min-h-[70svh] place-items-center bg-hollin px-6 text-center">
+      <div class="reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oro-claro sm:text-sm">Doce distritos · Un Capitolio</p>
+        <h2 class="texto-oro mt-4 font-capitolio text-3xl uppercase tracking-[0.1em] sm:text-5xl">Panem hoy, mañana y siempre</h2>
+        <a href="victorias.html" class="btn-capitolio mt-10">Ver los vencedores</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
+    <p>Que la suerte esté siempre de vuestra parte</p>
+  </footer>
+
+  <!-- librerias: gsap, scrolltrigger y lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="js/distritos.js"></script>
+</body>
+</html>
