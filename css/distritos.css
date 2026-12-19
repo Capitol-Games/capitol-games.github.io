@@ -31,22 +31,24 @@
     }
   }
 
-  /* foto: persona recortada sin fondo, centrada en su columna y con margen alrededor */
+  /* foto: medallon con la persona. La caja de la imagen mide lo mismo que la foto (sin huecos),
+     asi la foto queda centrada de verdad con el bloque de texto */
   .distrito__foto {
     display: flex;
     justify-content: center;
-    align-items: flex-end;
+    align-items: center;
   }
   .distrito__foto img {
-    width: auto;
-    height: 40svh;
-    max-width: 100%;
-    object-fit: contain;
-    object-position: bottom;
+    width: min(80%, 20rem);
+    height: auto;
     filter: drop-shadow(0 20px 40px rgb(0 0 0 / .4));
   }
   @media (min-width: 64rem) {
-    .distrito__foto img { height: min(78svh, 52rem); }
+    /* ancho maximo segun la pantalla, para que en pantallas bajitas no se salga */
+    .distrito__foto img { width: min(100%, 34rem, 62svh); }
+    /* todas las fotos tienen el circulo en el mismo sitio (al 59 % de alto):
+       se sube un poco para que el centro del circulo quede a la altura del centro del texto */
+    .distrito__foto img { translate: 0 -9.4%; }
   }
 
   /* bloque de texto: es un contenedor, asi el numero y el titulo se ajustan a su ancho en cualquier pantalla */
