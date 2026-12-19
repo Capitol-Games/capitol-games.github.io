@@ -64,23 +64,24 @@
           <div class="hs-shade absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
           <!-- Texto principal -->
-          <div class="hs-copy relative z-10 max-w-[640px]">
-            <p class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[18px] tracking-[0.2em] text-oro-claro m-0 mb-1.5" style="--d: .15s">PRESIDENTE</p>
-            <h1 id="hs-titulo" class="hs-in text-oro-claro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.03em] text-[58px] sm:text-[96px] lg:text-[160px]" style="--d: .3s">SNOW</h1>            <div class="hs-line hs-in w-[92px] h-[1px] my-4 sm:my-5 lg:mt-[26px] lg:mb-3.5" style="--d: .7s" aria-hidden="true"></div>
-            <p class="hs-sub hs-in text-[9px] sm:text-[10px] lg:text-[11px] tracking-[0.2em] text-oro-claro m-0" style="--d: .85s">EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM</p>
+          <div class="hs-copy relative z-10 max-w-[460px] lg:max-w-[540px] self-center lg:self-end lg:mb-10">
+            <p class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[16px] tracking-[0.22em] text-oro-claro m-0 mb-2" style="--d: .15s">PRESIDENTE</p>
+            <h1 id="hs-titulo" class="hs-in text-oro-claro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.04em] text-[52px] sm:text-[76px] lg:text-[104px]" style="--d: .3s">SNOW</h1>
+            <p class="hs-sub hs-in text-[9px] sm:text-[11px] lg:text-[13px] tracking-[0.2em] text-oro-claro m-0 mt-4 lg:mt-5" style="--d: .85s">EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM</p>
+            <div class="hs-line hs-in w-[150px] sm:w-[210px] lg:w-[250px] h-[1px] mt-4 lg:mt-5" style="--d: .7s" aria-hidden="true"></div>
           </div>
         </div>
       </section>
-      <!-- FRANJA SEPARADA-->
+    </main>
+    <!-- FRANJA SEPARADA-->
      <section aria-label="Lema del Capitolio" class="hs-band relative z-20 w-full bg-sangre-oscura">
         <div class="hs-band__box flex w-full items-center justify-center gap-4 sm:gap-7 lg:gap-10 px-5 py-6 sm:px-10 sm:py-8 lg:px-[90px] lg:py-9" data-img-estado="cargando">
           <img src="img/snow/sello.webp" alt="Emblema del Capitolio" class="hs-band__emblema shrink-0 select-none" onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
           <p class="hs-band__texto font-capitolio m-0 whitespace-nowrap text-[11px] sm:text-base lg:text-[clamp(0.95rem,1.65vw,1.65rem)] tracking-[0.08em] sm:tracking-[0.12em] leading-none">«PANEM HOY. PANEM MAÑANA. PANEM PARA SIEMPRE».</p>
         </div>
       </section>
-    </main>
 
-    <!-- CABECERA SNOW -->
+    <!-- QUIÉN ES SNOW -->
     <section id="quien-es-snow" aria-labelledby="qes-titulo" class="relative bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
       <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="reveal">
@@ -95,6 +96,105 @@
         </figure>
       </div>
     </section>
+
+    <section id="simbolo-poder" aria-labelledby="sp-titulo" class="relative overflow-hidden bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+      <div class="mx-auto max-w-6xl">
+        <div class="mb-10 flex flex-col gap-3 sm:mb-14">
+          <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0">Archivo del Capitolio · Firma 02</p>
+          <h2 id="sp-titulo" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[0.04em] m-0">El símbolo del poder</h2>
+          <div class="w-20 h-[1px] bg-oro-claro/45 mt-1" aria-hidden="true"></div>
+        </div>
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-6">
+            <div class="rosa-visor relative aspect-square w-full max-w-xl mx-auto" data-estado="cargando">
+              <model-viewer id="visorRosa" src="models/white rose 3d model.glb" alt="Modelo 3D interactivo de la rosa blanca de Coriolanus Snow" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="0deg 75deg 105%" shadow-intensity="0" exposure="0.95" environment-image="neutral" disable-zoom interaction-prompt="auto" class="h-full w-full"></model-viewer>
+              <div class="rosa-fallback pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center" aria-hidden="true">
+                <span class="font-capitolio text-xs tracking-[0.22em] text-oro-claro uppercase">Cargando modelo 3D</span>
+                <p class="m-0 text-xs font-light text-ceniza/75">Si no aparece, comprueba <code>models/white rose 3d model.glb</code>.</p>
+              </div>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="resetRosa" class="menu-btn font-capitolio text-xs uppercase">Centrar vista</button>
+                <button type="button" id="toggleRotacionRosa" aria-pressed="true" class="sp-btn font-capitolio text-xs uppercase">Pausar giro</button>
+              </div>
+              <span class="text-[11px] tracking-[0.14em] text-ceniza/65 uppercase">Arrastra para rotar</span>
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/90 m-0">En la solapa de Coriolanus Snow, la rosa blanca no es un adorno ni una reliquia: es una firma activa, una advertencia directa y la prueba de que el Capitolio impone su orden sobre la naturaleza.</p>
+            <blockquote class="sp-cita m-0 px-5 py-4">
+              <p class="font-capitolio text-sm sm:text-base tracking-[0.1em] leading-[1.6] text-oro-claro m-0">«La nieve cae sobre todo, pero su aroma siempre anuncia al presidente».</p>
+            </blockquote>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <article class="sp-ficha p-4">
+                <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Firma</p>
+                <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Rosa blanca genética sin espinas.</p>
+              </article>
+              <article class="sp-ficha p-4">
+                <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Presencia</p>
+                <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Sangre y cobre antes de entrar.</p>
+              </article>
+              <article class="sp-ficha p-4">
+                <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Doctrina</p>
+                <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Control total y elegancia fría.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- LEGADO -->
+     <section id="legado-snow" aria-labelledby="legado-titulo" class="relative overflow-hidden bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+      <div class="mx-auto max-w-6xl">
+         <div class="mb-10 flex flex-col gap-3 sm:mb-14">
+            <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0">Archivo del Capitolio · Expediente 03</p>
+            <h2 id="legado-titulo" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[0.04em] m-0">El legado de Snow</h2>
+            <div class="w-20 h-[1px] bg-oro-claro/45 mt-1" aria-hidden="true"></div>
+            <p class="max-w-3xl text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0 pt-2">Décadas después de su ascenso, la huella de Coriolanus Snow no se mide solo en edificios de mármol: se mide en cómo convirtió el espectáculo, el veneno y la obediencia en arquitectura estatal.</p>
+         </div>
+         <div class="grid gap-5 md:grid-cols-3">
+            <article class="legado-card flex flex-col justify-between p-6 sm:p-7">
+              <div>
+                <p class="font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase m-0 mb-2">01 · Control</p>
+                  <h3 class="font-capitolio text-lg sm:text-xl tracking-[0.06em] text-oro-palido m-0 mb-3">La arena como doctrina</h3>
+                  <p class="text-xs sm:text-sm font-light leading-[1.8] text-ceniza/85 m-0">Transformó los Juegos en una retransmisión pedagógica: cada distrito veía el castigo en directo y el Capitolio cobraba legitimidad.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-oro-claro/20 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-oro-claro/80">
+                <span>Propaganda</span>
+                <span>Panem</span>
+              </div>
+            </article>
+
+            <article class="legado-card flex flex-col justify-between p-6 sm:p-7">
+              <div>
+                <p class="font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase m-0 mb-2">02 · Método</p>
+                <h3 class="font-capitolio text-lg sm:text-xl tracking-[0.06em] text-oro-palido m-0 mb-3">Cortesía y veneno</h3>
+                <p class="text-xs sm:text-sm font-light leading-[1.8] text-ceniza/85 m-0">Nunca separó la etiqueta de la amenaza. Quien se sentaba a su mesa sabía que el brindis podía ser tanto un ascenso como una sentencia.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-oro-claro/20 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-oro-claro/80">
+                <span>Mansión</span>
+                <span>Capitolio</span>
+              </div>
+            </article>
+
+            <article class="legado-card flex flex-col justify-between p-6 sm:p-7">
+              <div>
+                <p class="font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase m-0 mb-2">03 · Caída</p>
+                <h3 class="font-capitolio text-lg sm:text-xl tracking-[0.06em] text-oro-palido m-0 mb-3">Cenizas bajo la nieve</h3>
+                <p class="text-xs sm:text-sm font-light leading-[1.8] text-ceniza/85 m-0">Su imperio cayó cuando creyó que el miedo bastaba para borrar la memoria. Su último suspiro cerró una era, no el recelo que dejó atrás.</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-oro-claro/20 flex items-center justify-between text-[11px] tracking-[0.14em] uppercase text-oro-claro/80">
+                <span>Epílogo</span>
+                <span>76.º Aniversario</span>
+              </div>
+            </article>
+         </div>
+      </div>
+     </section>
+
+
+    
 
 
 
