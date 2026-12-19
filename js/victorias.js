@@ -64,6 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   setActive(0);
 
+  // entrada de cada tributo (la usan la version de ordenador y la de movil)
+  const revealCard = (card) => gsap.timeline()
+    .from(card.querySelector(".tributo__photo"), { x: -60, opacity: 0, duration: 0.8, ease: "power3.out" })
+    .from(card.querySelector(".tributo__photo img"), { scale: 1.25, duration: 1.2, ease: "power3.out" }, 0)
+    .from(card.querySelectorAll(".tributo__info > *"), { x: 40, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.5");
+
   // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();
 
@@ -84,6 +90,16 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollTrigger: { trigger: "#victorias", start: "top top", end: "bottom top", scrub: true }
     });
 
+    gsap.from("#despues .reveal > *", {
+      y: 40, opacity: 0, stagger: 0.15, duration: 0.8,
+      scrollTrigger: { trigger: "#despues", start: "top 75%", toggleActions: "play none none reverse" }
+    });
+
+    return () => split.revert();
+  });
+
+  // ordenador: la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", () => {
     // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, y snap para que pare en cada tributo
     // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
     const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
@@ -110,24 +126,38 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    const revealCard = (card) => gsap.timeline()
-      .from(card.querySelector(".tributo__photo"), { x: -60, opacity: 0, duration: 0.8, ease: "power3.out" })
-      .from(card.querySelector(".tributo__photo img"), { scale: 1.25, duration: 1.2, ease: "power3.out" }, 0)
-      .from(card.querySelectorAll(".tributo__info > *"), { x: 40, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.5");
-
     cards.forEach((card, i) => {
       const tl = revealCard(card).pause();
       ScrollTrigger.create(i === 0
         ? { trigger: section, start: "top 65%", animation: tl, toggleActions: "play none none reverse" }
         : { trigger: card, containerAnimation: horizontal, start: "left 70%", animation: tl, toggleActions: "play none none reverse" });
     });
+  });
 
-    gsap.from("#despues .reveal > *", {
-      y: 40, opacity: 0, stagger: 0.15, duration: 0.8,
-      scrollTrigger: { trigger: "#despues", start: "top 75%", toggleActions: "play none none reverse" }
-    });
+  // movil: carrusel que se desliza con el dedo (scroll-snap en el CSS), sin pin
+  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 47.99rem)", () => {
+    const viewport = document.querySelector(".tributos__viewport");
+    const hint = document.querySelector(".swipe-hint");
+    viewport.setAttribute("data-lenis-prevent", "");
+    // cada tarjeta empieza escondida y se anima la primera vez que llega al centro
+    const entradas = cards.map((card) => revealCard(card).pause());
+    const mostrar = (i) => entradas[i].play();
+    const alDeslizar = () => {
+      const i = gsap.utils.clamp(0, total - 1, Math.round(viewport.scrollLeft / viewport.clientWidth));
+      setActive(i);
+      mostrar(i);
+      if (viewport.scrollLeft > 20) hint.classList.add("is-hidden");
+    };
+    viewport.addEventListener("scroll", alDeslizar, { passive: true });
+    ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => mostrar(0) });
 
-    return () => split.revert();
+    return () => {
+      viewport.removeEventListener("scroll", alDeslizar);
+      viewport.removeAttribute("data-lenis-prevent");
+      viewport.scrollLeft = 0;
+      hint.classList.remove("is-hidden");
+      entradas.forEach((tl) => tl.revert());
+    };
   });
 
   mm.add("(prefers-reduced-motion: reduce)", () => {
