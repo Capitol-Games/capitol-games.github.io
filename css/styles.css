@@ -435,3 +435,63 @@
     .momentos.is-horizontal .momento__info { min-height: 6.5rem; }
   }
 }
+
+/* boton de musica */
+@layer components {
+  .musica-btn {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border: 1px solid var(--color-oro-claro, #e6c777);
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.75);
+    color: var(--color-oro-claro, #e6c777);
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .musica-btn:hover { background: var(--color-oro-claro, #e6c777); color: #1a0506; }
+  .musica-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .musica-btn svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .musica-btn .altavoz { fill: currentColor; }
+
+  /* tachado cuando no suena, con ondas cuando suena */
+  .musica-btn .ondas { display: none; }
+  .musica-btn.is-on .ondas { display: inline; }
+  .musica-btn.is-on .cruz { display: none; }
+}
+
+/* menu destello */
+@layer animaciones {
+  .menu-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgb(255 251 235 / .9), transparent);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .menu-btn:hover::after { animation: destello-raton .9s ease-in-out; }
+  }
+  .menu-btn[aria-expanded="true"]::after { animation: destello-abrir .9s ease-in-out; }
+
+  /* son iguales pero con dos nombres, para que vuelva a pasar al hacer clic con el raton encima */
+  @keyframes destello-raton { to { transform: translateX(230%); } }
+  @keyframes destello-abrir { to { transform: translateX(230%); } }
+}

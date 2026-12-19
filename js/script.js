@@ -317,3 +317,37 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 })();
+
+// musica
+(() => {
+  const musica = document.querySelector("#musica");
+  const boton = document.querySelector("#musicaBtn");
+  if (!musica || !boton) return;
+
+  musica.volume = 0.3; // volumen, de 0 a 1
+
+  const eventos = ["click", "touchend", "keydown"];
+  const empezar = (e) => {
+    if (e && boton.contains(e.target)) return;
+    musica.play().catch(() => {});
+  };
+  const dejarDeEscuchar = () => eventos.forEach((ev) => document.removeEventListener(ev, empezar));
+
+  eventos.forEach((ev) => document.addEventListener(ev, empezar));
+
+  // cuando ya suena deja de escuchar, asi no vuelve sola si alguien la quita
+  musica.addEventListener("playing", dejarDeEscuchar, { once: true });
+    const pintar = (suena) => {
+    boton.classList.toggle("is-on", suena);
+    boton.setAttribute("aria-label", suena ? "Quitar música" : "Activar música");
+  };
+  musica.addEventListener("play", () => pintar(true));
+  musica.addEventListener("pause", () => pintar(false));
+
+  boton.addEventListener("click", () => {
+    if (musica.paused) musica.play().catch(() => {});
+    else musica.pause();
+  });
+
+  empezar();
+})();
