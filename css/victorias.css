@@ -97,7 +97,7 @@
   .hero__cta:hover, .hero__cta:focus-visible { color: var(--color-oro-claro); }
 
   /* tributos: cada tarjeta ocupa 100vw y el carril (track) se mueve con gsap */
-  .tributos__viewport { min-height: 0; }
+  .tributos__viewport { min-height: 0; overflow: hidden; }
   .tributos__track { width: max-content; }
 
   .tributo {
