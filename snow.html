@@ -28,76 +28,75 @@
         --font-boletin: "Inter", system-ui, sans-serif;
       }
     </style>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/snow.css" />
 
   </head>
 
-  <body class="bg-hollin text-ceniza font-panem">
+  <body class="bg-hollin text-ceniza font-panem antialiased">
+
+    <a href="#hero-snow" class="skip-link">Saltar al contenido</a>
+    <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
+      <nav class="menu" aria-label="Navegación principal">
+        <button id="menuBtn" class="menu-btn font-panem font-medium text-sm sm:text-base"
+        aria-expanded="false" aria-controls="menuPanel">MENÚ</button>
+
+        <ul id="menuPanel" class="menu-panel" inert>
+          <li><a href="index.html" class="menu-link">Inicio</a></li>
+          <li><a href="#hero-snow" class="menu-link" data-lenis-link>Presidente Snow</a></li>
+          <li><a href="distritos.html" class="menu-link">Los distritos</a></li>
+          <li><a href="victorias.html" class="menu-link">Ver vencedores</a></li>
+        </ul>
+      </nav>
+    </header>
+
     <main>
-      <section
-          id="hero-snow"
-          aria-labelledby="hs-titulo"
-          class="relative isolate overflow-hidden bg-hollin font-panem"
-          style="background-image: url('img/snow/SNOWcabecera.webp'); background-size: cover; background-position: center;"
-        >
-        <div
-          class="hs-hero relative min-h-[420px] sm:min-h-[540px] lg:min-h-[720px] flex items-end px-5 py-7 sm:px-10 sm:py-12 lg:px-[90px] lg:py-[70px]"
-        >
-        <div
-          class="hs-layer hs-drape -inset-[3%] -z-10 will-change-transform"
-          data-depth="10"
-          aria-hidden="true"
-        ></div>
-        <div
-          class="hs-layer hs-photo -inset-[3%] -z-10 will-change-transform"
-          data-depth="18"
-          role="img"
-          aria-label="Retrato del Presidente Snow"
-        ></div>
-        <div
-          class="hs-shade inset-0 -z-10 pointer-events-none"
-          aria-hidden="true"
-        ></div>
-        <div class="hs-copy relative max-w-[640px]">
-          <p
-            class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[18px] tracking-[0.2em] text-ceniza/80 m-0 mb-1.5"
-            style="--d: .15s"
-          >
-            PRESIDENTE
-          </p>
-          <h1
-            id="hs-titulo"
-            class="hs-in texto-oro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.03em] text-[58px] sm:text-[96px] lg:text-[160px]"
-            style="--d: .3s"
-          >
-          SNOW
-          </h1>
-          <div
-            class="hs-line hs-in w-[92px] h-[1px] my-4 sm:my-5 lg:mt-[26px] lg:mb-3.5"
-            style="--d: .7s"
-            aria-hidden="true"
-          ></div>
-          <p
-            class="hs-sub hs-in text-[9px] sm:text-[10px] lg:text-[11px] tracking-[0.2em] text-oro-claro m-0"
-            style="--d: .85s"
-          >
-            EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM
-          </p>
+      <!-- CABECERA SNOW -->
+      <section id="hero-snow" aria-labelledby="hs-titulo" class="relative isolate overflow-hidden bg-hollin font-panem">
+        <div class="hs-hero relative min-h-[420px] sm:min-h-[540px] lg:min-h-[720px] flex items-end px-5 py-7 sm:px-10 sm:py-12 lg:px-[90px] lg:py-[70px]">
+            
+          <div class="hs-layer hs-drape absolute inset-0 will-change-transform" data-depth="10" aria-hidden="true"></div>
+
+          <!-- Foto de fondo -->
+          <div class="hero__bg hs-layer hs-photo absolute inset-0 will-change-transform" data-depth="18" data-img-estado="cargando" aria-hidden="true">
+            <img src="img/snow/SNOWcabecera.webp" alt="" class="h-full w-full object-cover object-[68%_16%]" onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
+          </div>
+
+          <div class="hs-shade absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Texto principal -->
+          <div class="hs-copy relative z-10 max-w-[640px]">
+            <p class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[18px] tracking-[0.2em] text-oro-claro m-0 mb-1.5" style="--d: .15s">PRESIDENTE</p>
+            <h1 id="hs-titulo" class="hs-in text-oro-claro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.03em] text-[58px] sm:text-[96px] lg:text-[160px]" style="--d: .3s">SNOW</h1>            <div class="hs-line hs-in w-[92px] h-[1px] my-4 sm:my-5 lg:mt-[26px] lg:mb-3.5" style="--d: .7s" aria-hidden="true"></div>
+            <p class="hs-sub hs-in text-[9px] sm:text-[10px] lg:text-[11px] tracking-[0.2em] text-oro-claro m-0" style="--d: .85s">EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM</p>
           </div>
         </div>
-        <div
-          class="hs-band hs-in relative z-10 flex items-center justify-center text-center px-5 py-5 sm:px-10 lg:px-[90px] lg:py-[32px]"
-          style="--d: 1.1s"
-        >
-          <p
-            class="font-capitolio m-0 text-[11px] sm:text-sm lg:text-[16px] tracking-[0.14em] leading-[1.7] text-ceniza/90"
-          >
-            «PANEM HOY, PANEM MAÑANA, PANEM PARA SIEMPRE».
-          </p>
+      </section>
+      <!-- FRANJA SEPARADA-->
+     <section aria-label="Lema del Capitolio" class="hs-band relative z-20 w-full bg-sangre-oscura">
+        <div class="hs-band__box flex w-full items-center justify-center gap-4 sm:gap-7 lg:gap-10 px-5 py-6 sm:px-10 sm:py-8 lg:px-[90px] lg:py-9" data-img-estado="cargando">
+          <img src="img/snow/sello.webp" alt="Emblema del Capitolio" class="hs-band__emblema shrink-0 select-none" onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
+          <p class="hs-band__texto font-capitolio m-0 whitespace-nowrap text-[11px] sm:text-base lg:text-[clamp(0.95rem,1.65vw,1.65rem)] tracking-[0.08em] sm:tracking-[0.12em] leading-none">«PANEM HOY. PANEM MAÑANA. PANEM PARA SIEMPRE».</p>
         </div>
-       
-     </section>
+      </section>
     </main>
+
+    <!-- CABECERA SNOW -->
+    <section id="quien-es-snow" aria-labelledby="qes-titulo" class="relative bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+      <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div class="reveal">
+          <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0 mb-3">Archivo del Capitolio · Expediente 01</p>
+          <h2 id="qes-titulo" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[0.04em] m-0 mb-6">¿Quién es Coriolanus Snow?</h2>
+          <div class="w-16 h-[1px] bg-oro-claro/40 mb-6" aria-hidden="true"></div>
+          <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0 mb-4">Nacido en el seno de una de las familias más prestigiosas del Capitolio, Coriolanus Snow reconstruyó su apellido desde las cenizas de los Días Oscuros hasta convertirse en el presidente más temido y calculador de la historia de Panem.</p>
+          <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0">Bajo su mandato, el control absoluto y la elegancia se fundieron en una misma estrategia: mantener la paz a través del miedo, el espectáculo y una impecable rosa blanca siempre prendida en la solapa.</p>
+        </div>
+        <figure class="snow-marco relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 lg:ml-auto m-0 overflow-hidden bg-sangre-oscura" data-img-estado="cargando">
+          <img src="img/snow/SNOWsegundaseccion.webp" alt="Retrato de Coriolanus Snow en el Capitolio" loading="lazy" class="h-full w-full object-cover object-top" onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
+        </figure>
+      </div>
+    </section>
+
+
 
     
 
@@ -113,7 +112,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-    <script src="js/script.js"></script>
+    <script src="js/snow.js"></script>
 
   </body>
 </html>
