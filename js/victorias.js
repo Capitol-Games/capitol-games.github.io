@@ -85,7 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, y snap para que pare en cada tributo
-    const getDistance = () => track.scrollWidth - window.innerWidth;
+    // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
+    const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
 
     const horizontal = gsap.to(track, {
       x: () => -getDistance(),
