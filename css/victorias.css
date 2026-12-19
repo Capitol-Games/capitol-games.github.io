@@ -216,9 +216,11 @@
     }
     .tributos__viewport::-webkit-scrollbar { display: none; }
     .tributo { scroll-snap-align: center; scroll-snap-stop: always; }
+    /* en movil el aviso de arriba sobra, se queda solo el de abajo y siempre visible */
+    .tributos__hint { display: none; }
     .swipe-hint {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start; /* a la izquierda, en la misma linea que "Tributos" y "Vencedores" */
       gap: .5rem;
       padding: 0 1rem 1.75rem;
       font-size: .75rem;
@@ -226,9 +228,8 @@
       letter-spacing: .14em;
       text-transform: uppercase;
       color: var(--color-oro-claro);
-      transition: opacity .4s;
     }
-    .swipe-hint.is-hidden { opacity: 0; }
+    @media (min-width: 40rem) { .swipe-hint { padding-inline: 2rem; } }
   }
 
   /* progreso: las rayitas de arriba, se pintan con la clase is-done */

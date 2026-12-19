@@ -65,10 +65,11 @@ document.addEventListener("DOMContentLoaded", () => {
   setActive(0);
 
   // entrada de cada tributo (la usan la version de ordenador y la de movil)
+  // fromTo con el valor final puesto a mano: asi la foto siempre acaba a scale 1 y se ve el marco dorado
   const revealCard = (card) => gsap.timeline()
-    .from(card.querySelector(".tributo__photo"), { x: -60, opacity: 0, duration: 0.8, ease: "power3.out" })
-    .from(card.querySelector(".tributo__photo img"), { scale: 1.25, duration: 1.2, ease: "power3.out" }, 0)
-    .from(card.querySelectorAll(".tributo__info > *"), { x: 40, opacity: 0, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.5");
+    .fromTo(card.querySelector(".tributo__photo"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power3.out" })
+    .fromTo(card.querySelector(".tributo__photo img"), { scale: 1.25 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0)
+    .fromTo(card.querySelectorAll(".tributo__info > *"), { x: 40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.5");
 
   // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();
@@ -137,7 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // movil: carrusel que se desliza con el dedo (scroll-snap en el CSS), sin pin
   mm.add("(prefers-reduced-motion: no-preference) and (max-width: 47.99rem)", () => {
     const viewport = document.querySelector(".tributos__viewport");
-    const hint = document.querySelector(".swipe-hint");
     viewport.setAttribute("data-lenis-prevent", "");
     // cada tarjeta empieza escondida y se anima la primera vez que llega al centro
     const entradas = cards.map((card) => revealCard(card).pause());
@@ -146,7 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const i = gsap.utils.clamp(0, total - 1, Math.round(viewport.scrollLeft / viewport.clientWidth));
       setActive(i);
       mostrar(i);
-      if (viewport.scrollLeft > 20) hint.classList.add("is-hidden");
     };
     viewport.addEventListener("scroll", alDeslizar, { passive: true });
     ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => mostrar(0) });
@@ -155,7 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
       viewport.removeEventListener("scroll", alDeslizar);
       viewport.removeAttribute("data-lenis-prevent");
       viewport.scrollLeft = 0;
-      hint.classList.remove("is-hidden");
       entradas.forEach((tl) => tl.revert());
     };
   });
