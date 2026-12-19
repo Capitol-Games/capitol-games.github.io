@@ -1,7 +1,18 @@
 @layer components {
   #hero-snow .hs-band {
-    background: color-mix(in srgb, var(--color-sangre-oscura) 88%, var(--color-hollin));
-    border-top: 1px solid color-mix(in srgb, var(--color-oro-claro) 24%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-oro-claro) 16%, transparent);
+    background: var(--color-sangre-oscura);
+    border-top: 1px solid color-mix(in srgb, var(--color-oro-claro) 28%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-oro-claro) 18%, transparent);
+  }
+}
+@layer components {
+  .hs-band {
+    display: block;
+    width: 100%;
+    clear: both;
+    float: none;
+    background: var(--color-sangre-oscura);
+    border-top: 1px solid color-mix(in srgb, var(--color-oro-claro) 26%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-oro-claro) 18%, transparent);
   }
 }
