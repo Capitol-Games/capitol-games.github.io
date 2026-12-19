@@ -204,6 +204,33 @@
   .tributo__seal { width: clamp(3rem, 6vw, 6rem); height: auto; margin-inline: auto; align-self: center; }
   @media (max-width: 39.99rem) { .tributo__seal { display: none; } }
 
+  /* movil: carrusel que se desliza con el dedo, cada tributo encaja en el centro (scroll-snap) */
+  .swipe-hint { display: none; }
+  @media (max-width: 47.99rem) {
+    .tributos__viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .tributos__viewport::-webkit-scrollbar { display: none; }
+    .tributo { scroll-snap-align: center; scroll-snap-stop: always; }
+    .swipe-hint {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+      padding: 0 1rem 1.75rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--color-oro-claro);
+      transition: opacity .4s;
+    }
+    .swipe-hint.is-hidden { opacity: 0; }
+  }
+
   /* progreso: las rayitas de arriba, se pintan con la clase is-done */
   .progress li {
     width: clamp(1.75rem, 4vw, 4rem);
@@ -226,8 +253,13 @@
   .btn-oro:hover, .btn-oro:focus-visible { background: var(--color-oro-claro); color: var(--color-hollin); transform: translateY(-2px); }
 }
 
-/* animaciones hechas con @keyframes (las brasas de la arena) */
+/* animaciones hechas con @keyframes (las brasas de la arena y la flecha de deslizar) */
 @layer animaciones {
+  .swipe-hint span { display: inline-block; animation: empujar 1.2s ease-in-out infinite; }
+  @keyframes empujar {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(6px); }
+  }
 
   .embers { pointer-events: none; }
   .embers span {
