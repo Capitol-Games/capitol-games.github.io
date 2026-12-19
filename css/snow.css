@@ -91,7 +91,72 @@
   }
 }
 
+@layer components {
+  @media (max-width: 639.99px) {
+    /* Cabecera a pantalla completa real y sin huecos */
+    #hero-snow .hs-hero {
+      min-height: 100svh;
+      align-items: flex-end;
+    }
 
+    /* Evita que el lema se salga o se recorte por la derecha */
+    .hs-band,
+    .hs-band__box {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .hs-band__box {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 1.25rem 0.75rem;
+      box-sizing: border-box;
+    }
+
+    .hs-band__texto {
+      white-space: nowrap;
+      max-width: 100%;
+      font-size: clamp(0.56rem, 2.55vw, 0.85rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* Evita que "EXPEDIENTE 01" parta el número en otra línea */
+    #quien-es-snow p.font-capitolio {
+      white-space: nowrap;
+      font-size: clamp(0.58rem, 2.6vw, 0.75rem);
+      letter-spacing: 0.12em;
+    }
+  }
+}
+@layer components {
+  /* Evita que el header fijo tape la parte superior de la cara de Snow al entrar */
+  #hero-snow {
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (max-width: 639.99px) {
+    /* Mantiene el emblema y el lema centrados sin recortar por la derecha */
+    .hs-band__box {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 1.25rem 0.75rem;
+    }
+
+    .hs-band__texto {
+      max-width: 100%;
+      white-space: nowrap;
+      font-size: clamp(0.5rem, 2.35vw, 0.8rem);
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+    }
+  }
+}
 
 @layer components {
   .snow-marco {
@@ -171,10 +236,9 @@
 
 @layer components {
   .rosa-visor {
-    background:
-      radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--color-oro) 20%, transparent), transparent 65%),
-      var(--color-sangre-oscura);
-    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 36%, transparent);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 
   .rosa-visor[data-estado="lista"] .rosa-fallback {
@@ -188,6 +252,7 @@
   }
 
   #visorRosa {
+    background: transparent;
     --poster-color: transparent;
     cursor: grab;
   }
@@ -219,5 +284,19 @@
   .sp-btn:focus-visible {
     background: color-mix(in srgb, var(--color-oro) 22%, transparent);
     color: var(--color-oro-palido, var(--color-oro-claro));
+  }
+}
+@layer components {
+  .legado-card {
+    position: relative;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-sangre-oscura) 88%, transparent), color-mix(in srgb, var(--color-hollin) 95%, transparent));
+    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 28%, transparent);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .legado-card:hover,
+  .legado-card:focus-within {
+    border-color: color-mix(in srgb, var(--color-oro-claro) 65%, transparent);
+    transform: translateY(-3px);
   }
 }
