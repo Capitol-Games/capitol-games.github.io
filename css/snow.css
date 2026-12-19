@@ -168,3 +168,56 @@
     display: none;
   }
 }
+
+@layer components {
+  .rosa-visor {
+    background:
+      radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--color-oro) 20%, transparent), transparent 65%),
+      var(--color-sangre-oscura);
+    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 36%, transparent);
+  }
+
+  .rosa-visor[data-estado="lista"] .rosa-fallback {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  .rosa-visor[data-estado="error"] .rosa-fallback span::after {
+    content: " · Sin archivo";
+  }
+
+  #visorRosa {
+    --poster-color: transparent;
+    cursor: grab;
+  }
+
+  #visorRosa:active {
+    cursor: grabbing;
+  }
+
+  .sp-cita {
+    background: color-mix(in srgb, var(--color-sangre-oscura) 75%, transparent);
+    border-left: 2px solid var(--color-oro-claro);
+  }
+
+  .sp-ficha {
+    background: color-mix(in srgb, var(--color-sangre-oscura) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 24%, transparent);
+  }
+
+  .sp-btn {
+    padding: 0.65rem 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 50%, transparent);
+    color: var(--color-oro-claro);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .sp-btn:hover,
+  .sp-btn:focus-visible {
+    background: color-mix(in srgb, var(--color-oro) 22%, transparent);
+    color: var(--color-oro-palido, var(--color-oro-claro));
+  }
+}

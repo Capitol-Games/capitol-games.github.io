@@ -80,7 +80,7 @@
       </section>
     </main>
 
-    <!-- CABECERA SNOW -->
+    <!-- QUIÉN ES SNOW -->
     <section id="quien-es-snow" aria-labelledby="qes-titulo" class="relative bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
       <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="reveal">
@@ -93,6 +93,54 @@
         <figure class="snow-marco relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 lg:ml-auto m-0 overflow-hidden bg-sangre-oscura" data-img-estado="cargando">
           <img src="img/snow/SNOWsegundaseccion.webp" alt="Retrato de Coriolanus Snow en el Capitolio" loading="lazy" class="h-full w-full object-cover object-top" onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
         </figure>
+      </div>
+    </section>
+
+    <!-- SIMBOLO ROSA -->
+
+    <section id="simbolo-poder" aria-labelledby="sp-titulo" class="relative overflow-hidden bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+      <div class="mx-auto max-w-6xl">
+          <div class="mb-10 flex flex-col gap-3 sm:mb-14">
+            <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0">Archivo del Capitolio · Reliquia 02</p>
+            <h2 id="sp-titulo" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[0.04em] m-0">El símbolo del poder</h2>
+            <div class="w-20 h-[1px] bg-oro-claro/45 mt-1" aria-hidden="true"></div>
+          </div>
+          <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-6">
+        <div class="rosa-visor relative aspect-square w-full max-w-xl mx-auto overflow-hidden" data-estado="cargando">
+            <model-viewer id="visorRosa" src="models/white rose 3d model.glb" alt="Modelo 3D interactivo de la rosa blanca de Coriolanus Snow" camera-controls auto-rotate rotation-per-second="14deg" camera-orbit="0deg 75deg 105%" shadow-intensity="1.2" exposure="0.95" environment-image="neutral" disable-zoom interaction-prompt="auto" class="h-full w-full"></model-viewer>          <div class="rosa-fallback pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 p-6 text-center" aria-hidden="true">
+            <span class="font-capitolio text-xs tracking-[0.22em] text-oro-claro uppercase">Cargando modelo 3D</span>
+            <p class="m-0 text-xs font-light text-ceniza/75">Si no aparece, comprueba <code>models/white rose 3d model.glb</code>.</p>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="resetRosa" class="menu-btn font-capitolio text-xs uppercase">Centrar vista</button>
+            <button type="button" id="toggleRotacionRosa" aria-pressed="true" class="sp-btn font-capitolio text-xs uppercase">Pausar giro</button>
+          </div>
+          <span class="text-[11px] tracking-[0.14em] text-ceniza/65 uppercase">Arrastra para rotar</span>
+        </div>
+      </div>
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/90 m-0">Para Coriolanus Snow, la rosa blanca nunca fue un simple adorno de solapa: era una firma, una advertencia y la prueba de que el orden del Capitolio podía imponerse incluso sobre la naturaleza.</p>
+        <blockquote class="sp-cita m-0 px-5 py-4">
+          <p class="font-capitolio text-sm sm:text-base tracking-[0.1em] leading-[1.6] text-oro-claro m-0">«La nieve cae sobre todo, pero su aroma siempre anuncia al presidente».</p>
+        </blockquote>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+          <article class="sp-ficha p-4">
+            <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Firma</p>
+            <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Rosa blanca genética sin espinas.</p>
+          </article>
+          <article class="sp-ficha p-4">
+            <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Rastro</p>
+            <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Sangre y cobre antes de entrar.</p>
+          </article>
+          <article class="sp-ficha p-4">
+            <p class="font-capitolio text-[10px] tracking-[0.2em] text-oro-claro uppercase m-0 mb-1.5">Mensaje</p>
+            <p class="text-xs sm:text-sm font-light text-ceniza/85 m-0">Control total y elegancia fría.</p>
+          </article>
+       </div>
+      </div>
       </div>
     </section>
 
