@@ -619,7 +619,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", (e) => {
       if (esOrdenador.matches) { mostrar(btn); return; }
       e.stopPropagation();
-      abrirGrande(btn);
+      abrirGrande(null);   // desde el mapa pequeño no se elige distrito: se elige ya dentro del grande
     });
   });
   mapa.addEventListener("click", (e) => {
@@ -629,7 +629,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // mapa grande: tocar un distrito muestra su ficha
   botonesGrande.forEach((btn) => {
     btn.setAttribute("aria-pressed", "false");
-    btn.addEventListener("click", () => { mostrar(btn); abrirFicha(); });
+    btn.addEventListener("click", () => {
+      mostrar(btn);
+      abrirFicha();
+      // si el distrito queda detras de la ficha, el mapa sube lo justo para que se vea por encima de ella
+      requestAnimationFrame(() => {
+        const tapa = window.innerHeight - ficha.offsetHeight - 12 - 24;   // donde acaba de subir la ficha (aun se esta animando)
+        const abajo = btn.getBoundingClientRect().bottom;
+        if (abajo > tapa) scrollGrande.scrollBy({ top: abajo - tapa, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      });
+    });
   });
 
   fichaCerrar.addEventListener("click", cerrarFicha);
