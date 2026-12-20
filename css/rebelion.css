@@ -51,7 +51,7 @@
     cursor: default;
   }
   .rebelion[hidden] { display: none; }
-  html.rebelion-activa { overflow-y: scroll; }   /* la barra se queda: asi la pagina no cambia de ancho (lenis ya impide el scroll) */
+  html.rebelion-activa { overflow-y: scroll; }
 
   /* la imagen: horizontal en pantallas apaisadas y vertical en el movil (picture + source) */
   .rebelion__imagen { position: absolute; inset: 0; opacity: 0; background: #0b0807; }
@@ -168,7 +168,7 @@
 }
 
 @layer animaciones {
-  /* la señal parpadea cuando se vuelve inestable (1,25 veces por segundo, por debajo del limite de 3) */
+  /* la señal parpadea cuando se vuelve inestable */
   .senal[data-estado="inestable"] .senal__punto,
   .senal[data-estado="inestable"] .senal__estado { animation: senal-parpadeo .8s steps(2, jump-none) infinite; }
 

@@ -35,7 +35,7 @@
     position: relative;
     z-index: 1;
     max-width: 44rem;
-    padding: 0 1.5rem 6.5rem;   /* abajo con margen: asi el texto no choca con la "Señal del Capitolio" */
+    padding: 0 1.5rem 6.5rem;
   }
   .capitulo__num {
     display: grid;

@@ -7,10 +7,10 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // lenis. virtualScroll: deja que los pasos de victorias/tributos del inicio (script.js) decidan que hace la rueda en su zona
+  // lenis: scroll suave, conectado con scrolltrigger
   let lenis = null;
   if (!reduceMotion.matches && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, virtualScroll: (datos) => (window.pasoRueda ? window.pasoRueda(datos) : true) });
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     if (window.ScrollTrigger) lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -24,8 +24,7 @@
     else el.scrollIntoView();
   };
 
-  // window.bloquearScroll(true/false): deja la pagina quieta (intro "Bienvenidos al Capitolio", interrupcion de la rebelion).
-  // Bloquea rueda, dedo, teclado y barra, pero sin quitar la barra de scroll (si se quita, la pagina cambia de ancho y salta)
+  // bloquearScroll(true/false): la pagina no se mueve mientras sale la bienvenida o la rebelion
   const teclasScroll = [" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"];
   let posBloqueo = null;
   const frenar = (e) => { if (e.cancelable) e.preventDefault(); };
@@ -49,7 +48,7 @@
     }
   };
 
-  // movil: al tocar un boton o enlace hace un momento lo mismo que al pasar el raton en ordenador, para que se note que se ha pulsado
+  // movil: al tocar un boton se ve un momento el efecto del hover
   const tocables = "button, a, [role='button'], .punto";
   window.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "touch") return;

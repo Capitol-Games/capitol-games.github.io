@@ -15,8 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const CLAVE_VECES = "rebelion-veces";       // cuantas han salido ya
   const FRASE = "Si nosotros ardemos, tú ardes con nosotros";
 
-  // si se entra de nuevo a la web (desde fuera, o recargando) el contador empieza de cero.
-  // Sin esto, el movil guarda el tiempo de la visita anterior y la interrupcion salta a los pocos segundos.
+  // si se entra de nuevo a la web o se recarga, el contador empieza de cero
   const nav = performance.getEntriesByType("navigation")[0];
   let vieneDeLaWeb = false;
   try { vieneDeLaWeb = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
@@ -79,9 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ---------- sonido de la interrupcion ----------
-  // audio/rallarsee.mp3 mientras la señal se raya (glitch), audio/silbido.mp3 cuando aparece el sinsajo, y otra vez rallarse en el glitch final.
-  // Si el himno estaba sonando se pausa, y al acabar sigue por donde iba.
-  // (si el usuario aun no ha tocado la pagina, el navegador no deja que suene nada)
+  // glitch: rallarsee.mp3, sinsajo: silbido.mp3. El himno se pausa y luego sigue
   const crearAudio = (src, volumen) => { const a = new Audio(src); a.preload = "auto"; a.volume = volumen; return a; };
   const rallarAudio = crearAudio("audio/rallarsee.mp3", 0.7);
   const silbidoAudio = crearAudio("audio/silbido.mp3", 0.8);
@@ -100,8 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
     rallarAudio.pause();
     silbidoAudio.pause();
     const musica = document.getElementById("musica");
-    // vuelve el himno si estaba sonando, o si eligio musica aunque el navegador aun no la hubiera dejado sonar en esta pagina.
-    // Si no quiso musica, sigue en silencio.
+    // vuelve el himno solo si habia elegido musica
     let quiereMusica = false;
     try { quiereMusica = sessionStorage.getItem("capitolio-musica") === "si"; } catch (e) {}
     if (musica && (himnoPausado || quiereMusica)) musica.play().catch(() => {});

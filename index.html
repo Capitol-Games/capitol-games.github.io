@@ -34,7 +34,7 @@
   <!-- la bienvenida sale siempre que se va al inicio. Solo se salta si ya se ha visto en esta visita
        y se llega desde el menu de otra pagina a una seccion concreta (index.html#mapa, por ejemplo) -->
   <script>try { if (sessionStorage.getItem("capitolio-bienvenida") && location.hash && location.hash !== "#inicio") document.documentElement.classList.add("ya-visto"); } catch (e) {}</script>
-  <link rel="icon" type="image/png" href="img/home/android-chrome-512x512.png" />
+  <link rel="icon" type="image/png" href="img/home/icono.png" />
 </head>
 
 <body class="bg-sangre text-ceniza font-panem antialiased is-intro">
@@ -169,7 +169,7 @@
 
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/carrozas.webp" alt="El desfile: un hombre de espaldas contempla el estadio del Capitolio lleno de público y humo de colores" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/desfile.webp" alt="El desfile: un hombre de espaldas contempla el estadio del Capitolio lleno de público y humo de colores" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">El desfile</h3>
                   
@@ -189,7 +189,7 @@
 
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/calentamiento.webp" alt="Los entrenamientos: los tributos, con uniforme negro, reunidos en un gran centro de entrenamiento" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/entrenamientos.webp" alt="Los entrenamientos: los tributos, con uniforme negro, reunidos en un gran centro de entrenamiento" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">Los entrenamientos</h3>
                   
@@ -199,7 +199,7 @@
 
             <li class="momento momento--ancha momento--abajo">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/campo-de-batalla.webp" alt="La arena: la Cornucopia en un valle verde entre montañas, rodeada por los tributos en sus plataformas" width="1200" height="800" /></div>
+                <div class="momento__photo"><img src="img/home/arena.webp" alt="La arena: la Cornucopia en un valle verde entre montañas, rodeada por los tributos en sus plataformas" width="1200" height="800" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">La arena</h3>
                   
@@ -236,7 +236,7 @@
         </div>
 
         <figure class="snow-marco presidente__figure relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 lg:ml-auto m-0 bg-sangre-oscura" data-img-estado="cargando">
-          <img src="img/snow/SNOWsegundaseccion.webp" alt="Retrato de Coriolanus Snow en el Capitolio" loading="lazy" class="h-full w-full object-cover object-top"
+          <img src="img/snow/snow-retrato.webp" alt="Retrato de Coriolanus Snow en el Capitolio" loading="lazy" class="h-full w-full object-cover object-top"
             onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
 
           <!-- Marco SVG ornamentado -->
@@ -440,7 +440,7 @@
       </p>
     </section>
 
-    <!-- tributos: en ordenador la seccion se queda fija y los 5 pasan en horizontal con el scroll (hasta el ultimo no se baja). En movil es un carrusel que se desliza con el dedo -->
+    <!-- tributos: en ordenador la seccion se queda fija y pasan en horizontal con el scroll. En movil es un carrusel -->
     <section id="tributos" class="tributos relative bg-sangre" aria-labelledby="tributosTitle">
       <div class="tributos__pin flex min-h-svh flex-col">
 

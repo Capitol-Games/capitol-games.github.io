@@ -152,12 +152,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .to(".hero__city", { yPercent: 20, scale: 1.08, ease: "none" }, 0)
       .to(".hero__emblem", { yPercent: -35, scale: 0.85, opacity: 0, ease: "none" }, 0);
 
-    // los bloques .reveal entran subiendo una vez. Al acabar se limpian (clearProps), asi nada se queda a medias
-    // (antes se rebobinaba al subir y a veces el boton se quedaba 40 px mas abajo)
+    // los bloques .reveal entran subiendo una vez
     gsap.utils.toArray(".reveal").forEach((el) => {
       gsap.from(el.children, {
         y: 40, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity",
-        // mientras entra se quita la transicion css del boton (si no, pelea con gsap y el boton va a saltos)
+        // sin la transicion del css mientras entra
         onStart: () => gsap.set(el.children, { transition: "none" }),
         onComplete: () => gsap.set(el.children, { clearProps: "transition" }),
         scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none none" }
@@ -175,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
       yPercent: 12, ease: "none",
       scrollTrigger: { trigger: "#victorias", start: "top bottom", end: "bottom top", scrub: true }
     });
-    // SplitText despues de que carguen las fuentes (si no, mide mal las letras y avisa en la consola)
+    // SplitText cuando ya han cargado las fuentes
     let vSplit;
     let anulado = false;
     document.fonts.ready.then(() => {
@@ -337,7 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (respuesta) {
     if (respuesta === "si") {
       musica.currentTime = Number(leer("capitolio-musica-tiempo")) || 0;
-      // si el navegador no deja que suene sola al cambiar de pagina, empieza en el primer toque, clic o tecla
+      // si el navegador no deja que suene sola, empieza al tocar la pagina
       musica.play().catch(() => {
         const eventos = ["pointerdown", "keydown", "touchend"];
         const alTocar = (e) => {
@@ -414,8 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ordenador y tablet (y al menos 600 px de alto): la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
   mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 37.5rem)", () => {
-    // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, (los pasos de uno en uno estan al final)
-    // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
+    // scroll horizontal: pin + scrub hasta el ultimo tributo
     const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
 
     const horizontal = gsap.to(track, {
@@ -430,7 +428,7 @@ document.addEventListener("DOMContentLoaded", () => {
         end: () => "+=" + getDistance(),
         invalidateOnRefresh: true,
         anticipatePin: 1,
-        // al dejar de scrollear se coloca suave en el tributo mas cercano (pasan de uno en uno, sin quedarse a medias)
+        // al parar se coloca en el tributo mas cercano
         snap: { snapTo: 1 / (total - 1), duration: { min: 0.3, max: 0.8 }, delay: 0.08, ease: "power1.inOut" },
         onUpdate: (self) => setActive(Math.round(self.progress * (total - 1)))
       }
@@ -550,7 +548,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let activo = null;
   const inicial = { foto: fichaFoto.getAttribute("src"), etiqueta: fichaEtiqueta.textContent, titulo: fichaTitulo.textContent };
 
-  // quita el distrito elegido: ningun punto marcado (sin sello en el mapa) y la ficha vuelve a "Conoce cada distrito"
+  // quita el distrito elegido y la ficha vuelve al principio
   const deseleccionar = () => {
     activo = null;
     botones.forEach((b) => b.setAttribute("aria-pressed", "false"));
@@ -642,7 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", (e) => {
       if (esOrdenador.matches) { mostrar(btn); return; }
       e.stopPropagation();
-      abrirGrande(null);   // desde el mapa pequeño no se elige distrito: se elige ya dentro del grande
+      abrirGrande(null);   // el distrito se elige dentro del mapa grande
     });
   });
   mapa.addEventListener("click", (e) => {

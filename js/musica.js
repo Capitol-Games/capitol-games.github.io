@@ -53,11 +53,11 @@
   // si en el inicio dijo que si, sigue sonando (si el navegador no deja que suene sola, se activa con el boton)
   if (leer("capitolio-musica") === "si") {
     musica.currentTime = Number(leer("capitolio-musica-tiempo")) || 0;
-    // si el navegador no deja que suene sola al cambiar de pagina, empieza en el primer toque, clic o tecla
+    // si el navegador no deja que suene sola, empieza al tocar la pagina
     musica.play().catch(() => {
       const eventos = ["pointerdown", "keydown", "touchend"];
       const alTocar = (e) => {
-        if (e.target.closest?.("#musicaBtn")) return;   // el boton de la musica ya se encarga el solo
+        if (e.target.closest?.("#musicaBtn")) return;
         eventos.forEach((ev) => window.removeEventListener(ev, alTocar));
         if (leer("capitolio-musica") === "si" && musica.paused) sonar();
       };
