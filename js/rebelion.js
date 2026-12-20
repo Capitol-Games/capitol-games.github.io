@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </picture>
       <div class="rebelion__mensaje" role="alert">
         <p class="rebelion__frase" aria-label="${FRASE}"></p>
-        <p class="rebelion__firma">— El Sinsajo</p>
+        <p class="rebelion__firma">— Distrito 13</p>
       </div>
       <p class="rebelion__corte" aria-hidden="true">Señal interrumpida</p>
       <div class="rebelion__franjas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <p class="rebelion-aviso" role="status" hidden>
       <span class="rebelion-aviso__titulo">Conexión con el Capitolio restablecida</span>
-      <span class="rebelion-aviso__texto">El Capitolio lamenta la interrupción. Que la suerte esté siempre de vuestra parte.</span>
+      <span class="rebelion-aviso__texto">El Capitolio lamenta la interrupción.</span>
     </p>
   `);
 
