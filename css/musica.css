@@ -18,7 +18,7 @@
     cursor: pointer;
     transition: background-color 0.25s, color 0.25s;
   }
-  .musica-btn:hover { background: var(--color-oro-claro, #e6c777); color: #1a0506; }
+  .musica-btn:hover, .musica-btn.is-tocado { background: var(--color-oro-claro, #e6c777); color: #1a0506; }
   .musica-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
   .musica-btn svg {
     width: 1.5rem;

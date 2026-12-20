@@ -49,6 +49,18 @@
     }
   };
 
+  // movil: al tocar un boton o enlace hace un momento lo mismo que al pasar el raton en ordenador, para que se note que se ha pulsado
+  const tocables = "button, a, [role='button'], .punto";
+  window.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    const el = e.target.closest?.(tocables);
+    if (!el) return;
+    el.classList.remove("is-tocado");
+    el.classList.add("is-tocado");
+    clearTimeout(el._destello);
+    el._destello = setTimeout(() => el.classList.remove("is-tocado"), 450);
+  }, { passive: true });
+
   // menu
   const menuBtn = document.getElementById("menuBtn");
   const menuPanel = document.getElementById("menuPanel");

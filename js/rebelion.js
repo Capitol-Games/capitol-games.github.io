@@ -78,21 +78,26 @@ document.addEventListener("DOMContentLoaded", () => {
     senalEstado.textContent = estado;
   };
 
-  // ---------- silbido del sinsajo (audio/silbido.mp3) ----------
-  // Suena desde que empieza el glitch. Si el himno estaba sonando, se pausa y al acabar la interrupcion sigue por donde iba.
-  const silbidoAudio = new Audio("audio/silbido.mp3");
-  silbidoAudio.preload = "auto";
-  silbidoAudio.volume = 0.8;
+  // ---------- sonido de la interrupcion ----------
+  // audio/rallarsee.mp3 mientras la señal se raya (glitch), audio/silbido.mp3 cuando aparece el sinsajo, y otra vez rallarse en el glitch final.
+  // Si el himno estaba sonando se pausa, y al acabar sigue por donde iba.
+  // (si el usuario aun no ha tocado la pagina, el navegador no deja que suene nada)
+  const crearAudio = (src, volumen) => { const a = new Audio(src); a.preload = "auto"; a.volume = volumen; return a; };
+  const rallarAudio = crearAudio("audio/rallarsee.mp3", 0.7);
+  const silbidoAudio = crearAudio("audio/silbido.mp3", 0.8);
+  const sonar = (audio) => { audio.currentTime = 0; audio.play().catch(() => {}); };
   let himnoPausado = false;
 
-  const empezarSilbido = () => {
+  const empezarSonido = () => {
     const musica = document.getElementById("musica");
     himnoPausado = !!(musica && !musica.paused);
     if (himnoPausado) musica.pause();
-    silbidoAudio.currentTime = 0;
-    silbidoAudio.play().catch(() => {});   // si el usuario aun no ha tocado la pagina, el navegador no deja que suene
+    sonar(rallarAudio);
   };
-  const acabarSilbido = () => {
+  const sonarSinsajo = () => { rallarAudio.pause(); sonar(silbidoAudio); };
+  const sonarGlitchFinal = () => sonar(rallarAudio);
+  const acabarSonido = () => {
+    rallarAudio.pause();
     silbidoAudio.pause();
     const musica = document.getElementById("musica");
     // vuelve el himno si estaba sonando, o si eligio musica aunque el navegador aun no la hubiera dejado sonar en esta pagina.
@@ -108,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const terminar = () => {
     enCurso = false;
-    acabarSilbido();
+    acabarSonido();
     window.bloquearScroll ? window.bloquearScroll(false) : window.lenis?.start();
     rebelion.hidden = true;
     rebelion.className = "rebelion";
@@ -122,13 +127,14 @@ document.addEventListener("DOMContentLoaded", () => {
     enCurso = true;
     window.bloquearScroll ? window.bloquearScroll(true) : window.lenis?.stop();   // mientras dura no se puede hacer scroll
     ponerSenal("interrumpida");
-    empezarSilbido();
+    empezarSonido();
     rebelion.hidden = false;
     document.documentElement.classList.add("rebelion-activa");
 
     // movimiento reducido: sin glitch ni destellos, solo un fundido
     if (reduceMotion.matches || !window.gsap) {
       rebelion.classList.add("is-imagen", "is-quieta");
+      sonarSinsajo();
       setTimeout(terminar, 9000);
       return;
     }
@@ -140,11 +146,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .call(() => rebelion.classList.add("is-glitch"))
       .call(() => rebelion.classList.add("is-corte"), null, 1.2)
       .call(() => rebelion.classList.remove("is-glitch", "is-corte"), null, 2.4)
-      .call(() => rebelion.classList.add("is-imagen"), null, 2.4)
+      .call(() => { rebelion.classList.add("is-imagen"); sonarSinsajo(); }, null, 2.4)
       .fromTo(".rebelion__imagen", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 2.4)
       .fromTo(letras, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.06 }, 2.9)
       .fromTo(".rebelion__firma", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, ">0.2")
-      .call(() => rebelion.classList.add("is-glitch"), null, `+=${LECTURA}`)
+      .call(() => { rebelion.classList.add("is-glitch"); sonarGlitchFinal(); }, null, `+=${LECTURA}`)
       .to(rebelion, { opacity: 0, duration: 0.3 }, "+=0.2")
       .set(rebelion, { clearProps: "opacity" });
   };

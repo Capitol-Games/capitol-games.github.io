@@ -35,7 +35,7 @@
     position: relative;
     z-index: 1;
     max-width: 44rem;
-    padding: 0 1.5rem 3rem;
+    padding: 0 1.5rem 6.5rem;   /* abajo con margen: asi el texto no choca con la "Señal del Capitolio" */
   }
   .capitulo__num {
     display: grid;
@@ -60,8 +60,8 @@
     font-size: clamp(1rem, 1.2vw, 1.15rem);
     line-height: 1.5;
   }
-  @media (min-width: 40rem) { .capitulo__info { padding: 0 2.5rem 4rem; } }
-  @media (min-width: 64rem) { .capitulo__info { padding: 0 4rem 4.5rem; } }
+  @media (min-width: 40rem) { .capitulo__info { padding: 0 2.5rem 7rem; } }
+  @media (min-width: 64rem) { .capitulo__info { padding: 0 4rem 7.5rem; } }
 
   /* con animacion: los capitulos se ponen uno encima de otro (la clase la pone losjuegos.js) */
   .origen.is-fija .origen__lista { height: 100vh; height: 100svh; overflow: hidden; }

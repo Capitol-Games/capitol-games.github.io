@@ -56,7 +56,7 @@
     cursor: pointer;
     transition: filter .25s, transform .25s;
   }
-  .menu-btn:hover, .menu-btn:focus-visible { filter: brightness(1.15); transform: translateY(-1px); }
+  .menu-btn:hover, .menu-btn:focus-visible, .menu-btn.is-tocado { filter: brightness(1.15); transform: translateY(-1px); }
   .menu-btn[aria-expanded="true"] { filter: brightness(1.2); }
 
   .menu {
@@ -98,7 +98,7 @@
     text-transform: uppercase;
     transition: background .2s, color .2s, padding-left .2s;
   }
-  .menu-link:hover, .menu-link:focus-visible {
+  .menu-link:hover, .menu-link:focus-visible, .menu-link.is-tocado {
     background: color-mix(in srgb, var(--color-oro) 25%, transparent);
     color: var(--color-oro-claro);
     padding-left: 1.4rem;
@@ -121,8 +121,9 @@
     transition: transform .25s, box-shadow .25s, color .25s;
   }
   /* el salto solo con raton: en movil el :hover se queda pegado al tocar y el boton se quedaba movido */
-  @media (hover: none) { .btn-capitolio:hover:not(:focus-visible) { transform: none; box-shadow: none; } }
+  @media (hover: none) { .btn-capitolio:hover:not(:focus-visible, .is-tocado) { transform: none; box-shadow: none; } }
   .btn-capitolio:focus-visible,
+  .btn-capitolio.is-tocado,
   .btn-capitolio:hover {
     transform: translateY(-2px);
     color: var(--color-oro-palido);
@@ -508,6 +509,7 @@
     transition: border-color .3s, color .3s;
   }
   .musica-pregunta button:hover,
+  .musica-pregunta button.is-tocado,
   .musica-pregunta button:focus-visible {
     outline: 0;
     color: var(--color-oro-palido);
@@ -519,8 +521,6 @@
 /* ---------- victorias: portada, tributos y cierre ---------- */
 @layer components {
   .victorias__fade { background: linear-gradient(to bottom, transparent, var(--color-sangre)); }
-  .victorias__cta { transition: color .2s; }
-  .victorias__cta:hover, .victorias__cta:focus-visible { color: var(--color-oro-claro); }
 
   /* tributos: cada tarjeta ocupa 100vw y el carril (track) se mueve con gsap */
   .tributos__viewport { min-height: 0; overflow: hidden; }
@@ -688,7 +688,7 @@
     text-transform: uppercase;
     transition: background .2s, transform .2s;
   }
-  .btn-oro:hover, .btn-oro:focus-visible { background: var(--color-oro-claro); color: var(--color-hollin); transform: translateY(-2px); }
+  .btn-oro:hover, .btn-oro:focus-visible, .btn-oro.is-tocado { background: var(--color-oro-claro); color: var(--color-hollin); transform: translateY(-2px); }
 }
 
 /* animaciones de victorias: brasas de la arena y flecha de deslizar */
@@ -787,6 +787,8 @@
   @media (max-width: 63.99rem) {
     /* la seccion ocupa la pantalla entera: titulo arriba y el mapa centrado en el resto, de borde a borde */
     #mapa .mapa-panem__rejilla { flex: 1; align-content: center; }
+    /* el mapa pequeño solo abre el grande: sus distritos no se pueden tocar hasta estar dentro */
+    #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) .punto__btn { pointer-events: none; }
     #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) { aspect-ratio: 1672 / 1298; overflow: hidden; margin-inline: -1.5rem; }
     #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) > img,
     #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) > .mapa-panem__puntos {
@@ -900,6 +902,14 @@
     background: linear-gradient(160deg, #4a1f15 0%, var(--color-sangre) 45%, var(--color-sangre-oscura) 100%);
     box-shadow: 0 20px 60px rgb(0 0 0 / .6);
   }
+  /* movil y tablet: la tarjeta es un poco transparente para que se vea el mapa por detras */
+  @media (max-width: 63.99rem) {
+    .ficha {
+      background: linear-gradient(160deg, rgb(74 31 21 / .72) 0%, color-mix(in srgb, var(--color-sangre) 72%, transparent) 45%, color-mix(in srgb, var(--color-sangre-oscura) 78%, transparent) 100%);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+  }
   .ficha__foto { filter: drop-shadow(0 12px 25px rgb(0 0 0 / .45)); }
   .ficha__cerrar {
     position: absolute;
@@ -911,7 +921,7 @@
     color: var(--color-oro-claro);
     font-size: .9rem;
   }
-  .ficha__cerrar:hover, .ficha__cerrar:focus-visible { background: rgb(255 255 255 / .1); outline: 1px solid var(--color-oro-claro); }
+  .ficha__cerrar:hover, .ficha__cerrar:focus-visible, .ficha__cerrar.is-tocado { background: rgb(255 255 255 / .1); outline: 1px solid var(--color-oro-claro); }
 
   /* ficha en modo distrito 13 */
   .ficha.is-censurado .ficha__titulo { background: none; -webkit-text-fill-color: #d0725d; color: #d0725d; }
@@ -974,7 +984,7 @@
     border: 1px solid color-mix(in srgb, var(--color-oro-claro) 60%, transparent);
   }
   .mapa-panem__ampliar svg { width: 1.2rem; fill: none; stroke: var(--color-oro-claro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .mapa-panem__ampliar:hover, .mapa-panem__ampliar:focus-visible { background: var(--color-sangre); outline: 2px solid var(--color-oro-palido); outline-offset: 2px; }
+  .mapa-panem__ampliar:hover, .mapa-panem__ampliar:focus-visible, .mapa-panem__ampliar.is-tocado { background: var(--color-sangre); outline: 2px solid var(--color-oro-palido); outline-offset: 2px; }
 
   /* la ventana ocupa toda la pantalla */
   .mapa-grande {
@@ -1010,7 +1020,7 @@
     color: var(--color-oro-claro);
     border: 1px solid color-mix(in srgb, var(--color-oro-claro) 50%, transparent);
   }
-  .mapa-grande__cerrar:hover, .mapa-grande__cerrar:focus-visible { background: rgb(255 255 255 / .1); outline: 2px solid var(--color-oro-palido); outline-offset: 2px; }
+  .mapa-grande__cerrar:hover, .mapa-grande__cerrar:focus-visible, .mapa-grande__cerrar.is-tocado { background: rgb(255 255 255 / .1); outline: 2px solid var(--color-oro-palido); outline-offset: 2px; }
 
   /* la zona que se mueve con el dedo: es un scroll normal del navegador, en las dos direcciones */
   .mapa-grande__scroll {
@@ -1023,13 +1033,16 @@
   }
   .mapa-grande__scroll::-webkit-scrollbar { display: none; }
 
-  /* el mapa ampliado: ocupa todo el alto disponible (y como minimo 2,5 veces el ancho de la pantalla) */
+  /* el mapa ampliado: mas alto que la pantalla (1,5 veces) y mucho mas ancho, para moverse en horizontal y en vertical */
   .mapa-grande__lienzo {
     position: relative;
-    width: max(250vw, calc((100svh - 4.5rem) * 1.777));
+    width: max(300vw, calc((100svh - 4.5rem) * 1.777 * 1.5));
     border: 0;
     box-shadow: none;
   }
+
+  /* con la ficha abierta se puede bajar un poco mas, para que los distritos de abajo (el 10, el 5...) no queden tapados por ella */
+  .mapa-grande:has(.ficha[data-abierta="true"]) .mapa-grande__lienzo { margin-bottom: 12rem; }
 
   /* aviso de que se puede arrastrar; desaparece al mover el mapa */
   .mapa-grande__pista {
