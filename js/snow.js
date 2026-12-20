@@ -119,7 +119,8 @@ document.addEventListener("DOMContentLoaded", () => {
       splits.push(split);
 
       const startPos = idx === 1 ? "top 62%" : "top 76%";
-      const endPos = idx === 1 ? "top 24%" : "top 34%";
+      // clamp(): si la pagina se acaba antes (el ultimo, el del 76.º Aniversario), la animacion termina al llegar abajo del todo
+      const endPos = idx === 1 ? "clamp(top 24%)" : "clamp(top 34%)";
 
       const tlItem = gsap.timeline({
         scrollTrigger: { trigger: item, start: startPos, end: endPos, scrub: 0.65, invalidateOnRefresh: true },

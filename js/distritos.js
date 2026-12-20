@@ -35,10 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
         .from(info, { y: 30, opacity: 0, stagger: 0.12, duration: 0.7, ease: "power2.out" }, 0.15);
     });
 
-    gsap.from("#despues .reveal > *", {
-      y: 40, opacity: 0, stagger: 0.15, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: "#despues", start: "top 75%", toggleActions: "play none none reverse" }
-    });
   });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());

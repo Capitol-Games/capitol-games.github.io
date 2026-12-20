@@ -6,6 +6,9 @@
   .lenis.lenis-stopped { overflow: hidden; }
 
   html { scrollbar-gutter: stable; }
+  /* al bloquear el scroll (intro, mapa grande, rebelion) la barra se queda (lenis ya impide moverse). Si se quitara, la pagina
+     cambiaria de ancho al bloquear y desbloquear: la imagen del inicio daba un salto y quedaba una franja vacia a la derecha */
+  html.lenis.lenis-stopped { overflow-y: scroll; }
   body { overflow-x: hidden; }
   img { max-width: 100%; display: block; }
 
@@ -72,6 +75,7 @@
     background: color-mix(in srgb, var(--color-hollin) 92%, transparent);
     border: 1px solid color-mix(in srgb, var(--color-oro) 60%, transparent);
     border-top: 0;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
   /* apertura: el panel baja desde el boton, como una persiana */
@@ -116,7 +120,10 @@
       linear-gradient(90deg, #957d4b, #fff2d5, #957d4b) border-box;
     transition: transform .25s, box-shadow .25s, color .25s;
   }
-  .btn-capitolio:hover, .btn-capitolio:focus-visible {
+  /* el salto solo con raton: en movil el :hover se queda pegado al tocar y el boton se quedaba movido */
+  @media (hover: none) { .btn-capitolio:hover:not(:focus-visible) { transform: none; box-shadow: none; } }
+  .btn-capitolio:focus-visible,
+  .btn-capitolio:hover {
     transform: translateY(-2px);
     color: var(--color-oro-palido);
     box-shadow: 0 0 24px rgb(245 233 191 / .25);
@@ -134,7 +141,9 @@
     overflow: hidden;
     background: #000;
   }
-  .intro__bg { position: absolute; inset: 0; }
+  /* mismo alto que el hero (100svh) para que la foto quede igual recortada y no cambie de tamaño al desaparecer la intro */
+  .intro { background: var(--color-sangre); }
+  .intro__bg { position: absolute; inset: 0 0 auto; height: 100svh; }
   .intro__bg img { width: 100%; height: 100%; object-fit: cover; }
   .intro__bg::after {
     content: "";
@@ -340,8 +349,8 @@
   /* titulo de la seccion (movil y tablet): sin animacion va encima de las fotos; con el scroll horizontal se queda arriba fijo */
   .momentos__titulo { padding: 3rem 1.5rem 0; }
   @media (min-width: 40rem) { .momentos__titulo { padding-inline: 2.5rem; } }
-  .momentos.is-horizontal .momentos__titulo { position: absolute; z-index: 1; top: 5.5rem; left: 0; padding: 0 1.5rem; }
-  @media (min-width: 40rem) { .momentos.is-horizontal .momentos__titulo { padding-inline: 2.5rem; } }
+  .momentos.is-horizontal .momentos__titulo { position: absolute; z-index: 1; top: 8rem; left: 0; padding: 0 1.5rem; }
+  @media (min-width: 40rem) { .momentos.is-horizontal .momentos__titulo { top: 9.5rem; padding-inline: 2.5rem; } }
   .momentos__list {
     display: grid;
     gap: 3rem 2rem;
@@ -398,7 +407,8 @@
     will-change: transform;
   }
   /* con el titulo visible (movil y tablet) las fotos empiezan mas abajo para no taparlo */
-  @media (max-width: 63.99rem) { .momentos.is-horizontal .momentos__track { padding-top: 12.5rem; } }
+  @media (max-width: 63.99rem) { .momentos.is-horizontal .momentos__track { padding-top: 14.5rem; } }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .momentos.is-horizontal .momentos__track { padding-top: 16rem; } }
   .momentos.is-horizontal .momentos__list {
     display: flex;
     gap: clamp(2.5rem, 7vw, 8rem);
@@ -756,6 +766,7 @@
       --mapa-max: calc((100svh - 18.5rem) * 1672 / 941);
       grid-template-columns: minmax(0, var(--mapa-max)) 19rem;
       align-items: stretch;
+      justify-content: center;
     }
     /* container-type: size -> la ficha no decide el alto de la fila, lo decide el mapa, y la ficha se estira hasta el */
     #mapa .ficha { container-type: size; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
