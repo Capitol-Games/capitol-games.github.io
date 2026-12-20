@@ -24,6 +24,31 @@
     else el.scrollIntoView();
   };
 
+  // window.bloquearScroll(true/false): deja la pagina quieta (intro "Bienvenidos al Capitolio", interrupcion de la rebelion).
+  // Bloquea rueda, dedo, teclado y barra, pero sin quitar la barra de scroll (si se quita, la pagina cambia de ancho y salta)
+  const teclasScroll = [" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"];
+  let posBloqueo = null;
+  const frenar = (e) => { if (e.cancelable) e.preventDefault(); };
+  const frenarTecla = (e) => { if (teclasScroll.includes(e.key) && !e.target.closest?.("input, textarea, select, button, dialog")) e.preventDefault(); };
+  const quieta = () => { if (posBloqueo !== null && window.scrollY !== posBloqueo) window.scrollTo(0, posBloqueo); };
+  window.bloquearScroll = (bloquear) => {
+    if (bloquear && posBloqueo === null) {
+      posBloqueo = window.scrollY;
+      lenis?.stop();
+      window.addEventListener("wheel", frenar, { passive: false });
+      window.addEventListener("touchmove", frenar, { passive: false });
+      window.addEventListener("keydown", frenarTecla);
+      window.addEventListener("scroll", quieta);
+    } else if (!bloquear && posBloqueo !== null) {
+      posBloqueo = null;
+      window.removeEventListener("wheel", frenar);
+      window.removeEventListener("touchmove", frenar);
+      window.removeEventListener("keydown", frenarTecla);
+      window.removeEventListener("scroll", quieta);
+      lenis?.start();
+    }
+  };
+
   // menu
   const menuBtn = document.getElementById("menuBtn");
   const menuPanel = document.getElementById("menuPanel");

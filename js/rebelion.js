@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const terminar = () => {
     enCurso = false;
     acabarSilbido();
-    window.lenis?.start();
+    window.bloquearScroll ? window.bloquearScroll(false) : window.lenis?.start();
     rebelion.hidden = true;
     rebelion.className = "rebelion";
     document.documentElement.classList.remove("rebelion-activa");
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const lanzar = () => {
     enCurso = true;
-    window.lenis?.stop();   // mientras dura no se puede hacer scroll
+    window.bloquearScroll ? window.bloquearScroll(true) : window.lenis?.stop();   // mientras dura no se puede hacer scroll
     ponerSenal("interrumpida");
     empezarSilbido();
     rebelion.hidden = false;

@@ -29,8 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tl.from("#hs-titulo", { y: 20, opacity: 0, clearProps: "transform,opacity" }, 0.22);
     }
 
-    tl.from("#hero-snow .hs-line", { scaleX: 0, transformOrigin: "left center", duration: 0.7, clearProps: "transform" }, 0.55)
-      .from("#hero-snow .hs-sub", { y: 10, opacity: 0, duration: 0.55 }, 0.68);
+    tl.from("#hero-snow .hs-line", { scaleX: 0, transformOrigin: "left center", duration: 0.7, clearProps: "transform" }, 0.55);
 
     if (window.ScrollTrigger) {
       hero.querySelectorAll(".hs-layer[data-depth]").forEach((layer) => {
