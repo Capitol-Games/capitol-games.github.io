@@ -764,9 +764,9 @@
   @media (min-width: 64rem) {
     #mapa .mapa-panem__rejilla {
       --mapa-max: calc((100svh - 18.5rem) * 1672 / 941);
-      grid-template-columns: minmax(0, var(--mapa-max)) 19rem;
+      grid-template-columns: minmax(0, var(--mapa-max)) minmax(19rem, 1fr);
       align-items: stretch;
-      justify-content: center;
+      justify-content: start;   /* pegado a la izquierda, alineado con el titulo y el texto */
     }
     /* container-type: size -> la ficha no decide el alto de la fila, lo decide el mapa, y la ficha se estira hasta el */
     #mapa .ficha { container-type: size; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
@@ -775,7 +775,7 @@
     @container (max-height: 24rem) { #mapa .ficha__foto { display: none; } }
   }
   @media (min-width: 80rem) {
-    #mapa .mapa-panem__rejilla { grid-template-columns: minmax(0, var(--mapa-max)) 22rem; }
+    #mapa .mapa-panem__rejilla { grid-template-columns: minmax(0, var(--mapa-max)) minmax(22rem, 1fr); }
   }
 
   .mapa-panem__puntos { position: absolute; inset: 0; }

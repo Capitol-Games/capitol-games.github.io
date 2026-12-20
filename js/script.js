@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     intro.dataset.closing = "1";
     try { sessionStorage.setItem("capitolio-bienvenida", "1"); } catch (e) {}
     document.body.classList.remove("is-intro");
-    if (lenis) lenis.start();
+    window.bloquearScroll?.(false);
     resolveIntro();
     const finish = () => { intro.remove(); ScrollTrigger.refresh(); };
     if (reduceMotion.matches) return finish();
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.remove("is-intro");
     resolveIntro();
   } else {
-    if (lenis) lenis.stop();
+    window.bloquearScroll?.(true);   // mientras sale la bienvenida no se puede bajar
     const words = gsap.utils.toArray(".intro__word");
 
     if (reduceMotion.matches) {
