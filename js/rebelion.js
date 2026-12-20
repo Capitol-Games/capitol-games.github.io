@@ -95,7 +95,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const acabarSilbido = () => {
     silbidoAudio.pause();
     const musica = document.getElementById("musica");
-    if (himnoPausado && musica) musica.play().catch(() => {});
+    // vuelve el himno si estaba sonando, o si eligio musica aunque el navegador aun no la hubiera dejado sonar en esta pagina.
+    // Si no quiso musica, sigue en silencio.
+    let quiereMusica = false;
+    try { quiereMusica = sessionStorage.getItem("capitolio-musica") === "si"; } catch (e) {}
+    if (musica && (himnoPausado || quiereMusica)) musica.play().catch(() => {});
     himnoPausado = false;
   };
 
