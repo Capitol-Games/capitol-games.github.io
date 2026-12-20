@@ -2,7 +2,8 @@
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // HERO
-document.addEventListener("DOMContentLoaded", () => {
+// se espera a que carguen las fuentes (Orbitron/Montserrat): si SplitText corta el texto antes, mide mal las letras y avisa en la consola
+document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(() => {
   const isMobile = window.matchMedia("(max-width: 639.99px)").matches;
 
   if (window.gsap && window.ScrollTrigger) {
@@ -51,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("beforeunload", () => ctx.revert(), { once: true });
-});
+}));
 
 // PARA EL 3D DE LA ROSA (fuera del DOMContentLoaded del hero)
 document.addEventListener("DOMContentLoaded", () => {
@@ -97,7 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // PARA ANIMAR LEGADO
-document.addEventListener("DOMContentLoaded", () => {
+// se espera a que carguen las fuentes (Orbitron/Montserrat): si SplitText corta el texto antes, mide mal las letras y avisa en la consola
+document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(() => {
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -137,4 +139,4 @@ document.addEventListener("DOMContentLoaded", () => {
       section.style.overflow = "";
     };
   });
-});
+}));
