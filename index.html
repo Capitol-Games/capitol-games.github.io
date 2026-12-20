@@ -264,16 +264,15 @@
 
     <!-- mapa de panem: en ordenador al pasar el raton (o con el teclado) aparece el logo y la ficha a la derecha.
          En movil se toca el distrito y la ficha sube desde abajo -->
-    <section id="mapa" class="mapa-panem relative flex min-h-svh flex-col justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-16 lg:pt-28 lg:pb-14" aria-labelledby="mapaPanemTitle">
-      <header class="mx-auto mb-8 w-full max-w-7xl lg:mb-12">
-        <p class="font-capitolio text-xs uppercase tracking-[0.3em] text-oro-claro sm:text-sm">Doce distritos · Un Capitolio</p>
-        <h2 id="mapaPanemTitle" class="texto-oro mt-3 font-capitolio text-[2.5rem] uppercase leading-none tracking-[0.04em] sm:text-5xl lg:text-6xl">El mapa de Panem</h2>
+    <section id="mapa" class="mapa-panem relative flex min-h-svh flex-col justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-16 lg:pt-24 lg:pb-10" aria-labelledby="mapaPanemTitle">
+      <header class="mx-auto mb-8 w-full max-w-7xl lg:mb-6">
+        <h2 id="mapaPanemTitle" class="texto-oro font-capitolio text-[2.5rem] uppercase leading-none tracking-[0.04em] sm:text-5xl lg:text-[3.25rem]">El mapa de Panem</h2>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-ceniza sm:text-lg">
           <span class="lg:hidden">Toca el mapa para ampliarlo y descubrir</span><span class="hidden lg:inline">Pasa el ratón por un distrito para descubrir</span> con qué industria sirve cada distrito al Capitolio.
         </p>
       </header>
 
-      <div class="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-center xl:grid-cols-[minmax(0,1fr)_22rem]">
+      <div class="mapa-panem__rejilla mx-auto grid w-full max-w-7xl gap-8">
         <div class="mapa-panem__mapa relative">
           <img class="block h-auto w-full" src="img/distritos/mapa/mapa.webp" alt="Mapa de Panem dividido en sus trece distritos, con el Capitolio en el centro" width="1672" height="941" />
 
@@ -391,7 +390,7 @@
           <button type="button" class="ficha__cerrar lg:hidden" aria-label="Cerrar ficha">✕</button>
 
           <div class="ficha__contenido flex items-center gap-4 p-4 lg:flex-col lg:items-start lg:gap-5 lg:p-7">
-            <img class="ficha__foto w-24 shrink-0 sm:w-28 lg:w-full lg:max-w-60 lg:self-center" src="img/distritos/mapa/logo-capitolio.webp" alt="" width="940" height="1060" />
+            <img class="ficha__foto w-24 shrink-0 sm:w-28 lg:w-auto lg:max-w-60 lg:min-h-0 lg:shrink lg:object-contain lg:self-center" src="img/distritos/mapa/logo-capitolio.webp" alt="" width="940" height="1060" />
             <div class="min-w-0">
               <p class="ficha__etiqueta font-capitolio text-[0.65rem] uppercase tracking-[0.3em] text-oro-claro sm:text-xs">Panem</p>
               <h3 class="ficha__titulo texto-oro mt-1 font-capitolio text-2xl uppercase leading-none tracking-[0.04em] sm:text-3xl lg:text-4xl">Elige un distrito</h3>
@@ -414,13 +413,6 @@
         </div>
         <p class="mapa-grande__pista font-capitolio text-[0.65rem] uppercase tracking-[0.1em]" aria-hidden="true">Arrastra para moverte por el mapa</p>
       </dialog>
-    </section>
-
-    <!-- lema: se queda fijo (pin) y las palabras se van encendiendo -->
-    <section id="lema" class="lema grid h-svh place-items-center px-6" aria-label="Lema de Panem">
-      <p class="lema__text texto-oro text-center font-capitolio text-[clamp(3rem,9.5vw,8.5rem)] font-medium leading-[1.15]">
-        One Panem<br />One Future
-      </p>
     </section>
 
     <!-- victorias: portada con brasas animadas -->

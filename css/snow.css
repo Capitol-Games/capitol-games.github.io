@@ -248,8 +248,7 @@
   }
 }
   
-/* LEMA */
-
+/* movimiento reducido */
 @layer movimiento-reducido {
   @media (prefers-reduced-motion: reduce) {
     .hs-in {
@@ -262,23 +261,5 @@
       padding-right: 0;
       animation: none;
     }
-  }
-}
-
-/* el fondo de .lema y su version con movimiento reducido estan en styles.css */
-@layer components {
-  .lema__text {
-    /* Mantiene el degradado dorado continuo incluso tras SplitText */
-    background: linear-gradient(90deg, var(--color-oro-viejo) 0%, var(--color-oro-palido) 61%, var(--color-oro-viejo) 100%);
-    background-size: 200% 100%;
-    background-position: 0% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-}
-@layer animaciones {
-  .lema__text {
-    animation: brillo 6s ease-in-out infinite alternate;
   }
 }

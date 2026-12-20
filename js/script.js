@@ -168,13 +168,6 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollTrigger: { trigger: "#presidente", start: "top 85%", end: "center 55%", scrub: true }
       });
 
-    const lemaSplit = new SplitText(".lema__text", { type: "words" });
-    gsap.timeline({
-      scrollTrigger: { trigger: "#lema", start: "top top", end: "+=120%", pin: true, scrub: 1 }
-    })
-      .from(".lema__text", { scale: 0.7, letterSpacing: "0.25em", ease: "none" }, 0)
-      .from(lemaSplit.words, { opacity: 0.08, stagger: 0.25, ease: "none" }, 0);
-
     gsap.fromTo(".victorias__bg", { yPercent: -12 }, {
       yPercent: 12, ease: "none",
       scrollTrigger: { trigger: "#victorias", start: "top bottom", end: "bottom top", scrub: true }
@@ -185,7 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
       scrollTrigger: { trigger: "#victorias", start: "top 60%", toggleActions: "play none none reverse" }
     });
 
-    return () => { lemaSplit.revert(); vSplit.revert(); };
+    return () => vSplit.revert();
   });
 
   window.addEventListener("load", () => {
@@ -532,7 +525,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ordena los triggers por posicion (momentos y lema tambien tienen pin)
+  // ordena los triggers por posicion (momentos tambien tiene pin)
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
 });

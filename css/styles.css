@@ -293,8 +293,6 @@
   .snow-marco[data-img-estado="lista"] img { opacity: 1; transition: opacity .4s ease; }
 
 
-  /* lema */
-  .lema { background: var(--color-sangre); }
 }
 
 /* animaciones hechas con @keyframes (lo de gsap esta en script.js) */
@@ -327,7 +325,6 @@
       animation: none !important;
       transition-duration: .01ms !important;
     }
-    .lema { height: auto; padding-block: 8rem; }
     .intro__word { opacity: 1; }
   }
 }
@@ -745,6 +742,23 @@
     box-shadow: 0 30px 80px rgb(0 0 0 / .5);
   }
   .mapa-panem__mapa > img { transition: filter .4s; }
+  /* ordenador: el mapa nunca es mas alto que lo que cabe en la pantalla debajo del titulo (asi no se corta por abajo;
+     1672/941 es la proporcion de la imagen) y la ficha va pegada a su lado con el mismo alto que el mapa */
+  @media (min-width: 64rem) {
+    #mapa .mapa-panem__rejilla {
+      --mapa-max: calc((100svh - 18.5rem) * 1672 / 941);
+      grid-template-columns: minmax(0, var(--mapa-max)) 19rem;
+      align-items: stretch;
+    }
+    /* container-type: size -> la ficha no decide el alto de la fila, lo decide el mapa, y la ficha se estira hasta el */
+    #mapa .ficha { container-type: size; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    #mapa .ficha__contenido { min-height: 0; max-height: 100%; }
+    /* si el mapa sale muy bajito (portatiles pequeños) no cabe la foto de la ficha: se quita y queda solo el texto */
+    @container (max-height: 24rem) { #mapa .ficha__foto { display: none; } }
+  }
+  @media (min-width: 80rem) {
+    #mapa .mapa-panem__rejilla { grid-template-columns: minmax(0, var(--mapa-max)) 22rem; }
+  }
 
   .mapa-panem__puntos { position: absolute; inset: 0; }
 
@@ -873,15 +887,15 @@
     100% { box-shadow: 0 0 0 0 rgb(216 178 122 / 0); }
   }
 
-  /* glitch del distrito 13: el mapa tiembla y se separa en rojo y azul */
+  /* glitch del distrito 13: el mapa tiembla y se separa en rojo y azul (sin recortarlo, para que no parezca que encoge) */
   .mapa-panem__mapa.is-glitch > img { animation: glitch-mapa .6s steps(2) 1; }
   .ficha.is-censurado .ficha__titulo { animation: glitch-texto .6s steps(2) 1; }
 
   @keyframes glitch-mapa {
     0%   { filter: none; translate: 0 0; }
-    20%  { filter: drop-shadow(-6px 0 0 rgb(255 0 60 / .6)) drop-shadow(6px 0 0 rgb(0 200 255 / .5)) contrast(1.4); translate: -4px 0; clip-path: inset(10% 0 55% 0); }
-    40%  { filter: grayscale(1) contrast(1.8); translate: 5px 0; clip-path: inset(48% 0 12% 0); }
-    60%  { filter: drop-shadow(5px 0 0 rgb(255 0 60 / .6)) brightness(1.4); translate: -2px 0; clip-path: none; }
+    20%  { filter: drop-shadow(-6px 0 0 rgb(255 0 60 / .6)) drop-shadow(6px 0 0 rgb(0 200 255 / .5)) contrast(1.4); translate: -4px 0; }
+    40%  { filter: grayscale(1) contrast(1.8); translate: 5px 0; }
+    60%  { filter: drop-shadow(5px 0 0 rgb(255 0 60 / .6)) brightness(1.4); translate: -2px 0; }
     100% { filter: none; translate: 0 0; }
   }
   @keyframes glitch-texto {
