@@ -175,13 +175,20 @@ document.addEventListener("DOMContentLoaded", () => {
       yPercent: 12, ease: "none",
       scrollTrigger: { trigger: "#victorias", start: "top bottom", end: "bottom top", scrub: true }
     });
-    const vSplit = new SplitText(".victorias__title", { type: "chars" });
-    gsap.from(vSplit.chars, {
-      yPercent: 110, opacity: 0, stagger: 0.05, duration: 0.8, ease: "power3.out",
-      scrollTrigger: { trigger: "#victorias", start: "top 60%", toggleActions: "play none none reverse" }
+    // SplitText despues de que carguen las fuentes (si no, mide mal las letras y avisa en la consola)
+    let vSplit;
+    let anulado = false;
+    document.fonts.ready.then(() => {
+      if (anulado) return;
+      vSplit = new SplitText(".victorias__title", { type: "chars" });
+      gsap.from(vSplit.chars, {
+        yPercent: 110, opacity: 0, stagger: 0.05, duration: 0.8, ease: "power3.out",
+        scrollTrigger: { trigger: "#victorias", start: "top 60%", toggleActions: "play none none reverse" }
+      });
+      ScrollTrigger.refresh();
     });
 
-    return () => vSplit.revert();
+    return () => { anulado = true; vSplit?.revert(); };
   });
 
   window.addEventListener("load", () => {
