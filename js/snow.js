@@ -138,27 +138,3 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 });
-
-// LEMA
-document.addEventListener("DOMContentLoaded", () => {
-  if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
-  gsap.registerPlugin(ScrollTrigger, SplitText);
-
-  const mm = gsap.matchMedia();
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
-    const lemaSplit = new SplitText(".lema__text", { type: "words" });
-    const lemaTl = gsap.timeline({
-      scrollTrigger: { trigger: "#lema", start: "top top", end: "+=120%", pin: true, scrub: 1, invalidateOnRefresh: true },
-    });
-
-    lemaTl
-      .fromTo(".lema__text", { scale: 0.7, letterSpacing: "0.25em" }, { scale: 1, letterSpacing: "0em", ease: "none", duration: 1 }, 0)
-      .fromTo(lemaSplit.words, { opacity: 0.08 }, { opacity: 1, stagger: 0.2, ease: "none", duration: 0.35 }, 0);
-
-    return () => {
-      lemaTl.scrollTrigger?.kill();
-      lemaTl.kill();
-      lemaSplit.revert();
-    };
-  });
-});
