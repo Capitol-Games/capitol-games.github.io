@@ -1,21 +1,28 @@
 /* rebelion.js: la interrupcion de la rebelion. Se carga en TODAS las paginas.
-   - Cuenta el tiempo que el usuario lleva en la web (sumando todas las paginas) con sessionStorage.
-   - Abajo a la izquierda se ve "Señal del Capitolio: estable". En los ultimos 15 s pasa a "inestable" y parpadea.
-   - A los 2 minutos: glitch, "señal interrumpida", la pintada del sinsajo con una frase (unos 5 s),
-     otro glitch y el aviso de "conexion restablecida". Solo pasa una vez por visita.
+   - Cuenta el tiempo que el usuario lleva dentro de la web (sumando todas las paginas) con sessionStorage.
+   - Abajo a la izquierda se ve "Señal del Capitolio: estable". Antes de cada interrupcion pasa a "inestable" y parpadea.
+   - La primera interrupcion salta a los 15 s (inestable desde los 10 s) y despues una cada minuto y medio
+     (inestable los ultimos 15 s): glitch, "señal interrumpida", la pintada del sinsajo con una frase (unos 9 s),
+     otro glitch y el aviso de "conexion restablecida". Mientras se ve no cuenta el tiempo.
    - Para probarlo sin esperar: añadir ?rebelion al final de la url (salta a los 5 segundos). */
 document.addEventListener("DOMContentLoaded", () => {
-  const ESPERA = 120000;          // 2 minutos
-  const AVISO = 15000;            // los ultimos 15 s la señal parpadea
-  const CLAVE_TIEMPO = "rebelion-tiempo";
-  const CLAVE_VISTA = "rebelion-vista";
+  const PRIMERA = 15000;           // la primera interrupcion, a los 15 s de entrar
+  const AVISO_PRIMERA = 5000;      // antes de la primera, la señal parpadea 5 s (desde los 10 s)
+  const CADA = 90000;              // las siguientes, cada minuto y medio
+  const AVISO = 15000;             // antes de las siguientes, la señal parpadea 15 s
+  const CLAVE_TIEMPO = "rebelion-tiempo";     // ms que lleva dentro de la web
+  const CLAVE_PROXIMA = "rebelion-proxima";   // ms (de ese tiempo) en los que salta la siguiente
+  const CLAVE_VECES = "rebelion-veces";       // cuantas han salido ya
   const FRASE = "Si nosotros ardemos, tú ardes con nosotros";
 
-  const prueba = new URLSearchParams(location.search).has("rebelion");
-  if (prueba) {
-    sessionStorage.removeItem(CLAVE_VISTA);
-    sessionStorage.setItem(CLAVE_TIEMPO, String(ESPERA - 5000));
-  }
+  const leer = (clave) => Number(sessionStorage.getItem(clave)) || 0;
+  let tiempo = leer(CLAVE_TIEMPO);
+  let proxima = leer(CLAVE_PROXIMA) || Math.max(PRIMERA, tiempo + 5000);
+  let veces = leer(CLAVE_VECES);
+  sessionStorage.setItem(CLAVE_PROXIMA, String(Math.round(proxima)));   // se guarda ya, para que no se mueva al cambiar de pagina
+
+  // prueba: la siguiente salta a los 5 s
+  if (new URLSearchParams(location.search).has("rebelion")) tiempo = proxima - 5000;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // ---------- html que se añade a la pagina ----------
@@ -64,9 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // ---------- secuencia ----------
-  let secuencia = null;
+  let enCurso = false;
 
   const terminar = () => {
+    enCurso = false;
+    window.lenis?.start();
     rebelion.hidden = true;
     rebelion.className = "rebelion";
     document.documentElement.classList.remove("rebelion-activa");
@@ -76,7 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const lanzar = () => {
-    sessionStorage.setItem(CLAVE_VISTA, "1");
+    enCurso = true;
+    window.lenis?.stop();   // mientras dura no se puede hacer scroll
     ponerSenal("interrumpida");
     rebelion.hidden = false;
     document.documentElement.classList.add("rebelion-activa");
@@ -84,57 +94,51 @@ document.addEventListener("DOMContentLoaded", () => {
     // movimiento reducido: sin glitch ni destellos, solo un fundido
     if (reduceMotion.matches || !window.gsap) {
       rebelion.classList.add("is-imagen", "is-quieta");
-      secuencia = { kill() {}, timer: setTimeout(terminar, 6000) };
+      setTimeout(terminar, 9000);
       return;
     }
 
-    // timeline: glitch (1,2 s) -> "señal interrumpida" (0,7 s) -> sinsajo + frase (5 s) -> glitch (0,5 s) -> fin
-    secuencia = gsap.timeline({ onComplete: terminar })
+    // timeline (unos 11 s): glitch (1,2 s) -> "señal interrumpida" (1,2 s) -> sinsajo y la frase escribiendose (unos 3 s)
+    // -> la frase entera con la firma se queda LECTURA segundos para que se lea bien -> glitch -> fin
+    const LECTURA = 4.5;
+    gsap.timeline({ onComplete: terminar })
       .call(() => rebelion.classList.add("is-glitch"))
       .call(() => rebelion.classList.add("is-corte"), null, 1.2)
-      .call(() => rebelion.classList.remove("is-glitch", "is-corte"), null, 1.9)
-      .call(() => rebelion.classList.add("is-imagen"), null, 1.9)
-      .fromTo(".rebelion__imagen", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 1.9)
-      .fromTo(letras, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.045 }, 2.4)
+      .call(() => rebelion.classList.remove("is-glitch", "is-corte"), null, 2.4)
+      .call(() => rebelion.classList.add("is-imagen"), null, 2.4)
+      .fromTo(".rebelion__imagen", { scale: 1.08, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" }, 2.4)
+      .fromTo(letras, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.06 }, 2.9)
       .fromTo(".rebelion__firma", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, ">0.2")
-      .call(() => rebelion.classList.add("is-glitch"), null, 6.9)
-      .to(rebelion, { opacity: 0, duration: 0.3 }, 7.1)
+      .call(() => rebelion.classList.add("is-glitch"), null, `+=${LECTURA}`)
+      .to(rebelion, { opacity: 0, duration: 0.3 }, "+=0.2")
       .set(rebelion, { clearProps: "opacity" });
   };
 
-  // se puede saltar con un clic o con escape
-  const saltar = () => {
-    if (rebelion.hidden || !secuencia) return;
-    secuencia.kill();
-    clearTimeout(secuencia.timer);
-    secuencia = null;
-    terminar();
-  };
-  rebelion.addEventListener("click", saltar);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") saltar(); });
-
+  // no se puede quitar: ni con clic ni con escape, hay que verla entera
   // ---------- cronometro (cuenta en todas las paginas) ----------
-  if (sessionStorage.getItem(CLAVE_VISTA) === "1") return;
-
-  let tiempo = Number(sessionStorage.getItem(CLAVE_TIEMPO)) || 0;
   let ultimo = performance.now();
   let precargada = false;
 
-  const reloj = setInterval(() => {
+  setInterval(() => {
     const ahora = performance.now();
-    if (!document.hidden) tiempo += ahora - ultimo;   // si la pestaña no se ve, no cuenta
+    if (!document.hidden && !enCurso) tiempo += ahora - ultimo;   // si la pestaña no se ve o se esta viendo el sinsajo, no cuenta
     ultimo = ahora;
     sessionStorage.setItem(CLAVE_TIEMPO, String(Math.round(tiempo)));
+    if (enCurso) return;
 
-    if (tiempo >= ESPERA - AVISO) {
+    const avisoMs = veces === 0 ? AVISO_PRIMERA : AVISO;
+    if (tiempo >= proxima - avisoMs) {
       ponerSenal("inestable");
       if (!precargada) {                              // se cargan las imagenes antes de que hagan falta
         precargada = true;
         ["img/rebelion/sinsajo.webp", "img/rebelion/sinsajo-vertical.webp"].forEach((src) => { new Image().src = src; });
       }
     }
-    if (tiempo >= ESPERA) {
-      clearInterval(reloj);
+    if (tiempo >= proxima) {
+      veces += 1;
+      proxima = tiempo + CADA;
+      sessionStorage.setItem(CLAVE_VECES, String(veces));
+      sessionStorage.setItem(CLAVE_PROXIMA, String(Math.round(proxima)));
       lanzar();
     }
   }, 250);

@@ -3,21 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // lenis: scroll suave conectado con scrolltrigger
-  let lenis = null;
-  if (!reduceMotion.matches) {
-    // virtualScroll: deja que los pasos de victorias/tributos (mas abajo) decidan que hace la rueda en su zona
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, virtualScroll: (datos) => (window.pasoRueda ? window.pasoRueda(datos) : true) });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-  window.lenis = lenis; // lo usa tambien el mapa de panem
-
-  const scrollToTarget = (target) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
-    else document.querySelector(target).scrollIntoView();
-  };
+  // el scroll suave (lenis) y el menu estan en comun.js
+  const lenis = window.lenis;
+  const scrollToTarget = window.irA;
 
   // intro: las 3 palabras entran a la vez (cada una por su lado), se juntan en el centro, se quedan un momento y suben. Cuando acaba Y ha cargado la web, aparece el 3d
   const intro = document.getElementById("intro");
@@ -67,31 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // menu: abrir/cerrar, se cierra con escape o clicando fuera
-  const menuBtn = document.getElementById("menuBtn");
-  const menuPanel = document.getElementById("menuPanel");
-
-  const toggleMenu = (open) => {
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuPanel.classList.toggle("is-open", open);
-    menuPanel.inert = !open;
-  };
-  menuBtn.addEventListener("click", () => toggleMenu(!menuPanel.classList.contains("is-open")));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menuPanel.classList.contains("is-open")) { toggleMenu(false); menuBtn.focus(); }
-  });
-  document.addEventListener("click", (e) => {
-    if (menuPanel.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
-  });
-
-  document.querySelectorAll("[data-lenis-link]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      toggleMenu(false);
-      scrollToTarget(link.getAttribute("href"));
-    });
-  });
-
   // cuenta atras hasta el 4 de julio a las 12:00 (si ya ha pasado, cuenta al del año siguiente)
   const cd = {
     d: document.getElementById("cdDays"),
@@ -107,13 +70,20 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const target = nextReaping();
   const pad = (n, l = 2) => String(n).padStart(l, "0");
+  // cada cifra va en su propia casilla de ancho fijo (<i>): en Orbitron el 1 es mucho mas estrecho que el 0,
+  // y sin esto la caja del contador cambiaba de tamaño segun los numeros
+  const pintar = (el, texto) => {
+    if (el.dataset.valor === texto) return;
+    el.dataset.valor = texto;
+    el.innerHTML = [...texto].map((c) => `<i>${c}</i>`).join("");
+  };
   const tick = () => {
     const diff = Math.max(0, target - new Date());
     const sec = Math.floor(diff / 1000);
-    cd.d.textContent = pad(Math.floor(sec / 86400), 3);
-    cd.h.textContent = pad(Math.floor((sec % 86400) / 3600));
-    cd.m.textContent = pad(Math.floor((sec % 3600) / 60));
-    cd.s.textContent = pad(sec % 60);
+    pintar(cd.d, pad(Math.floor(sec / 86400), 3));
+    pintar(cd.h, pad(Math.floor((sec % 86400) / 3600)));
+    pintar(cd.m, pad(Math.floor((sec % 3600) / 60)));
+    pintar(cd.s, pad(sec % 60));
   };
   tick();
   setInterval(tick, 1000);
@@ -182,23 +152,12 @@ document.addEventListener("DOMContentLoaded", () => {
       .to(".hero__city", { yPercent: 20, scale: 1.08, ease: "none" }, 0)
       .to(".hero__emblem", { yPercent: -35, scale: 0.85, opacity: 0, ease: "none" }, 0);
 
+    // los bloques .reveal entran subiendo una vez. Al acabar se limpian (clearProps), asi nada se queda a medias
+    // (antes se rebobinaba al subir y a veces el boton se quedaba 40 px mas abajo)
     gsap.utils.toArray(".reveal").forEach((el) => {
       gsap.from(el.children, {
-        y: 40, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none reverse" }
-      });
-    });
-
-    gsap.utils.toArray(".escena").forEach((el, i) => {
-      gsap.from(el, {
-        opacity: 0, scale: 0.85, rotate: i % 2 ? 4 : -4, duration: 0.9, ease: "back.out(1.6)",
-        delay: i * 0.08,
-        scrollTrigger: { trigger: ".escenas", start: "top 85%", toggleActions: "play none none reverse" }
-      });
-      gsap.to(el, {
-        y: Number(el.dataset.speed),
-        ease: "none",
-        scrollTrigger: { trigger: ".escenas", start: "top bottom", end: "bottom top", scrub: true }
+        y: 40, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity",
+        scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none none" }
       });
     });
 
@@ -252,7 +211,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const pin = section.querySelector(".momentos__pin");
   const track = section.querySelector(".momentos__track");
   const line = section.querySelector(".momentos__line");
-  const link = section.querySelector(".momentos__final a");
   const fotos = gsap.utils.toArray(".momento", section);
 
   // de donde sale cada foto antes de colocarse (una linea por foto, si hay mas se repiten)
@@ -312,21 +270,11 @@ document.addEventListener("DOMContentLoaded", () => {
         .from(foto.querySelector(".momento__info"), { autoAlpha: 0, y: 24, duration: 0.4 }, 0.6);
     });
 
-    // 3. si se llega al enlace final con el tabulador, se lleva el scroll hasta el
-    const irAlFinal = () => {
-      const st = scrollTween.scrollTrigger;
-      if (link.matches(":focus-visible") && st.progress < 0.95) window.scrollTo(0, st.end - 1);
-    };
-    link?.addEventListener("focus", irAlFinal);
-
     // ordena los triggers por posicion, por si hay otras secciones fijas en la pagina
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
 
-    return () => {
-      link?.removeEventListener("focus", irAlFinal);
-      section.classList.remove("is-horizontal");
-    };
+    return () => section.classList.remove("is-horizontal");
   });
 })();
 
@@ -452,8 +400,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ordenador: la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
-  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", () => {
+  // ordenador y tablet (y al menos 600 px de alto): la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 37.5rem)", () => {
     // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, (los pasos de uno en uno estan al final)
     // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
     const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
@@ -482,8 +430,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // movil: carrusel que se desliza con el dedo (scroll-snap en el CSS), sin pin
-  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 47.99rem)", () => {
+  // movil, o pantallas bajas como el movil en horizontal: carrusel que se desliza con el dedo (scroll-snap en el CSS), sin pin
+  mm.add("(prefers-reduced-motion: no-preference) and ((max-width: 47.99rem) or (max-height: 37.49rem))", () => {
     const viewport = document.querySelector(".tributos__viewport");
     viewport.setAttribute("data-lenis-prevent", "");
     // cada tarjeta empieza escondida y se anima la primera vez que llega al centro
@@ -614,10 +562,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const lenis = window.lenis;
-  const scrollToTarget = (target) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
-    else document.querySelector(target).scrollIntoView();
-  };
+  const scrollToTarget = window.irA;
 
   const ficha = document.getElementById("mapaFicha");
   const fichaSitio = ficha.parentElement;
