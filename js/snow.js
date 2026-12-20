@@ -39,6 +39,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// menu: abrir/cerrar, se cierra con escape o clicando fuera
+  const menuBtn = document.getElementById("menuBtn");
+  const menuPanel = document.getElementById("menuPanel");
+
+  const toggleMenu = (open) => {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuPanel.classList.toggle("is-open", open);
+    menuPanel.inert = !open;
+  };
+  menuBtn.addEventListener("click", () => toggleMenu(!menuPanel.classList.contains("is-open")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuPanel.classList.contains("is-open")) { toggleMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("click", (e) => {
+    if (menuPanel.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
+  });
+
+  document.querySelectorAll("[data-lenis-link]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      toggleMenu(false);
+      scrollToTarget(link.getAttribute("href"));
+    });
+  });
+
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = window.matchMedia('(max-width: 639.99px)').matches;
@@ -138,7 +163,73 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       });
     }
+
+    const band = document.querySelector('.hs-band');
+    if (band && window.ScrollTrigger) {
+      const emblemaImg = band.querySelector('.hs-band__emblema');
+      const textoBand = band.querySelector('.hs-band__texto');
+
+      if (emblemaImg) {
+        gsap.from(emblemaImg, {
+          scale: 0.94,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: band,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      }
+
+      if (textoBand) {
+        textoBand.classList.add('is-typing');
+
+        const terminarEscritura = () => {
+          textoBand.classList.remove('is-typing');
+          textoBand.classList.add('is-typed');
+        };
+
+        if (window.SplitText) {
+          gsap.registerPlugin(SplitText);
+          const splitLema = new SplitText(textoBand, { type: 'chars' });
+
+          gsap.set(splitLema.chars, { opacity: 0 });
+          gsap.to(splitLema.chars, {
+            opacity: 1,
+            duration: 0.04,
+            stagger: { each: 0.038, from: 'start' },
+            ease: 'none',
+            onComplete: terminarEscritura,
+            scrollTrigger: {
+              trigger: band,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        } else {
+          gsap.fromTo(
+            textoBand,
+            { clipPath: 'inset(0 100% 0 0)' },
+            {
+              clipPath: 'inset(0 0% 0 0)',
+              duration: 1.8,
+              ease: 'steps(42)',
+              onComplete: terminarEscritura,
+              scrollTrigger: {
+                trigger: band,
+                start: 'top 88%',
+                once: true
+              }
+            }
+          );
+        }
+      }
+    }
   });
+  
 
   window.addEventListener('beforeunload', () => ctx.revert(), { once: true });
 });
@@ -161,3 +252,5 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-
     }
   });
 }
+
+
