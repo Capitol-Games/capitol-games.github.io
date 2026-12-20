@@ -237,9 +237,25 @@
 
   /* Rosa 3D */
   .rosa-visor {
+    position: relative;
     background: transparent;
     border: 0;
     box-shadow: none;
+  }
+  .rosa-visor::before {
+    content: "";
+    position: absolute;
+    inset: 10%;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--color-oro-claro) 14%, transparent) 0%,
+      color-mix(in srgb, var(--color-sangre-oscura) 38%, transparent) 48%,
+      transparent 74%
+    );
+    filter: blur(22px);
+    pointer-events: none;
+    z-index: 0;
   }
 
   .rosa-visor[data-estado="lista"] .rosa-fallback {
@@ -253,6 +269,8 @@
   }
 
   #visorRosa {
+    position: relative;
+    z-index: 1;
     background: transparent;
     --poster-color: transparent;
     cursor: grab;
@@ -262,86 +280,112 @@
     cursor: grabbing;
   }
 
+  /* Cita sin caja, solo línea vertical */
   .sp-cita {
-    background: color-mix(in srgb, var(--color-sangre-oscura) 75%, transparent);
-    border-left: 2px solid var(--color-oro-claro);
-  }
-
-  .sp-ficha {
-    background: color-mix(in srgb, var(--color-sangre-oscura) 55%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 24%, transparent);
-  }
-
-  .sp-btn {
-    padding: 0.65rem 1.1rem;
-    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 50%, transparent);
-    color: var(--color-oro-claro);
-    background: transparent;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  .sp-btn:hover,
-  .sp-btn:focus-visible {
-    background: color-mix(in srgb, var(--color-oro) 22%, transparent);
-    color: var(--color-oro-palido, var(--color-oro-claro));
-  }
-  /* Legado */
-  .legado-card {
     position: relative;
-    background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-sangre-oscura) 88%, transparent),
-      color-mix(in srgb, var(--color-hollin) 95%, transparent)
-    );
-    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 28%, transparent);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+    background: transparent;
+    border: 0;
   }
 
-  .legado-card:hover,
-  .legado-card:focus-within {
-    border-color: color-mix(in srgb, var(--color-oro-claro) 65%, transparent);
-    transform: translateY(-3px);
+  .sp-cita::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--color-oro-claro);
+    transform-origin: top center;
   }
-  /* Ajustes móvil */
-  @media (max-width: 639.99px) {
-    #hero-snow .hs-hero {
-      min-height: 100svh;
-      align-items: flex-end;
-    }
 
-    .hs-band,
-    .hs-band__box {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-    }
+  /* Máscara para que el texto salga desde la línea */
+  .sp-mask {
+    overflow: hidden;
+  }
 
-    .hs-band__box {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.75rem;
-      padding: 1.25rem 0.75rem;
-      box-sizing: border-box;
-    }
+  .sp-reveal {
+    will-change: transform, opacity;
+  }
 
-    .hs-band__texto {
-      white-space: nowrap;
-      max-width: 100%;
-      font-size: clamp(0.5rem, 2.35vw, 0.8rem);
-      letter-spacing: 0.03em;
-      line-height: 1.25;
-    }
+  .sp-rule {
+    width: 6rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--color-oro-claro) 55%, transparent);
+    transform-origin: left center;
+  }
+}
 
-    #quien-es-snow p.font-capitolio {
-      white-space: nowrap;
-      font-size: clamp(0.58rem, 2.6vw, 0.75rem);
-      letter-spacing: 0.12em;
+@media (prefers-reduced-motion: reduce) {
+  .sp-reveal,
+  .sp-rule,
+  .sp-cita::before {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+  
+
+
+
+/* LEGADO */
+  @layer components {
+    .legado-item {
+      position: relative;
+      transition: background-color 0.4s ease;
+    }
+    /* Línea dorada que se dibuja al pasar el ratón */
+    .legado-item::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-oro-claro), transparent 72%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .legado-num,
+    .legado-titulo-item {
+      transition: color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* Evita que SplitText corte el degradado dorado de los títulos */
+    .legado-titulo-item > div,
+    .legado-titulo-item > span {
+      background: inherit;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    @media (hover: hover) {
+      .legado-item:hover {
+        background-color: color-mix(in srgb, var(--color-oro) 6%, transparent);
+      }
+      .legado-item:hover::before {
+        transform: scaleX(1);
+      }
+      .legado-item:hover .legado-num {
+        color: var(--color-oro-claro);
+      }
+      .legado-item:hover .legado-titulo-item {
+        transform: translateX(0.5rem);
+      }
+    }
+  }
+
+@layer movimiento-reducido {
+  @media (prefers-reduced-motion: reduce) {
+    .legado-item::before {
+      display: none;
+    }
+    .legado-item:hover .legado-titulo-item {
+      transform: none;
     }
   }
 }
+  
+/* LEMA */
+
 @layer movimiento-reducido {
   @media (prefers-reduced-motion: reduce) {
     .hs-in,
@@ -354,6 +398,45 @@
       border-right: 0;
       padding-right: 0;
       animation: none;
+    }
+  }
+}
+
+@layer components {
+  .lema { background: var(--color-sangre); }
+}
+@layer movimiento-reducido {
+  @media (prefers-reduced-motion: reduce) {
+    .lema { height: auto; padding-block: 8rem; }
+  }
+}
+
+@layer components {
+  .lema {
+    background: var(--color-sangre);
+  }
+
+  .lema__text {
+    /* Mantiene el degradado dorado continuo incluso tras SplitText */
+    background: linear-gradient(90deg, var(--color-oro-viejo) 0%, var(--color-oro-palido) 61%, var(--color-oro-viejo) 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@layer animaciones {
+  .lema__text {
+    animation: brillo 6s ease-in-out infinite alternate;
+  }
+}
+
+@layer movimiento-reducido {
+  @media (prefers-reduced-motion: reduce) {
+    .lema {
+      height: auto;
+      padding-block: 8rem;
     }
   }
 }
