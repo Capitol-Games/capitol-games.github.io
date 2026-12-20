@@ -2,7 +2,7 @@
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // HERO
-// se espera a que carguen las fuentes (Orbitron/Montserrat): si SplitText corta el texto antes, mide mal las letras y avisa en la consola
+// se espera a que carguen las fuentes para usar SplitText
 document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(() => {
   const isMobile = window.matchMedia("(max-width: 639.99px)").matches;
 
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // PARA ANIMAR LEGADO
-// se espera a que carguen las fuentes (Orbitron/Montserrat): si SplitText corta el texto antes, mide mal las letras y avisa en la consola
+// se espera a que carguen las fuentes para usar SplitText
 document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(() => {
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => document.fonts.ready.then(()
       splits.push(split);
 
       const startPos = idx === 1 ? "top 62%" : "top 76%";
-      // clamp(): si la pagina se acaba antes (el ultimo, el del 76.º Aniversario), la animacion termina al llegar abajo del todo
+      // clamp(): el ultimo termina aunque la pagina se acabe antes
       const endPos = idx === 1 ? "clamp(top 24%)" : "clamp(top 34%)";
 
       const tlItem = gsap.timeline({
