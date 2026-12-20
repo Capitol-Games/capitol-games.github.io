@@ -541,6 +541,20 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let activo = null;
+  const inicial = { foto: fichaFoto.getAttribute("src"), etiqueta: fichaEtiqueta.textContent, titulo: fichaTitulo.textContent };
+
+  // quita el distrito elegido: ningun punto marcado (sin sello en el mapa) y la ficha vuelve a "Conoce cada distrito"
+  const deseleccionar = () => {
+    activo = null;
+    botones.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    fichaFoto.src = inicial.foto;
+    fichaEtiqueta.textContent = inicial.etiqueta;
+    fichaTitulo.textContent = inicial.titulo;
+    fichaIndustria.textContent = "";
+    fichaVerMas.hidden = true;
+    ficha.classList.remove("is-censurado");
+    ficha.classList.add("sin-distrito");
+  };
 
   const mostrar = (btn) => {
     const id = btn.dataset.distrito;
@@ -551,6 +565,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const datos = datosDe(id);
     fichaFoto.src = datos.foto;
+    ficha.classList.remove("sin-distrito");
     fichaEtiqueta.textContent = datos.etiqueta;
     fichaTitulo.textContent = datos.titulo;
     fichaIndustria.textContent = datos.industria;
@@ -600,6 +615,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const alCerrarGrande = () => {
     if (ficha.parentElement !== fichaSitio) fichaSitio.append(ficha);
     cerrarFicha();
+    deseleccionar();
     document.documentElement.style.overflow = "";
     if (lenis) lenis.start();
   };
@@ -629,19 +645,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // mapa grande: tocar un distrito muestra su ficha
   botonesGrande.forEach((btn) => {
     btn.setAttribute("aria-pressed", "false");
-    btn.addEventListener("click", () => {
-      mostrar(btn);
-      abrirFicha();
-      // si el distrito queda detras de la ficha, el mapa sube lo justo para que se vea por encima de ella
-      requestAnimationFrame(() => {
-        const tapa = window.innerHeight - ficha.offsetHeight - 12 - 24;   // donde acaba de subir la ficha (aun se esta animando)
-        const abajo = btn.getBoundingClientRect().bottom;
-        if (abajo > tapa) scrollGrande.scrollBy({ top: abajo - tapa, behavior: reduceMotion.matches ? "auto" : "smooth" });
-      });
-    });
+    btn.addEventListener("click", () => { mostrar(btn); abrirFicha(); });
   });
 
-  fichaCerrar.addEventListener("click", cerrarFicha);
+  fichaCerrar.addEventListener("click", () => { cerrarFicha(); deseleccionar(); });
 
   // si se pasa a ordenador con el mapa grande abierto (girar la tablet, por ejemplo), se cierra
   esOrdenador.addEventListener("change", (e) => { if (e.matches && mapaGrande.open) mapaGrande.close(); });
