@@ -30,6 +30,7 @@
   </style>
 
   <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/losjuegos.css" />
 </head>
 
 <body class="bg-sangre text-ceniza font-panem antialiased">
@@ -50,22 +51,79 @@
     </nav>
   </header>
 
-  <main>
-    <!-- portada -->
-    <section id="portada" class="grid min-h-svh place-items-center px-6 text-center" aria-labelledby="portadaTitle">
-      <div>
-        <p class="entra mb-4 text-sm font-medium uppercase tracking-[0.2em] text-oro-claro sm:text-lg">El Capitolio presenta</p>
-        <h1 id="portadaTitle" class="entra texto-oro font-capitolio text-[clamp(2.4rem,8vw,7rem)] font-semibold uppercase leading-none">Los Juegos</h1>
-        <a href="#contenido" class="entra btn-capitolio mt-10" data-lenis-link>Descubrir</a>
+      <!-- portada: titulo y mensaje del Capitolio -->
+
+    <section id="portada" class="relative isolate overflow-hidden bg-hollin" aria-labelledby="portadaTitle">
+      <img src="img/losjuegos/Mesa de trabajo 1tributo 000.webp" alt="" class="absolute inset-0 -z-10 h-full w-full object-cover object-center" width="1920" height="1080" />
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-hollin/90 via-hollin/50 to-transparent" aria-hidden="true"></div>
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-hollin/80 to-transparent to-50%" aria-hidden="true"></div>
+
+      <div class="flex min-h-[520px] items-end px-5 pb-12 pt-28 sm:min-h-[600px] sm:px-10 sm:pb-16 lg:min-h-[720px] lg:px-[90px] lg:pb-[110px]">
+        <div>
+          <p class="entra mb-3 font-capitolio text-[11px] uppercase tracking-[0.22em] text-oro-claro sm:text-[14px] lg:text-[16px]">El Capitolio presenta</p>
+          <h1 id="portadaTitle" class="entra font-capitolio text-[34px] font-normal uppercase leading-none tracking-[0.04em] text-oro-claro sm:text-[60px] lg:text-[80px]">Los Juegos<br />del Hambre</h1>
+          <p class="entra mt-4 text-[10px] uppercase tracking-[0.2em] text-oro-claro sm:text-[11px] lg:mt-6 lg:text-[13px]">La tradición que une a Panem</p>
+        </div>
       </div>
     </section>
 
-    <!-- contenido: aqui van las secciones de la pagina -->
-    <section id="contenido" class="px-6 py-24 sm:px-10 lg:px-28" aria-labelledby="contenidoTitle">
-      <h2 id="contenidoTitle" class="entra font-capitolio text-3xl font-semibold uppercase sm:text-5xl">Título de la sección</h2>
-      <p class="entra mt-6 max-w-2xl text-base sm:text-lg">Aquí va el texto.</p>
+    <!-- mensaje del Capitolio -->
+    <section id="mensaje" class="border-t border-oro/60 bg-sangre-oscura px-6 py-20 text-center sm:px-10 lg:py-28" aria-label="Mensaje del Capitolio">
+      <div class="mx-auto max-w-3xl space-y-4 text-base leading-relaxed sm:text-xl">
+        <p class="entra">En el Capitolio creemos en el orden, la unidad y la prosperidad de Panem. Cada año celebramos uno de los acontecimientos más importantes de nuestra historia: Los Juegos del Hambre.</p>
+        <p class="entra">Una tradición que nos recuerda nuestro pasado y nos permite mirar hacia un futuro de paz y estabilidad.</p>
+      </div>
+      <p class="entra mt-12 text-xs uppercase tracking-[0.2em] text-oro-claro sm:text-sm">Desliza para conocer la historia</p>
     </section>
-  </main>
+
+    <!-- origen: la pantalla se queda fija y al bajar cambian la imagen y el texto -->
+    <section id="origen" class="origen" aria-labelledby="origenTitle">
+      <h2 id="origenTitle" class="sr-only">El origen de los Juegos</h2>
+
+      <!-- para añadir otro capitulo se copia un <li class="capitulo"> entero -->
+      <ol class="origen__lista">
+        <li class="capitulo">
+          <img class="capitulo__foto" src="img/losjuegos/Mesa de trabajo 1guerra.webp" alt="Describe aquí la imagen 1" width="1920" height="1080" />
+          <div class="capitulo__info">
+            <p class="capitulo__num" aria-hidden="true">I</p>
+            <h3 class="capitulo__titulo texto-oro">Panem</h3>
+            <p class="capitulo__texto">De las cenizas de una civilización desaparecida surgió Panem: una gran nación bajo la protección del Capitolio, formada por trece distritos y un único destino. El comienzo de una nueva era de orden y prosperidad.</p>
+          </div>
+        </li>
+
+        <li class="capitulo">
+          <img class="capitulo__foto" src="img/losjuegos/Mesa de trabajo 1revelion 1.webp" alt="Describe aquí la imagen 2" width="1920" height="1080" />
+          <div class="capitulo__info">
+            <p class="capitulo__num" aria-hidden="true">II</p>
+            <h3 class="capitulo__titulo texto-oro">Los Días Oscuros</h3>
+            <p class="capitulo__texto">La ambición y la desobediencia llevaron a los distritos a desafiar la autoridad del Capitolio. La rebelión fue sofocada y el orden restablecido. Doce distritos fueron derrotados. El Distrito 13 fue declarado destruido.</p>
+          </div>
+        </li>
+
+        <li class="capitulo">
+          <img class="capitulo__foto" src="img/losjuegos/Mesa de trabajo 1decreto.webp" alt="Describe aquí la imagen 3" width="1920" height="1080" />
+          <div class="capitulo__info">
+            <p class="capitulo__num" aria-hidden="true">III</p>
+            <h3 class="capitulo__titulo texto-oro">El Tratado de la Traición</h3>
+            <p class="capitulo__texto">Tras la victoria, se establecieron nuevas normas para preservar la estabilidad de Panem. Así nació el Tratado de la Traición, que instauró un recordatorio anual de las consecuencias de la rebelión.</p>
+          </div>
+        </li>
+
+        <li class="capitulo">
+          <img class="capitulo__foto" src="img/losjuegos/Mesa de trabajo 1tributoss.webp" alt="Describe aquí la imagen 4" width="1920" height="1080" />
+          <div class="capitulo__info">
+            <p class="capitulo__num" aria-hidden="true">IV</p>
+            <h3 class="capitulo__titulo texto-oro">Los Juegos</h3>
+            <p class="capitulo__texto">Cada año, veinticuatro tributos, dos de cada distrito, son elegidos para participar en los Juegos del Hambre. Solo uno alcanzará la victoria. Una tradición que recuerda a todos los ciudadanos el precio de desafiar al Capitolio.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+        <!-- final: boton para volver al index -->
+    <section class="grid place-items-center px-6 py-24 text-center" aria-label="Volver al inicio">
+            <a href="index.html" class="btn-capitolio px-6 py-3 text-xs">Volver al inicio</a>
+    </section>
 
   <!-- footer -->
   <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">

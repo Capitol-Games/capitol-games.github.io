@@ -1,0 +1,69 @@
+/* ---------- origen: historia en pantallas de losjuegos.html ---------- */
+@layer components {
+  .origen__lista { position: relative; margin: 0; padding: 0; list-style: none; }
+
+  .capitulo {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: radial-gradient(circle at 60% 35%, var(--color-brasa), var(--color-hollin) 70%);
+  }
+  .capitulo:nth-child(even) { background: radial-gradient(circle at 40% 40%, var(--color-oro-viejo), var(--color-hollin) 65%); }
+
+  .capitulo__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: transparent;
+  }
+  /* sombra por abajo y por la izquierda para que se lea el texto */
+  .capitulo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgb(27 11 7 / .95), rgb(27 11 7 / .55) 35%, transparent 70%),
+      linear-gradient(to right, rgb(27 11 7 / .55), transparent 60%);
+  }
+
+  .capitulo__info {
+    position: relative;
+    z-index: 1;
+    max-width: 44rem;
+    padding: 0 1.5rem 3rem;
+  }
+  .capitulo__num {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--color-oro-claro);
+    border-radius: 50%;
+    font-family: var(--font-capitolio);
+    color: var(--color-oro-claro);
+  }
+  .capitulo__titulo {
+    font-family: var(--font-capitolio);
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .capitulo__texto {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.5;
+  }
+  @media (min-width: 40rem) { .capitulo__info { padding: 0 2.5rem 4rem; } }
+  @media (min-width: 64rem) { .capitulo__info { padding: 0 4rem 4.5rem; } }
+
+  /* con animacion: los capitulos se ponen uno encima de otro (la clase la pone losjuegos.js) */
+  .origen.is-fija .origen__lista { height: 100vh; height: 100svh; overflow: hidden; }
+  .origen.is-fija .capitulo { position: absolute; inset: 0; }
+}
