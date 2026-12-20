@@ -6,11 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // lenis: scroll suave conectado con scrolltrigger
   let lenis = null;
   if (!reduceMotion.matches) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    // virtualScroll: deja que los pasos de victorias/tributos (mas abajo) decidan que hace la rueda en su zona
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true, virtualScroll: (datos) => (window.pasoRueda ? window.pasoRueda(datos) : true) });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  window.lenis = lenis; // lo usa tambien el mapa de panem
 
   const scrollToTarget = (target) => {
     if (lenis) lenis.scrollTo(target, { duration: 1.4 });
@@ -28,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeIntro = () => {
     if (!intro.isConnected || intro.dataset.closing) return;
     intro.dataset.closing = "1";
+    try { sessionStorage.setItem("capitolio-bienvenida", "1"); } catch (e) {}
     document.body.classList.remove("is-intro");
     if (lenis) lenis.start();
     resolveIntro();
@@ -36,7 +39,12 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.to(intro, { opacity: 0, duration: 1.6, ease: "power1.inOut", onComplete: finish });
   };
 
-  {
+  if (document.documentElement.classList.contains("ya-visto")) {
+    // ya se vio en esta visita: fuera la intro sin animacion
+    intro.remove();
+    document.body.classList.remove("is-intro");
+    resolveIntro();
+  } else {
     if (lenis) lenis.stop();
     const words = gsap.utils.toArray(".intro__word");
 
@@ -153,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cogido) return;
     cogido = false;
     clearTimeout(reanudar);
-    reanudar = setTimeout(syncRotation, 500);
+    reanudar = setTimeout(syncRotation, 200);
   };
   window.addEventListener("pointerup", soltar);
   window.addEventListener("pointercancel", soltar);
@@ -201,11 +209,6 @@ document.addEventListener("DOMContentLoaded", () => {
         scrollTrigger: { trigger: "#presidente", start: "top 85%", end: "center 55%", scrub: true }
       });
 
-    gsap.fromTo(".mapa__img", { scale: 1.25 }, {
-      scale: 1, ease: "none",
-      scrollTrigger: { trigger: "#mapa", start: "top bottom", end: "bottom bottom", scrub: true }
-    });
-
     const lemaSplit = new SplitText(".lema__text", { type: "words" });
     gsap.timeline({
       scrollTrigger: { trigger: "#lema", start: "top top", end: "+=120%", pin: true, scrub: 1 }
@@ -226,7 +229,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return () => { lemaSplit.revert(); vSplit.revert(); };
   });
 
-  window.addEventListener("load", () => ScrollTrigger.refresh());
+  window.addEventListener("load", () => {
+    ScrollTrigger.refresh();
+    // si se llega desde el menu de otra pagina (index.html#mapa, por ejemplo), se baja a esa seccion
+    // una vez montadas las secciones fijas, que cambian el alto de la pagina
+    const destino = location.hash && document.querySelector(location.hash);
+    if (destino) {
+      if (lenis) lenis.scrollTo(destino, { immediate: true, force: true });
+      else destino.scrollIntoView();
+    }
+  });
 });
 
 // momentos: scroll horizontal del index con 6 fotos que se van colocando
@@ -335,11 +347,19 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   musica.addEventListener("play", () => pintar(true));
   musica.addEventListener("pause", () => pintar(false));
-  boton.addEventListener("click", () => (musica.paused ? sonar() : musica.pause()));
+  // se recuerda en esta visita si quiere musica y por donde iba, para no volver a preguntar al volver al inicio
+  const guardar = (clave, valor) => { try { sessionStorage.setItem(clave, valor); } catch (e) {} };
+  const leer = (clave) => { try { return sessionStorage.getItem(clave); } catch (e) { return null; } };
+  window.addEventListener("pagehide", () => guardar("capitolio-musica-tiempo", String(musica.currentTime)));
+
+  boton.addEventListener("click", () => {
+    if (musica.paused) { sonar(); guardar("capitolio-musica", "si"); }
+    else { musica.pause(); guardar("capitolio-musica", "no"); }
+  });
 
   // respuestas
-  document.querySelector("#musicaSi").addEventListener("click", () => { sonar(); pregunta.close(); });
-  document.querySelector("#musicaNo").addEventListener("click", () => pregunta.close());
+  document.querySelector("#musicaSi").addEventListener("click", () => { sonar(); guardar("capitolio-musica", "si"); pregunta.close(); });
+  document.querySelector("#musicaNo").addEventListener("click", () => { guardar("capitolio-musica", "no"); pregunta.close(); });
 
   // mientras esta abierta no se hace scroll por detras
   ["wheel", "touchmove"].forEach((ev) =>
@@ -359,6 +379,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // abre la pregunta con el foco en el dialogo (no en el boton Si) para que no salga la raya hasta pasar el raton
   const preguntar = () => { pregunta.showModal(); pregunta.focus(); };
+
+  // si ya respondio en esta visita no se pregunta otra vez: si dijo que si, sigue sonando por donde iba
+  // (si el navegador no deja que suene sola, se queda en pausa y se activa con el boton)
+  const respuesta = leer("capitolio-musica");
+  if (respuesta) {
+    if (respuesta === "si") {
+      musica.currentTime = Number(leer("capitolio-musica-tiempo")) || 0;
+      sonar();
+    }
+    return;
+  }
 
   // espera a que la intro desaparezca y entonces pregunta
   const intro = document.querySelector("#intro");
@@ -423,7 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ordenador: la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
   mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", () => {
-    // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, y snap para que pare en cada tributo
+    // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, (los pasos de uno en uno estan al final)
     // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
     const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
 
@@ -434,17 +465,11 @@ document.addEventListener("DOMContentLoaded", () => {
         id: "tributos",
         trigger: section,
         pin: true,
-        scrub: 1,
+        scrub: 0.2,
         start: "top top",
         end: () => "+=" + getDistance(),
         invalidateOnRefresh: true,
         anticipatePin: 1,
-        snap: {
-          snapTo: 1 / (total - 1),
-          duration: { min: 0.2, max: 0.6 },
-          delay: 0.05,
-          ease: "power1.inOut"
-        },
         onUpdate: (self) => setActive(Math.round(self.progress * (total - 1)))
       }
     });
@@ -485,7 +510,272 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.set(track, { x: 0 });
   });
 
+  // pasos: la portada de victorias hace de tope y los tributos van de uno en uno, sin quedarse a medias.
+  // Puntos donde se para: portada entrando, portada entera (tope), y cada tributo (en movil, los tributos).
+  // Con la rueda o el trackpad, dentro de esta zona el scroll no se mueve a mano: cada gesto desliza entero al punto
+  // siguiente (o al anterior si se sube). Con el dedo, el teclado o la barra, al parar se coloca en el punto siguiente.
+  // Solo con lenis (si esta activado reducir movimiento no hay pasos)
+  const lenisPasos = window.lenis;
+  if (lenisPasos) {
+    const portada = document.getElementById("victorias");
+    const stPortada = ScrollTrigger.create({ trigger: portada, start: "top bottom", end: "top top" });
+    const stTributos = ScrollTrigger.create({ trigger: section, start: "top top" });
+    let saltando = false;
+    let esperarGestoNuevo = false;
+    let ultimoEvento = 0;
+    let espera;
+
+    const puntos = () => {
+      const lista = [stPortada.start, stPortada.end];
+      const horizontal = ScrollTrigger.getById("tributos");
+      if (horizontal) {
+        for (let i = 0; i < total; i++) lista.push(horizontal.start + (horizontal.end - horizontal.start) * i / (total - 1));
+      } else {
+        lista.push(stTributos.start);
+      }
+      return lista;
+    };
+
+    // el punto al que hay que ir desde y en esa direccion, o null si y queda fuera de la zona
+    const destinoDesde = (y, dir) => {
+      const p = puntos();
+      const ultimo = p[p.length - 1];
+      if (dir > 0) return y >= p[0] - 2 && y < ultimo - 2 ? p.find((q) => q > y + 2) : null;
+      return y > p[0] + 2 && y <= ultimo + 2 ? [...p].reverse().find((q) => q < y - 2) : null;
+    };
+
+    const saltar = (destino) => {
+      saltando = true;
+      esperarGestoNuevo = true;
+      lenisPasos.scrollTo(destino, { duration: 0.75, force: true, onComplete: () => { saltando = false; } });
+    };
+
+    // rueda / trackpad. Un gesto = un paso: lo que siga llegando del mismo gesto (inercia del trackpad) se ignora
+    window.pasoRueda = ({ deltaY, event }) => {
+      if (!event.type.includes("wheel") || event.ctrlKey) return true;
+      const ahora = performance.now();
+      const gestoNuevo = ahora - ultimoEvento > 200;
+      ultimoEvento = ahora;
+      const bloquear = () => { event.preventDefault(); return false; };
+
+      if (saltando) return bloquear();
+      if (esperarGestoNuevo && !gestoNuevo) return bloquear();
+      esperarGestoNuevo = false;
+      if (Math.abs(deltaY) < 1) return true;
+
+      const destino = destinoDesde(lenisPasos.scroll, Math.sign(deltaY));
+      if (destino === null || destino === undefined) return true;   // fuera de la zona: scroll normal
+      saltar(destino);
+      return bloquear();
+    };
+
+    // dedo, teclado o barra de scroll: al parar dentro de la zona se coloca en el punto siguiente
+    const colocar = () => {
+      if (saltando) return;
+      const y = lenisPasos.scroll;
+      const p = puntos();
+      if (p.some((q) => Math.abs(q - y) < 3)) return;
+      const destino = destinoDesde(y, lenisPasos.direction < 0 ? -1 : 1);
+      if (destino !== null && destino !== undefined) saltar(destino);
+    };
+    lenisPasos.on("scroll", () => {
+      clearTimeout(espera);
+      espera = setTimeout(colocar, 120);
+    });
+  }
+
   // ordena los triggers por posicion (momentos y lema tambien tienen pin)
   ScrollTrigger.sort();
   ScrollTrigger.refresh();
+});
+
+
+// mapa de panem (el mismo que en distritos). En ordenador al pasar el raton sale el logo y la ficha a la derecha,
+// en movil se toca y se abre el mapa grande. "Ver mas" lleva a la ficha del distrito en distritos.html
+document.addEventListener("DOMContentLoaded", () => {
+  const mapa = document.querySelector("#mapa .mapa-panem__mapa");
+  if (!mapa) return;
+
+  // datos de cada distrito (los mismos que en la lista de distritos.html)
+  const DISTRITOS = {
+    "01": {"foto": "img/distritos/distrito-1.webp", "titulo": "Distrito 01", "industria": "Joyas y lujo"},
+    "02": {"foto": "img/distritos/distrito-2.webp", "titulo": "Distrito 02", "industria": "Cantería y defensa"},
+    "03": {"foto": "img/distritos/distrito-3.webp", "titulo": "Distrito 03", "industria": "Tecnología"},
+    "04": {"foto": "img/distritos/distrito-4.webp", "titulo": "Distrito 04", "industria": "Pesca"},
+    "05": {"foto": "img/distritos/distrito-5.webp", "titulo": "Distrito 05", "industria": "Energía"},
+    "06": {"foto": "img/distritos/distrito-6.webp", "titulo": "Distrito 06", "industria": "Transporte"},
+    "07": {"foto": "img/distritos/distrito-7.webp", "titulo": "Distrito 07", "industria": "Madera"},
+    "08": {"foto": "img/distritos/distrito-8.webp", "titulo": "Distrito 08", "industria": "Textil"},
+    "09": {"foto": "img/distritos/distrito-9.webp", "titulo": "Distrito 09", "industria": "Cereales"},
+    "10": {"foto": "img/distritos/distrito-10.webp", "titulo": "Distrito 10", "industria": "Ganadería"},
+    "11": {"foto": "img/distritos/distrito-11.webp", "titulo": "Distrito 11", "industria": "Agricultura"},
+    "12": {"foto": "img/distritos/distrito-12.webp", "titulo": "Distrito 12", "industria": "Minería"},
+  };
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const lenis = window.lenis;
+  const scrollToTarget = (target) => {
+    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+    else document.querySelector(target).scrollIntoView();
+  };
+
+  const ficha = document.getElementById("mapaFicha");
+  const fichaSitio = ficha.parentElement;
+  const fichaFoto = ficha.querySelector(".ficha__foto");
+  const fichaEtiqueta = ficha.querySelector(".ficha__etiqueta");
+  const fichaTitulo = ficha.querySelector(".ficha__titulo");
+  const fichaIndustria = ficha.querySelector(".ficha__industria");
+  const fichaVerMas = ficha.querySelector(".ficha__vermas");
+  const fichaCerrar = ficha.querySelector(".ficha__cerrar");
+  const conRaton = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const esOrdenador = window.matchMedia("(min-width: 64rem)");
+
+  // mapa grande (movil): se copian dentro el mapa y los puntos del mapa pequeño
+  const mapaGrande = document.getElementById("mapaGrande");
+  const scrollGrande = mapaGrande.querySelector(".mapa-grande__scroll");
+  const lienzo = mapaGrande.querySelector(".mapa-grande__lienzo");
+  lienzo.append(mapa.querySelector("img").cloneNode(), mapa.querySelector(".mapa-panem__puntos").cloneNode(true));
+  lienzo.querySelector("img").alt = "";
+  lienzo.querySelectorAll("img").forEach((img) => img.removeAttribute("loading"));
+
+  const botonesPequeno = [...mapa.querySelectorAll(".punto__btn")];
+  const botonesGrande = [...lienzo.querySelectorAll(".punto__btn")];
+  const botones = [...botonesPequeno, ...botonesGrande];
+
+  const datosDe = (id) => {
+    if (id === "capitolio") {
+      return { foto: "img/distritos/mapa/logo-capitolio.webp", etiqueta: "Corazón de Panem", titulo: "El Capitolio",
+               industria: "Sede del Presidente Snow", enlace: "#presidente" };
+    }
+    if (id === "13") {
+      return { foto: "img/distritos/mapa/logo-13.webp", etiqueta: "Acceso denegado", titulo: "Distrito 13",
+               industria: "Zona no autorizada", enlace: null, censurado: true };
+    }
+    return { ...DISTRITOS[id], etiqueta: "Panem", enlace: "distritos.html#distrito-" + id };
+  };
+
+  // glitch del 13: se quita la clase y se vuelve a poner para que la animacion empiece de nuevo
+  const glitch = (destino) => {
+    destino.classList.remove("is-glitch");
+    void destino.offsetWidth;
+    destino.classList.add("is-glitch");
+    setTimeout(() => destino.classList.remove("is-glitch"), 700);
+  };
+
+  let activo = null;
+
+  const mostrar = (btn) => {
+    const id = btn.dataset.distrito;
+    if (activo === id) return;
+    activo = id;
+    // se marca el distrito en los dos mapas a la vez
+    botones.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.distrito === id)));
+
+    const datos = datosDe(id);
+    fichaFoto.src = datos.foto;
+    fichaEtiqueta.textContent = datos.etiqueta;
+    fichaTitulo.textContent = datos.titulo;
+    fichaIndustria.textContent = datos.industria;
+    fichaVerMas.hidden = !datos.enlace;
+    if (datos.enlace) fichaVerMas.setAttribute("href", datos.enlace);
+    ficha.classList.toggle("is-censurado", Boolean(datos.censurado));
+    if (datos.censurado) glitch(btn.closest(".mapa-panem__mapa"));
+
+    // pequeña entrada de la ficha cada vez que cambia
+    if (!reduceMotion.matches) {
+      gsap.fromTo(ficha.querySelectorAll(".ficha__contenido > *"), { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.35, stagger: 0.06, ease: "power2.out", overwrite: true });
+    }
+  };
+
+  // en movil la ficha es una tarjeta que sube desde abajo
+  const abrirFicha = () => ficha.setAttribute("data-abierta", "true");
+  const cerrarFicha = () => ficha.setAttribute("data-abierta", "false");
+
+  // abrir el mapa grande. Si se ha tocado un distrito, el mapa se abre centrado en el y con su ficha
+  const abrirGrande = (btn) => {
+    mapaGrande.append(ficha);              // la ficha se mete dentro de la ventana para que se vea encima del mapa
+    mapaGrande.classList.remove("is-movido");
+    mapaGrande.showModal();
+    if (lenis) lenis.stop();
+    document.documentElement.style.overflow = "hidden";
+
+    const punto = btn ? lienzo.querySelector(`[data-distrito="${btn.dataset.distrito}"]`).parentElement : null;
+    const x = punto ? parseFloat(punto.style.getPropertyValue("--x")) / 100 : 0.45;
+    const y = punto ? parseFloat(punto.style.getPropertyValue("--y")) / 100 : 0.45;
+    centrando = true;
+    setTimeout(() => { centrando = false; }, 300);
+    scrollGrande.scrollLeft = lienzo.offsetWidth * x - scrollGrande.clientWidth / 2;
+    scrollGrande.scrollTop = lienzo.offsetHeight * y - scrollGrande.clientHeight / 2;
+
+    if (btn) {
+      activo = null;
+      mostrar(lienzo.querySelector(`[data-distrito="${btn.dataset.distrito}"]`));
+      abrirFicha();
+    } else {
+      cerrarFicha();
+    }
+    mapaGrande.querySelector(".mapa-grande__cerrar").focus();
+  };
+
+  // al cerrar (con la X, con Escape o con ver mas) todo vuelve a su sitio
+  const alCerrarGrande = () => {
+    if (ficha.parentElement !== fichaSitio) fichaSitio.append(ficha);
+    cerrarFicha();
+    document.documentElement.style.overflow = "";
+    if (lenis) lenis.start();
+  };
+  mapaGrande.addEventListener("close", alCerrarGrande);
+  mapaGrande.querySelector(".mapa-grande__cerrar").addEventListener("click", () => mapaGrande.close());
+
+  // la pista de "arrastra" se va en cuanto se mueve el mapa
+  // (el primer scroll lo hace el propio codigo al centrar el mapa, ese no cuenta)
+  let centrando = false;
+  scrollGrande.addEventListener("scroll", () => { if (!centrando) mapaGrande.classList.add("is-movido"); }, { passive: true });
+
+  // mapa pequeño: en ordenador funciona con el raton; en movil cualquier toque abre el mapa grande
+  botonesPequeno.forEach((btn) => {
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("mouseenter", () => { if (conRaton.matches) mostrar(btn); });
+    btn.addEventListener("focus", () => { if (esOrdenador.matches) mostrar(btn); });
+    btn.addEventListener("click", (e) => {
+      if (esOrdenador.matches) { mostrar(btn); return; }
+      e.stopPropagation();
+      abrirGrande(btn);
+    });
+  });
+  mapa.addEventListener("click", (e) => {
+    if (!esOrdenador.matches && !e.target.closest(".punto__btn")) abrirGrande(null);
+  });
+
+  // mapa grande: tocar un distrito muestra su ficha
+  botonesGrande.forEach((btn) => {
+    btn.setAttribute("aria-pressed", "false");
+    btn.addEventListener("click", () => { mostrar(btn); abrirFicha(); });
+  });
+
+  fichaCerrar.addEventListener("click", cerrarFicha);
+
+  // si se pasa a ordenador con el mapa grande abierto (girar la tablet, por ejemplo), se cierra
+  esOrdenador.addEventListener("change", (e) => { if (e.matches && mapaGrande.open) mapaGrande.close(); });
+
+  // ver mas: el capitolio baja al presidente con scroll suave; los distritos van a distritos.html
+  fichaVerMas.addEventListener("click", (e) => {
+    const destino = fichaVerMas.getAttribute("href");
+    if (destino.startsWith("#")) {
+      e.preventDefault();
+      if (mapaGrande.open) { mapaGrande.close(); alCerrarGrande(); }
+      cerrarFicha();
+      scrollToTarget(destino);
+    }
+  });
+
+  // al llegar a la seccion el mapa sube y los puntos aparecen uno a uno
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.timeline({
+      scrollTrigger: { trigger: mapa, start: "top 75%", toggleActions: "play none none reverse" }
+    })
+      .from(mapa, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out" })
+      .from(mapa.querySelectorAll(".punto"), { opacity: 0, scale: 0.3, stagger: 0.05, duration: 0.4, ease: "back.out(2)" }, "-=0.4");
+  });
 });
