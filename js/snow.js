@@ -39,6 +39,110 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.matchMedia('(max-width: 639.99px)').matches;
+
+  // Lenis conectado a ScrollTrigger para que el parallax no vaya a tirones
+  let lenis = null;
+  if (window.Lenis && !prefersReduced) {
+    lenis = new Lenis({ smoothWheel: true });
+    if (window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+    }
+    const tick = (time) => {
+      lenis.raf(time * 1000);
+    };
+    if (window.gsap) {
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (t) => {
+        tick(t / 1000);
+        requestAnimationFrame(raf);
+      };
+      requestAnimationFrame(raf);
+    }
+  }
+  document.querySelectorAll('a[data-lenis-link]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -80 });
+      } else {
+        target.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+      }
+    });
+  });
+
+  if (!window.gsap || prefersReduced) return;
+
+  const ctx = gsap.context(() => {
+    const hero = document.querySelector('#hero-snow');
+    if (!hero) return;
+
+    // 1) Entrada editorial al cargar (sin rebotes)
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.85 } });
+
+    tl.from('#hero-snow .hs-pre', { y: 12, opacity: 0, duration: 0.55 }, 0.1);
+
+    if (window.SplitText) {
+      const splitTitle = new SplitText('#hs-titulo', { type: 'chars' });
+      tl.from(
+        splitTitle.chars,
+        {
+          y: isMobile ? 16 : 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.045,
+          clearProps: 'transform,opacity'
+        },
+        0.22
+      );
+    } else {
+      tl.from('#hs-titulo', { y: 20, opacity: 0, clearProps: 'transform,opacity' }, 0.22);
+    }
+
+    tl.from(
+      '#hero-snow .hs-line',
+      { scaleX: 0, transformOrigin: 'left center', duration: 0.7, clearProps: 'transform' },
+      0.55
+    ).from('#hero-snow .hs-sub', { y: 10, opacity: 0, duration: 0.55 }, 0.68);
+
+    // 2) Parallax por capas al hacer scroll (suave en móvil para no despegar el fondo)
+    if (window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      hero.querySelectorAll('.hs-layer[data-depth]').forEach((layer) => {
+        const depth = Number(layer.dataset.depth) || 12;
+        const factor = isMobile ? 0.35 : 1;
+        const distance = depth * 1.4 * factor;
+
+        gsap.fromTo(
+          layer,
+          { y: -distance * 0.4 },
+          {
+            y: distance,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: hero,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: true
+            }
+          }
+        );
+      });
+    }
+  });
+
+  window.addEventListener('beforeunload', () => ctx.revert(), { once: true });
+});
+
 
 // <!-- PARA ANIMAR LAS TARJETAS DE LEGADO -->
 if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
