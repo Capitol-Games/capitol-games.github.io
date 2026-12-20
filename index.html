@@ -48,6 +48,15 @@
     </p>
   </div>
 
+    <!-- pregunta de la musica inicio-->
+  <dialog id="musicaPregunta" class="musica-pregunta" aria-labelledby="musicaPreguntaTitle">
+    <h2 id="musicaPreguntaTitle" class="text-sm font-light uppercase tracking-[0.25em] sm:text-base">¿Entrar con música?</h2>
+    <div class="mt-6 flex justify-center gap-10">
+      <button id="musicaSi" type="button">Sí</button>
+      <button id="musicaNo" type="button">No</button>
+    </div>
+  </dialog>
+
   <!-- menu: boton dorado que abre el desplegable, los enlaces con data-lenis-link hacen scroll suave -->
   <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
     <nav class="menu" aria-label="Navegación principal">
@@ -104,8 +113,9 @@
       <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div class="reveal">
           <p class="font-boletin text-sm font-light uppercase sm:text-lg">El Capitolio presenta</p>
-          <h2 id="juegosTitle" class="texto-oro mt-3 font-capitolio text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium uppercase leading-[1.15]">
-            <span class="whitespace-nowrap">Los juegos</span><br />del hambre
+          <h2 id="juegosTitle" class="mt-3 font-capitolio text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium uppercase leading-[1.15]">
+            <span class="linea texto-oro block whitespace-nowrap">Los juegos</span>
+            <span class="linea texto-oro block">del hambre</span>
           </h2>
           <a href="#presidente" data-lenis-link class="btn-capitolio mt-10">Conoce los juegos</a>
         </div>

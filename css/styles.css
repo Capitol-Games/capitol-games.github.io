@@ -500,7 +500,36 @@
 @layer components {
   .menu-btn {
     background: linear-gradient(90deg, rgb(160 138 104 / .8) 0%, rgb(230 214 182 / .8) 55%, rgb(160 138 104 / .8) 100%);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* pregunta de la musica */
+@layer components {
+  .musica-pregunta {
+    margin: auto;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--color-ceniza);
+    background: none;
+    border: 0;
+  }
+  .musica-pregunta::backdrop { background: rgb(27 11 7 / .9); }
+  .musica-pregunta button {
+    padding: .75rem 1rem;
+    font-size: .95rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--color-oro-claro);
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: border-color .3s, color .3s;
+  }
+  .musica-pregunta button:hover,
+  .musica-pregunta button:focus-visible {
+    outline: 0;
+    color: var(--color-oro-palido);
+    border-color: var(--color-oro-claro);
   }
 }
