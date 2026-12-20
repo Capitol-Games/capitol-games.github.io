@@ -45,6 +45,7 @@
 
       <ul id="menuPanel" class="menu-panel" inert>
         <li><a href="index.html" class="menu-link">Inicio</a></li>
+        <li><a href="#mapa-panem" class="menu-link" data-lenis-link>El mapa</a></li>
         <li><a href="#distritos" class="menu-link" data-lenis-link>Los distritos</a></li>
         <li><a href="#despues" class="menu-link" data-lenis-link>Seguir explorando</a></li>
         <li><a href="victorias.html" class="menu-link">Ver vencedores</a></li>
@@ -53,6 +54,160 @@
   </header>
 
   <main>
+    <!-- mapa de panem: en ordenador al pasar el raton (o con el teclado) aparece el logo y la ficha a la derecha.
+         En movil se toca el distrito y la ficha sube desde abajo -->
+    <section id="mapa-panem" class="mapa-panem relative flex min-h-svh flex-col justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-16 lg:pt-28 lg:pb-14" aria-labelledby="mapaPanemTitle">
+      <header class="mx-auto mb-8 w-full max-w-7xl lg:mb-12">
+        <p class="font-capitolio text-xs uppercase tracking-[0.3em] text-oro-claro sm:text-sm">Doce distritos · Un Capitolio</p>
+        <h2 id="mapaPanemTitle" class="texto-oro mt-3 font-capitolio text-[2.5rem] uppercase leading-none tracking-[0.04em] sm:text-5xl lg:text-6xl">El mapa de Panem</h2>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-ceniza sm:text-lg">
+          <span class="lg:hidden">Toca el mapa para ampliarlo y descubrir</span><span class="hidden lg:inline">Pasa el ratón por un distrito para descubrir</span> con qué industria sirve cada distrito al Capitolio.
+        </p>
+      </header>
+
+      <div class="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-center xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="mapa-panem__mapa relative">
+          <img class="block h-auto w-full" src="img/distritos/mapa/mapa.webp" alt="Mapa de Panem dividido en sus trece distritos, con el Capitolio en el centro" width="1672" height="941" />
+
+          <!-- solo en movil: abre el mapa a pantalla completa -->
+          <button type="button" class="mapa-panem__ampliar lg:hidden" aria-label="Ampliar el mapa" aria-controls="mapaGrande">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" /></svg>
+          </button>
+
+          <!-- un boton por distrito. --x y --y son su posicion en el mapa (en %) -->
+          <ul class="mapa-panem__puntos" aria-label="Distritos del mapa">
+          <li class="punto" style="--x: 30.08%; --y: 31.67%">
+            <button type="button" class="punto__btn" data-distrito="01" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-1.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">1</span>
+              <span class="sr-only">Distrito 1: Joyas y lujo</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 36.9%; --y: 60.89%">
+            <button type="button" class="punto__btn" data-distrito="02" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-2.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">2</span>
+              <span class="sr-only">Distrito 2: Cantería y defensa</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 57.72%; --y: 28.16%">
+            <button type="button" class="punto__btn" data-distrito="03" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-3.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">3</span>
+              <span class="sr-only">Distrito 3: Tecnología</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 15.79%; --y: 50.58%">
+            <button type="button" class="punto__btn" data-distrito="04" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-4.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">4</span>
+              <span class="sr-only">Distrito 4: Pesca</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 26.67%; --y: 68.86%">
+            <button type="button" class="punto__btn" data-distrito="05" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-5.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">5</span>
+              <span class="sr-only">Distrito 5: Energía</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 63.64%; --y: 41.13%">
+            <button type="button" class="punto__btn" data-distrito="06" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-6.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">6</span>
+              <span class="sr-only">Distrito 6: Transporte</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 20.04%; --y: 20.62%">
+            <button type="button" class="punto__btn" data-distrito="07" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-7.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">7</span>
+              <span class="sr-only">Distrito 7: Madera</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 52.21%; --y: 62.27%">
+            <button type="button" class="punto__btn" data-distrito="08" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-8.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">8</span>
+              <span class="sr-only">Distrito 8: Textil</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 46.59%; --y: 19.55%">
+            <button type="button" class="punto__btn" data-distrito="09" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-9.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">9</span>
+              <span class="sr-only">Distrito 9: Cereales</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 44.08%; --y: 78.0%">
+            <button type="button" class="punto__btn" data-distrito="10" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-10.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">10</span>
+              <span class="sr-only">Distrito 10: Ganadería</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 64.59%; --y: 69.08%">
+            <button type="button" class="punto__btn" data-distrito="11" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-11.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">11</span>
+              <span class="sr-only">Distrito 11: Agricultura</span>
+            </button>
+          </li>
+          <li class="punto" style="--x: 75.84%; --y: 53.67%">
+            <button type="button" class="punto__btn" data-distrito="12" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-12.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">12</span>
+              <span class="sr-only">Distrito 12: Minería</span>
+            </button>
+          </li>
+          <!-- distrito 13: "no existe". Al pasar o tocar salta un glitch y no hay ver mas -->
+          <li class="punto punto--13" style="--x: 81.22%; --y: 24.44%">
+            <button type="button" class="punto__btn" data-distrito="13" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-13.webp" alt="" width="80" height="80" />
+              <span class="punto__num" aria-hidden="true">13</span>
+              <span class="sr-only">Distrito 13: zona no autorizada</span>
+            </button>
+          </li>
+          <!-- el capitolio: el emblema se ve siempre -->
+          <li class="punto punto--capitolio" style="--x: 42.34%; --y: 46.2%">
+            <button type="button" class="punto__btn" data-distrito="capitolio" aria-controls="mapaFicha">
+              <img class="punto__logo" src="img/distritos/mapa/logo-capitolio.webp" alt="" width="520" height="520" />
+              <span class="sr-only">El Capitolio</span>
+            </button>
+          </li>
+          </ul>
+        </div>
+
+        <!-- ficha: en lg es una columna al lado del mapa; en movil es una tarjeta fija abajo que se abre al tocar -->
+        <aside id="mapaFicha" class="ficha fixed inset-x-3 bottom-3 z-40 translate-y-[130%] transition-transform duration-500 data-[abierta=true]:translate-y-0 sm:inset-x-auto sm:right-6 sm:w-96 lg:static lg:w-auto lg:translate-y-0 lg:transition-none" data-abierta="false" aria-live="polite" aria-label="Ficha del distrito">
+          <button type="button" class="ficha__cerrar lg:hidden" aria-label="Cerrar ficha">✕</button>
+
+          <div class="ficha__contenido flex items-center gap-4 p-4 lg:flex-col lg:items-start lg:gap-5 lg:p-7">
+            <img class="ficha__foto w-24 shrink-0 sm:w-28 lg:w-full lg:max-w-60 lg:self-center" src="img/distritos/mapa/logo-capitolio.webp" alt="" width="940" height="1060" />
+            <div class="min-w-0">
+              <p class="ficha__etiqueta font-capitolio text-[0.65rem] uppercase tracking-[0.3em] text-oro-claro sm:text-xs">Panem</p>
+              <h3 class="ficha__titulo texto-oro mt-1 font-capitolio text-2xl uppercase leading-none tracking-[0.04em] sm:text-3xl lg:text-4xl">Elige un distrito</h3>
+              <p class="ficha__industria mt-2 font-capitolio text-sm uppercase tracking-[0.08em] text-ceniza sm:text-base">Trece distritos al servicio del Capitolio</p>
+              <a class="ficha__vermas btn-capitolio mt-4 px-6 py-2.5 lg:mt-6" href="#distritos" hidden>Ver más</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- mapa grande (solo movil): ventana a pantalla completa con el mapa ampliado que se mueve con el dedo.
+           El mapa y los puntos los copia el js desde el mapa pequeño, asi no se repiten en el html -->
+      <dialog id="mapaGrande" class="mapa-grande" aria-labelledby="mapaGrandeTitulo">
+        <div class="mapa-grande__barra">
+          <p id="mapaGrandeTitulo" class="texto-oro font-capitolio text-lg uppercase tracking-[0.08em]">El mapa de Panem</p>
+          <button type="button" class="mapa-grande__cerrar" aria-label="Cerrar el mapa">✕</button>
+        </div>
+        <div class="mapa-grande__scroll" data-lenis-prevent>
+          <div class="mapa-grande__lienzo mapa-panem__mapa"></div>
+        </div>
+        <p class="mapa-grande__pista font-capitolio text-[0.65rem] uppercase tracking-[0.1em]" aria-hidden="true">Arrastra para moverte por el mapa</p>
+      </dialog>
+    </section>
+
     <!-- distritos: uno debajo de otro, cada uno ocupa la pantalla. Al llegar, el numero se coloca y la foto hace un zoom suave -->
     <section id="distritos" class="distritos" aria-labelledby="distritosTitle">
       <h2 id="distritosTitle" class="sr-only">Los distritos de Panem</h2>
