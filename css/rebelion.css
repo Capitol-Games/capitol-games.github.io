@@ -48,7 +48,7 @@
     inset: 0;
     z-index: 9999;
     overflow: hidden;
-    cursor: pointer;
+    cursor: default;
   }
   .rebelion[hidden] { display: none; }
   html.rebelion-activa { overflow: hidden; }

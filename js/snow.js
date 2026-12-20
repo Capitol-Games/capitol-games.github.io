@@ -1,72 +1,12 @@
-// menú: abrir/cerrar, se cierra con escape o clicando fuera
-const menuBtn = document.getElementById("menuBtn");
-const menuPanel = document.getElementById("menuPanel");
+// el scroll suave (lenis) y el menu estan en comun.js
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let lenis = null;
 
-const toggleMenu = (open) => {
-  if (!menuBtn || !menuPanel) return;
-  menuBtn.setAttribute("aria-expanded", String(open));
-  menuPanel.classList.toggle("is-open", open);
-  menuPanel.inert = !open;
-};
-
-const scrollToTarget = (href) => {
-  if (!href || !href.startsWith("#")) return;
-  const target = document.querySelector(href);
-  if (!target) return;
-  if (lenis) {
-    lenis.scrollTo(target, { offset: -80 });
-  } else {
-    target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
-  }
-};
-
-menuBtn?.addEventListener("click", () => toggleMenu(!menuPanel?.classList.contains("is-open")));
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && menuPanel?.classList.contains("is-open")) {
-    toggleMenu(false);
-    menuBtn?.focus();
-  }
-});
-document.addEventListener("click", (e) => {
-  if (menuPanel?.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
-});
-
-document.querySelectorAll("[data-lenis-link]").forEach((link) => {
-  link.addEventListener("click", (e) => {
-    const href = link.getAttribute("href");
-    if (!href || !href.startsWith("#")) return;
-    e.preventDefault();
-    toggleMenu(false);
-    scrollToTarget(href);
-  });
-});
-
-// HERO + LENIS
+// HERO
 document.addEventListener("DOMContentLoaded", () => {
   const isMobile = window.matchMedia("(max-width: 639.99px)").matches;
 
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-  }
-
-  if (window.Lenis && !prefersReduced) {
-    lenis = new Lenis({ smoothWheel: true });
-    if (window.ScrollTrigger) {
-      lenis.on("scroll", ScrollTrigger.update);
-    }
-    const tick = (time) => lenis.raf(time * 1000);
-    if (window.gsap) {
-      gsap.ticker.add(tick);
-      gsap.ticker.lagSmoothing(0);
-    } else {
-      const raf = (t) => {
-        tick(t / 1000);
-        requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
-    }
   }
 
   if (!window.gsap || prefersReduced) return;

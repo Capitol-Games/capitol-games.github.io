@@ -215,11 +215,14 @@
   .mv-loader.is-done { opacity: 0; transition: opacity .6s ease; }
 
   /* cuenta atras */
+  /* contador: 4 columnas iguales (dias, horas, minutos, segundos) con los dos puntos en medio,
+     cada numero centrado encima de su etiqueta */
   .countdown {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: .4rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    justify-items: center;
+    align-items: start;
+    column-gap: .5rem;
     padding: 1.25rem 1.4rem 1rem;
     border: 1.5px solid transparent;
     background:
@@ -232,10 +235,28 @@
   .countdown span, .countdown b {
     font-family: var(--font-capitolio);
     font-weight: 700;
-    font-size: clamp(1.8rem, 5vw, 4.5rem);
+    font-size: clamp(1.8rem, calc(6.4vw - 22px), 4.5rem); /* en portatiles pequeños (1024 px) encoge para no salirse */
     letter-spacing: .06em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+  }
+  /* casilla de cada cifra: todas igual de anchas (lo que mide el 0, la cifra mas ancha de Orbitron), asi el contador no cambia de tamaño */
+  .countdown span { white-space: nowrap; } /* las cifras siempre en la misma linea */
+  /* sin el margen izquierdo de texto-oro (es para los titulos) ni el espacio de letra detras de los dos puntos, que los descentraban */
+  .countdown .texto-oro { padding-left: 0; }
+  .countdown b { letter-spacing: 0; }
+  .countdown span i {
+    display: inline-block;
+    width: .86em;
+    font-style: normal;
+    text-align: center;
+    letter-spacing: 0;
+  }
+  /* movil y tablet: el tamaño de los numeros sale del ancho que hay (cqi), asi el contador cabe siempre en la pantalla.
+     En ordenador (lg) se queda el tamaño de siempre */
+  @media (max-width: 63.99rem) {
+    .reveal:has(> .countdown) { container-type: inline-size; }
+    .countdown span, .countdown b { font-size: clamp(1.1rem, calc(11cqi - 14px), 4.5rem); }
   }
   .countdown small {
     margin-top: .5rem;
@@ -245,22 +266,31 @@
     color: var(--color-oro-claro);
   }
 
-  /* escenas: las fotos flotantes, se colocan con left/top en el html */
-  .escena {
-    position: absolute;
-    width: clamp(8.5rem, 23vw, 21rem);
-    aspect-ratio: 334 / 219;
-    box-shadow: 0 18px 40px rgb(0 0 0 / .45);
-    transition: transform .35s ease;
-  }
-  .escena img { width: 100%; height: 100%; object-fit: cover; }
-  .escena:hover { z-index: 2; }
-  .escena:hover img { transform: scale(1.04); }
-  .escena img { transition: transform .35s ease; }
 
   /* presidente */
   .presidente { background: linear-gradient(180deg, var(--color-sangre) 0%, var(--color-sangre-oscura) 100%); }
-  .presidente__figure img { box-shadow: 0 30px 70px rgb(0 0 0 / .6); }
+  /* retrato de snow con el marco dorado (lo usan el index y snow.html) */
+  .snow-marco {
+    border: 1px solid color-mix(in srgb, var(--color-oro-claro) 24%, transparent);
+    background: var(--color-sangre-oscura);
+    box-shadow: 0 30px 70px rgb(0 0 0 / .6);
+  }
+  .snow-marco[data-img-estado="vacia"]::after {
+    content: "SIN IMAGEN";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-capitolio);
+    font-size: .75rem;
+    letter-spacing: .22em;
+    color: color-mix(in srgb, var(--color-oro-claro) 75%, transparent);
+    background:
+      radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-brasa) 45%, transparent), transparent 70%),
+      var(--color-sangre-oscura);
+  }
+  .snow-marco[data-img-estado="vacia"] img { opacity: 0; }
+  .snow-marco[data-img-estado="lista"] img { opacity: 1; transition: opacity .4s ease; }
 
 
   /* lema */
@@ -339,16 +369,6 @@
     text-transform: uppercase;
     color: var(--momentos-oro);
   }
-  .momentos__link {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: 0.875rem 1.5rem;
-    border: 1px solid var(--momentos-oro);
-    color: var(--momentos-oro);
-    transition: background-color 0.25s, color 0.25s;
-  }
-  .momentos__link:hover { background-color: var(--momentos-oro); color: #1a0506; }
-  .momentos__link:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
   .momentos__line { display: none; }
 
   @media (min-width: 40rem) {
@@ -375,13 +395,6 @@
     padding: 5.5rem 0 3.5rem;
     will-change: transform;
   }
-  .momentos.is-horizontal .momentos__intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: 88vw;
-    padding-inline: 1rem 4vw;
-  }
   .momentos.is-horizontal .momentos__list {
     display: flex;
     gap: clamp(2.5rem, 7vw, 8rem);
@@ -395,14 +408,6 @@
   }
   .momentos.is-horizontal .momento--ancha { width: min(80vw, 62svh); } /* fotos apaisadas */
   .momentos.is-horizontal .momento--abajo { align-self: flex-end; }
-  .momentos.is-horizontal .momentos__final {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    width: 88vw;
-    padding-inline: 10vw 1rem;
-  }
   .momentos.is-horizontal .momentos__line {
     display: block;
     position: absolute;
@@ -413,8 +418,6 @@
     transform-origin: left;
   }
   @media (min-width: 64rem) {
-    .momentos.is-horizontal .momentos__intro { padding-left: 4rem; }
-    .momentos.is-horizontal .momentos__final { width: 62vw; }
   }
 }
 
@@ -613,9 +616,10 @@
   .tributo__seal { width: clamp(3rem, 6vw, 6rem); height: auto; margin-inline: auto; align-self: center; }
   @media (max-width: 39.99rem) { .tributo__seal { display: none; } }
 
-  /* movil: carrusel que se desliza con el dedo, cada tributo encaja en el centro (scroll-snap) */
+  /* movil (y pantallas bajas, como el movil en horizontal): carrusel que se desliza con el dedo,
+     cada tributo encaja en el centro (scroll-snap). Mismas medidas que en script.js */
   .swipe-hint { display: none; }
-  @media (max-width: 47.99rem) {
+  @media (max-width: 47.99rem), (max-height: 37.49rem) {
     .tributos__viewport {
       overflow-x: auto;
       overflow-y: hidden;
@@ -639,6 +643,16 @@
       color: var(--color-oro-claro);
     }
     @media (min-width: 40rem) { .swipe-hint { padding-inline: 2rem; } }
+  }
+  /* pantallas anchas pero bajas (movil en horizontal): foto a la izquierda y texto a la derecha, para que la ficha quepa entera */
+  @media (min-width: 40rem) and (max-height: 37.49rem) {
+    .tributo { padding-block: .75rem; }
+    .tributo__card { grid-template-columns: auto minmax(0, 26rem); gap: 2rem; }
+    .tributo__photo { --alto: 52svh; }
+    .tributo__info { text-align: left; gap: .6rem; }
+    .tributo__district, .tributo__laurel { justify-content: flex-start; }
+    .tributo__text { min-height: 0; }
+    .tributo__seal { display: none; }
   }
 
   /* progreso: las rayitas de arriba, se pintan con la clase is-done */

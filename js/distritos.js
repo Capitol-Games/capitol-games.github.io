@@ -1,46 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   gsap.registerPlugin(ScrollTrigger);
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  // lenis: scroll suave conectado con scrolltrigger (igual que en las otras paginas)
-  let lenis = null;
-  if (!reduceMotion.matches) {
-    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  const scrollToTarget = (target) => {
-    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
-    else document.querySelector(target).scrollIntoView();
-  };
-
-  // menu: abrir/cerrar, se cierra con escape o clicando fuera
-  const menuBtn = document.getElementById("menuBtn");
-  const menuPanel = document.getElementById("menuPanel");
-
-  const toggleMenu = (open) => {
-    menuBtn.setAttribute("aria-expanded", String(open));
-    menuPanel.classList.toggle("is-open", open);
-    menuPanel.inert = !open;
-  };
-  menuBtn.addEventListener("click", () => toggleMenu(!menuPanel.classList.contains("is-open")));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menuPanel.classList.contains("is-open")) { toggleMenu(false); menuBtn.focus(); }
-  });
-  document.addEventListener("click", (e) => {
-    if (menuPanel.classList.contains("is-open") && !e.target.closest("nav")) toggleMenu(false);
-  });
-
-  document.querySelectorAll("[data-lenis-link]").forEach((link) => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      toggleMenu(false);
-      scrollToTarget(link.getAttribute("href"));
-    });
-  });
+  // el scroll suave (lenis) y el menu estan en comun.js
 
   // animaciones con gsap, solo si no esta activado reducir movimiento
   const mm = gsap.matchMedia();

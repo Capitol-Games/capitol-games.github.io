@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -25,16 +25,18 @@
 
         --font-capitolio: "Orbitron", system-ui, sans-serif;
         --font-panem: "Montserrat", system-ui, sans-serif;
-        --font-boletin: "Inter", system-ui, sans-serif;
       }
     </style>
+    <!-- styles.css trae el menu, el texto dorado y los botones (comun a todas las paginas). snow.css solo lo de esta pagina -->
+    <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/snow.css" />
+    <link rel="stylesheet" href="css/rebelion.css" />
     <link rel="stylesheet" href="css/musica.css" />
     <link rel="icon" type="image/png" href="img/home/android-chrome-512x512.png" />
 
   </head>
 
-  <body class="bg-hollin text-ceniza font-panem antialiased">
+  <body class="bg-sangre text-ceniza font-panem antialiased">
 
     <a href="#hero-snow" class="skip-link">Saltar al contenido</a>
     <header class="fixed inset-x-0 top-0 z-50 px-6 py-5 sm:px-10 sm:py-7 lg:px-16 lg:py-8">
@@ -68,7 +70,7 @@
           <!-- Texto principal -->
           <div class="hs-copy relative z-10 max-w-[460px] lg:max-w-[540px] self-end mb-6 sm:mb-8 lg:mb-10">
             <p class="hs-pre hs-in font-capitolio text-[11px] sm:text-[14px] lg:text-[16px] tracking-[0.22em] text-oro-claro m-0 mb-2" style="--d: .15s">PRESIDENTE</p>
-            <h1 id="hs-titulo" class="hs-in text-oro-claro font-capitolio font-normal m-0 leading-[0.95] tracking-[0.04em] text-[52px] sm:text-[76px] lg:text-[104px]" style="--d: .3s">SNOW</h1>
+            <h1 id="hs-titulo" class="hs-in texto-oro font-capitolio font-medium uppercase m-0 leading-[0.95] tracking-[0.04em] text-[52px] sm:text-[76px] lg:text-[104px]" style="--d: .3s">SNOW</h1>
             <p class="hs-sub hs-in text-[9px] sm:text-[11px] lg:text-[13px] tracking-[0.2em] text-oro-claro m-0 mt-4 lg:mt-5" style="--d: .85s">EL ROSTRO DEL CAPITOLIO · LÍDER DE PANEM</p>
             <div class="hs-line hs-in w-[150px] sm:w-[210px] lg:w-[250px] h-[1px] mt-4 lg:mt-5" style="--d: .7s" aria-hidden="true"></div>
           </div>
@@ -86,11 +88,11 @@
       </section>
 
     <!-- QUIÉN ES SNOW -->
-    <section id="quien-es-snow" aria-labelledby="qes-titulo" class="relative bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+    <section id="quien-es-snow" aria-labelledby="qes-titulo" class="relative bg-sangre px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
       <div class="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div class="reveal">
           <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0 mb-3">Archivo del Capitolio · Expediente 01</p>
-          <h2 id="qes-titulo" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[0.04em] m-0 mb-6">¿Quién es Coriolanus Snow?</h2>
+          <h2 id="qes-titulo" class="texto-oro font-capitolio font-medium uppercase text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[0.04em] m-0 mb-6">¿Quién es Coriolanus Snow?</h2>
           <div class="w-16 h-[1px] bg-oro-claro/40 mb-6" aria-hidden="true"></div>
           <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0 mb-4">Nacido en el seno de una de las familias más prestigiosas del Capitolio, Coriolanus Snow reconstruyó su apellido desde las cenizas de los Días Oscuros hasta convertirse en el presidente más temido y calculador de la historia de Panem.</p>
           <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0">Bajo su mandato, el control absoluto y la elegancia se fundieron en una misma estrategia: mantener la paz a través del miedo, el espectáculo y una impecable rosa blanca siempre prendida en la solapa.</p>
@@ -124,14 +126,14 @@
 
 
     <!--ROSA -->
-    <section id="simbolo-poder" aria-labelledby="sp-titulo" class="sp-section scroll-mt-24 relative overflow-hidden bg-hollin px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
+    <section id="simbolo-poder" aria-labelledby="sp-titulo" class="sp-section scroll-mt-24 relative overflow-hidden bg-sangre px-5 py-16 sm:px-10 sm:py-24 lg:px-[90px] lg:py-32">
       <div class="mx-auto max-w-6xl">
         <div class="sp-header mb-10 flex flex-col gap-3 sm:mb-14">
           <div class="sp-mask">
             <p class="sp-reveal font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0">Archivo del Capitolio · Firma 02</p>
           </div>
           <div class="sp-mask">
-            <h2 id="sp-titulo" class="sp-reveal texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[0.04em] m-0">El símbolo del poder</h2>
+            <h2 id="sp-titulo" class="sp-reveal texto-oro font-capitolio font-medium uppercase text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-[0.04em] m-0">El símbolo del poder</h2>
           </div>
           <div class="sp-rule mt-1" aria-hidden="true"></div>
         </div>
@@ -178,7 +180,7 @@
 
 
     <!-- LEGADO -->
-    <section id="legado-snow" aria-labelledby="legado-titulo" class="relative overflow-hidden bg-hollin px-5 py-20 sm:px-10 sm:py-28 lg:px-[90px] lg:py-36">
+    <section id="legado-snow" aria-labelledby="legado-titulo" class="relative overflow-hidden bg-sangre px-5 py-20 sm:px-10 sm:py-28 lg:px-[90px] lg:py-36">
       <div class="mx-auto max-w-6xl">
         <!-- Cabecera-->
         <div class="legado-header grid gap-6 pb-14 sm:pb-20 lg:grid-cols-12 lg:items-end">
@@ -186,7 +188,7 @@
             <p class="legado-kicker font-capitolio text-[11px] sm:text-xs tracking-[0.24em] text-oro-claro uppercase m-0 mb-3">
               Archivo del Capitolio · Expediente 03
             </p>
-            <h2 id="legado-titulo" class="texto-oro font-capitolio font-normal text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[0.04em] m-0">
+            <h2 id="legado-titulo" class="texto-oro font-capitolio font-medium uppercase text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-[0.04em] m-0">
               El propósito de Snow
             </h2>
           </div>
@@ -204,7 +206,7 @@
               <span class="legado-num font-capitolio text-3xl sm:text-4xl lg:text-5xl font-light text-oro-claro/35">I</span>
               <span class="legado-tag font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase">Control</span>
             </div>
-            <h3 class="legado-titulo-item texto-oro font-capitolio text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
+            <h3 class="legado-titulo-item texto-oro font-capitolio font-medium uppercase text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
               La arena como doctrina
             </h3>
             <div class="md:col-span-6 flex flex-col gap-3">
@@ -222,7 +224,7 @@
               <span class="legado-num font-capitolio text-3xl sm:text-4xl lg:text-5xl font-light text-oro-claro/35">II</span>
               <span class="legado-tag font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase">Método</span>
             </div>
-            <h3 class="legado-titulo-item texto-oro font-capitolio text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
+            <h3 class="legado-titulo-item texto-oro font-capitolio font-medium uppercase text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
               Cortesía y veneno
             </h3>
             <div class="md:col-span-6 flex flex-col gap-3">
@@ -240,7 +242,7 @@
               <span class="legado-num font-capitolio text-3xl sm:text-4xl lg:text-5xl font-light text-oro-claro/35">III</span>
               <span class="legado-tag font-capitolio text-[10px] tracking-[0.22em] text-oro-claro uppercase">Caída</span>
             </div>
-            <h3 class="legado-titulo-item texto-oro font-capitolio text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
+            <h3 class="legado-titulo-item texto-oro font-capitolio font-medium uppercase text-xl sm:text-2xl lg:text-3xl tracking-[0.04em] m-0 md:col-span-4">
               Cenizas bajo la nieve
             </h3>
             <div class="md:col-span-6 flex flex-col gap-3">
@@ -258,7 +260,7 @@
 
     <!-- LEMA-->
     <section id="lema" class="lema grid h-svh place-items-center px-6" aria-label="Lema de Panem">
-      <p class="lema__text text-oro-claro  text-center font-capitolio text-[clamp(2rem,8vw,7rem)] font-medium leading-[1.15]">
+      <p class="lema__text text-center font-capitolio text-[clamp(2rem,8vw,7rem)] font-medium leading-[1.15]">
         El futuro del Panem<br />Está en nuestras manos
       </p>
     </section>
@@ -272,7 +274,7 @@
 
 
     <!-- footer -->
-    <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
+    <footer class="bg-sangre-oscura px-6 pt-10 pb-24 text-center lg:pb-10 text-sm font-light text-ceniza/70">
       <p>Que la suerte esté siempre de vuestra parte</p>
     </footer>
 
@@ -282,8 +284,10 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+    <script src="js/comun.js"></script>
     <script src="js/snow.js"></script>
 
+    <script src="js/rebelion.js"></script>
     <script src="js/musica.js"></script>
   </body>
 </html>

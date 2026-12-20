@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
@@ -25,12 +25,12 @@
 
       --font-capitolio: "Orbitron", system-ui, sans-serif;
       --font-panem: "Montserrat", system-ui, sans-serif;
-      --font-boletin: "Inter", system-ui, sans-serif;
     }
   </style>
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="stylesheet" href="css/musica.css" />
+  <link rel="stylesheet" href="css/rebelion.css" />
   <!-- la bienvenida sale siempre que se va al inicio. Solo se salta si ya se ha visto en esta visita
        y se llega desde el menu de otra pagina a una seccion concreta (index.html#mapa, por ejemplo) -->
   <script>try { if (sessionStorage.getItem("capitolio-bienvenida") && location.hash && location.hash !== "#inicio") document.documentElement.classList.add("ya-visto"); } catch (e) {}</script>
@@ -115,12 +115,12 @@
     <section id="juegos" class="juegos relative overflow-hidden px-6 pb-24 pt-20 sm:px-10 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
       <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div class="reveal">
-          <p class="font-boletin text-sm font-light uppercase sm:text-lg">El Capitolio presenta</p>
+          <p class="font-panem text-sm font-light uppercase sm:text-lg">El Capitolio presenta</p>
           <h2 id="juegosTitle" class="mt-3 font-capitolio text-[clamp(2.4rem,5.6vw,5.5rem)] font-medium uppercase leading-[1.15]">
             <span class="linea texto-oro block whitespace-nowrap">Los juegos</span>
             <span class="linea texto-oro block">del hambre</span>
           </h2>
-          <a href="#presidente" data-lenis-link class="btn-capitolio mt-10">Conoce los juegos</a>
+          <a href="losjuegos.html" class="btn-capitolio mt-10">Conoce los juegos</a>
         </div>
 
         <div class="reveal relative lg:right-28 min-[1600px]:right-0">
@@ -223,15 +223,43 @@
       </div>
     </section>
 
-    <!-- presidente: la foto se va abriendo al hacer scroll -->
-    <section id="presidente" class="presidente px-6 py-24 sm:px-10 lg:py-32" aria-labelledby="presidenteTitle">
-      <h2 id="presidenteTitle" class="sr-only">El Presidente Coriolanus Snow</h2>
-      <figure class="presidente__figure mx-auto max-w-5xl">
-        <img src="img/home/snow.webp" alt="El Presidente Snow sentado en su despacho bajo el águila dorada del Capitolio" loading="lazy" class="w-full" />
-        <figcaption class="mt-6 text-center text-sm font-light uppercase tracking-[0.2em] text-oro-claro sm:text-base">
-          Presidente Coriolanus Snow · Panem hoy, mañana y siempre
-        </figcaption>
-      </figure>
+    <!-- el presidente: el expediente de snow (el mismo que en snow.html) y un boton a su pagina -->
+    <section id="presidente" class="presidente px-6 py-16 sm:px-10 sm:py-24 lg:px-16 lg:py-32" aria-labelledby="presidenteTitle">
+      <!-- mismos margenes y ancho que el mapa (px-6 sm:px-10 lg:px-16 y max-w-7xl), asi el texto empieza a la misma altura -->
+      <div class="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <div class="reveal">
+          <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0 mb-3">Archivo del Capitolio · Expediente 01</p>
+          <h2 id="presidenteTitle" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[0.04em] m-0 mb-6">¿Quién es Coriolanus Snow?</h2>
+          <div class="w-16 h-[1px] bg-oro-claro/40 mb-6" aria-hidden="true"></div>
+          <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0 mb-4">Nacido en el seno de una de las familias más prestigiosas del Capitolio, Coriolanus Snow reconstruyó su apellido desde las cenizas de los Días Oscuros hasta convertirse en el presidente más temido y calculador de la historia de Panem.</p>
+          <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0">Bajo su mandato, el control absoluto y la elegancia se fundieron en una misma estrategia: mantener la paz a través del miedo, el espectáculo y una impecable rosa blanca siempre prendida en la solapa.</p>
+          <a href="snow.html" class="btn-capitolio mt-10">Saber más sobre Snow</a>
+        </div>
+
+        <figure class="snow-marco presidente__figure relative aspect-[4/5] w-full max-w-md mx-auto lg:mx-0 lg:ml-auto m-0 bg-sangre-oscura" data-img-estado="cargando">
+          <img src="img/snow/SNOWsegundaseccion.webp" alt="Retrato de Coriolanus Snow en el Capitolio" loading="lazy" class="h-full w-full object-cover object-top"
+            onload="this.parentElement.dataset.imgEstado = 'lista'" onerror="this.parentElement.dataset.imgEstado = 'vacia'" />
+
+          <!-- Marco SVG ornamentado -->
+          <svg
+            class="exp-svg-marco pointer-events-none absolute -inset-2 h-[calc(100%+1rem)] w-[calc(100%+1rem)]" viewBox="0 0 400 500" fill="none" aria-hidden="true">
+            <path d="M 28 8 H 372 L 392 28 V 472 L 372 492 H 28 L 8 472 V 28 Z" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="1.2" />
+            <path d="M 32 14 H 368 L 386 32 V 468 L 368 486 H 32 L 14 468 V 32 Z" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="0.9" stroke-opacity="0.7" />
+            <path d="M 8 28 V 8 H 28 M 14 20 H 20 V 14" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="1.2" />
+            <circle cx="8" cy="34" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <circle cx="34" cy="8" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <path d="M 392 28 V 8 H 372 M 386 20 H 380 V 14" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="1.2" />
+            <circle cx="392" cy="34" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <circle cx="366" cy="8" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <path d="M 8 472 V 492 H 28 M 14 480 H 20 V 486" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="1.2" />
+            <circle cx="8" cy="466" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <circle cx="34" cy="492" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <path d="M 392 472 V 492 H 372 M 386 480 H 380 V 486" stroke="var(--color-oro-claro, #c9ad6a)" stroke-width="1.2" />
+            <circle cx="392" cy="466" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+            <circle cx="366" cy="492" r="2" fill="var(--color-oro-claro, #c9ad6a)" />
+          </svg>
+        </figure>
+      </div>
     </section>
 
     <!-- mapa de panem: en ordenador al pasar el raton (o con el teclado) aparece el logo y la ficha a la derecha.
@@ -425,9 +453,9 @@
     <section id="tributos" class="tributos relative bg-sangre" aria-labelledby="tributosTitle">
       <div class="tributos__pin flex min-h-svh flex-col">
 
-        <div class="flex flex-wrap items-end justify-between gap-4 px-4 pt-24 sm:px-8 sm:pt-28 lg:px-16">
+        <div class="flex flex-wrap items-end justify-between gap-4 px-4 pt-24 sm:px-8 sm:pt-28 lg:px-16 [@media(max-height:37.49rem)]:pt-[4.5rem]">
           <div>
-            <h2 id="tributosTitle" class="font-capitolio text-3xl font-semibold uppercase tracking-[0.14em] sm:text-4xl lg:text-5xl">Tributos</h2>
+            <h2 id="tributosTitle" class="font-capitolio text-3xl font-semibold uppercase tracking-[0.14em] sm:text-4xl lg:text-5xl [@media(max-height:37.49rem)]:text-2xl">Tributos</h2>
             <p class="mt-2 text-xs font-medium uppercase tracking-[0.08em] text-oro-claro sm:text-sm">
               Vencedores de los Juegos<span class="tributos__hint"> · desliza para recorrerlos</span>
             </p>
@@ -557,7 +585,7 @@
   </main>
 
   <!-- footer -->
-  <footer class="bg-sangre-oscura px-6 py-10 text-center text-sm font-light text-ceniza/70">
+  <footer class="bg-sangre-oscura px-6 pt-10 pb-24 text-center lg:pb-10 text-sm font-light text-ceniza/70">
     <p>Que la suerte esté siempre de vuestra parte</p>
   </footer>
 
@@ -577,6 +605,8 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script src="js/comun.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/rebelion.js"></script>
 </body>
 </html>
