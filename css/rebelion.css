@@ -1,0 +1,232 @@
+/* rebelion.css: indicador de señal + interrupcion de la rebelion (va en todas las paginas) */
+@layer theme, base, components, utilities, animaciones, movimiento-reducido;
+
+@layer components {
+
+  /* ---------- indicador "Señal del Capitolio" (abajo a la izquierda) ---------- */
+  .senal {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    padding: .45rem .85rem;
+    border-radius: 999px;
+    background: rgb(27 11 7 / .82);
+    border: 1px solid color-mix(in srgb, var(--color-oro, #9a6c3c) 55%, transparent);
+    font-family: var(--font-capitolio, "Orbitron", sans-serif);
+    font-size: .62rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-ceniza, #f3ece4);
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  @media (min-width: 40rem) { .senal { left: 1.5rem; bottom: 1.5rem; font-size: .7rem; } }
+
+  .senal__punto {
+    width: .55rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-oro-claro, #d8b27a);
+  }
+  .senal__estado { font-weight: 600; color: var(--color-oro-claro, #d8b27a); }
+
+  .senal[data-estado="inestable"],
+  .senal[data-estado="interrumpida"] { border-color: #b3412e; }
+  .senal[data-estado="inestable"] .senal__punto,
+  .senal[data-estado="interrumpida"] .senal__punto { background: #d0412c; }
+  .senal[data-estado="inestable"] .senal__estado,
+  .senal[data-estado="interrumpida"] .senal__estado { color: #e2705c; }
+
+  /* ---------- pantalla de la rebelion ---------- */
+  .rebelion {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .rebelion[hidden] { display: none; }
+  html.rebelion-activa { overflow: hidden; }
+
+  /* la imagen: horizontal en pantallas apaisadas y vertical en el movil (picture + source) */
+  .rebelion__imagen { position: absolute; inset: 0; opacity: 0; background: #0b0807; }
+  .rebelion__imagen img { width: 100%; height: 100%; object-fit: cover; }
+  .rebelion.is-imagen .rebelion__imagen { opacity: 1; }
+
+  /* frase abajo, sobre un degradado oscuro para que se lea bien */
+  .rebelion__mensaje {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 6rem 1.5rem 3.5rem;
+    text-align: center;
+    background: linear-gradient(transparent, rgb(0 0 0 / .85) 55%);
+    opacity: 0;
+  }
+  .rebelion.is-imagen .rebelion__mensaje { opacity: 1; }
+  .rebelion__frase {
+    margin-inline: auto;
+    max-width: 22ch;
+    font-family: var(--font-capitolio, "Orbitron", sans-serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 4.2vw, 3.4rem);
+    line-height: 1.15;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #f1e6dc;
+    text-shadow: 0 0 18px rgb(200 30 20 / .55);
+  }
+  .rebelion__palabra { display: inline-block; white-space: nowrap; }
+  .rebelion__firma {
+    margin-top: 1rem;
+    font-family: var(--font-capitolio, "Orbitron", sans-serif);
+    font-size: clamp(.75rem, 1.4vw, 1rem);
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: #d0412c;
+  }
+
+  /* "señal interrumpida": pantalla negra con el texto en el centro */
+  .rebelion__corte {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: #050404;
+    font-family: var(--font-capitolio, "Orbitron", sans-serif);
+    font-size: clamp(1.1rem, 3.5vw, 2.4rem);
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: #e8e1d8;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  .rebelion.is-corte .rebelion__corte { display: grid; }
+
+  /* franjas del glitch: distorsionan lo que hay debajo (la web) */
+  .rebelion__franjas { position: absolute; inset: 0; display: none; }
+  .rebelion.is-glitch .rebelion__franjas { display: block; }
+  .rebelion__franjas i {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    height: 9%;
+    -webkit-backdrop-filter: hue-rotate(150deg) contrast(1.6) saturate(2);
+    backdrop-filter: hue-rotate(150deg) contrast(1.6) saturate(2);
+    background: rgb(255 0 60 / .14);
+    box-shadow: 0 2px 0 rgb(0 210 255 / .35), 0 -2px 0 rgb(255 0 60 / .35);
+  }
+  .rebelion__franjas i:nth-child(1) { top: 8%; }
+  .rebelion__franjas i:nth-child(2) { top: 27%; height: 4%; background: rgb(0 210 255 / .12); }
+  .rebelion__franjas i:nth-child(3) { top: 46%; height: 13%; }
+  .rebelion__franjas i:nth-child(4) { top: 68%; height: 5%; background: rgb(0 210 255 / .12); }
+  .rebelion__franjas i:nth-child(5) { top: 84%; height: 7%; }
+
+  /* lineas de television y ruido por encima de todo */
+  .rebelion__ruido {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: repeating-linear-gradient(0deg, rgb(255 255 255 / .05) 0 1px, transparent 1px 3px);
+    mix-blend-mode: screen;
+  }
+  .rebelion.is-glitch .rebelion__ruido,
+  .rebelion.is-imagen .rebelion__ruido { opacity: 1; }
+
+  /* aviso final */
+  .rebelion-aviso {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 9998;
+    translate: -50% 0;
+    width: min(92vw, 30rem);
+    display: grid;
+    gap: .3rem;
+    padding: 1rem 1.25rem;
+    text-align: center;
+    border: 1px solid color-mix(in srgb, var(--color-oro, #9a6c3c) 60%, transparent);
+    border-radius: 4px 14px 4px 14px;
+    background: linear-gradient(160deg, #4a1f15, var(--color-sangre, #421a12) 50%, var(--color-sangre-oscura, #230d09));
+    box-shadow: 0 20px 50px rgb(0 0 0 / .55);
+  }
+  .rebelion-aviso[hidden] { display: none; }
+  .rebelion-aviso__titulo {
+    font-family: var(--font-capitolio, "Orbitron", sans-serif);
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--color-oro-claro, #d8b27a);
+  }
+  .rebelion-aviso__texto { font-size: .85rem; color: var(--color-ceniza, #f3ece4); }
+}
+
+@layer animaciones {
+  /* la señal parpadea cuando se vuelve inestable (1,25 veces por segundo, por debajo del limite de 3) */
+  .senal[data-estado="inestable"] .senal__punto,
+  .senal[data-estado="inestable"] .senal__estado { animation: senal-parpadeo .8s steps(2, jump-none) infinite; }
+
+  @keyframes senal-parpadeo {
+    from { opacity: 1; }
+    to   { opacity: .25; }
+  }
+
+  /* glitch: las franjas saltan de sitio y se desplazan a los lados */
+  .rebelion.is-glitch .rebelion__franjas i { animation: franja-salto .42s steps(3, jump-none) infinite; }
+  .rebelion.is-glitch .rebelion__franjas i:nth-child(2n) { animation-duration: .55s; animation-direction: reverse; }
+  .rebelion.is-glitch .rebelion__franjas i:nth-child(3n) { animation-duration: .36s; }
+
+  @keyframes franja-salto {
+    0%   { translate: -3% 0; }
+    50%  { translate: 4% 12vh; }
+    100% { translate: -2% -8vh; }
+  }
+
+  /* "señal interrumpida" tiembla y se separa en rojo y azul */
+  .rebelion.is-corte .rebelion__corte { animation: corte-texto .35s steps(2, jump-none) infinite; }
+
+  @keyframes corte-texto {
+    from { text-shadow: -3px 0 rgb(255 0 60 / .8), 3px 0 rgb(0 210 255 / .8); translate: -2px 0; }
+    to   { text-shadow: 3px 0 rgb(255 0 60 / .8), -3px 0 rgb(0 210 255 / .8); translate: 2px 0; }
+  }
+
+  /* la pintada da pequeños saltos de señal de vez en cuando */
+  .rebelion.is-imagen:not(.is-quieta) .rebelion__imagen img { animation: imagen-interferencia 2.6s steps(1, end) infinite; }
+
+  @keyframes imagen-interferencia {
+    0%, 86%, 100% { translate: 0 0; filter: none; }
+    88%           { translate: -8px 0; filter: drop-shadow(6px 0 0 rgb(0 210 255 / .5)); }
+    92%           { translate: 6px 0; filter: drop-shadow(-6px 0 0 rgb(255 0 60 / .5)); }
+  }
+
+  /* las lineas de television se mueven hacia abajo */
+  .rebelion__ruido { animation: ruido-lineas 1.2s linear infinite; }
+
+  @keyframes ruido-lineas {
+    to { background-position: 0 60px; }
+  }
+
+  /* el aviso final entra desde arriba */
+  .rebelion-aviso:not([hidden]) { animation: aviso-entra .5s cubic-bezier(.2, .8, .3, 1); }
+
+  @keyframes aviso-entra {
+    from { opacity: 0; translate: -50% -1.5rem; }
+  }
+}
+
+/* movimiento reducido: nada parpadea ni se mueve; la imagen y el texto aparecen con un fundido */
+@layer movimiento-reducido {
+  @media (prefers-reduced-motion: reduce) {
+    .senal__punto, .senal__estado,
+    .rebelion__franjas i, .rebelion__corte, .rebelion__imagen img,
+    .rebelion__ruido, .rebelion-aviso { animation: none !important; }
+    .rebelion.is-imagen .rebelion__imagen,
+    .rebelion.is-imagen .rebelion__mensaje { transition: opacity .6s ease; }
+    .rebelion__ruido { display: none; }
+  }
+}
