@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // momentos: scroll horizontal del index con 6 fotos que se van colocando
-// necesita gsap y ScrollTrigger cargados antes. Lenis no se crea aqui, se usa el que ya tiene la web
+
 (() => {
   const section = document.querySelector("#momentos");
   if (!section || !window.gsap || !window.ScrollTrigger) return;
@@ -322,32 +322,46 @@ document.addEventListener("DOMContentLoaded", () => {
 (() => {
   const musica = document.querySelector("#musica");
   const boton = document.querySelector("#musicaBtn");
-  if (!musica || !boton) return;
+  const pregunta = document.querySelector("#musicaPregunta");
+  if (!musica || !boton || !pregunta) return;
 
   musica.volume = 0.3; // volumen, de 0 a 1
+  const sonar = () => musica.play().catch(() => {});
 
-  const eventos = ["click", "touchend", "keydown"];
-  const empezar = (e) => {
-    if (e && boton.contains(e.target)) return;
-    musica.play().catch(() => {});
-  };
-  const dejarDeEscuchar = () => eventos.forEach((ev) => document.removeEventListener(ev, empezar));
-
-  eventos.forEach((ev) => document.addEventListener(ev, empezar));
-
-  // cuando ya suena deja de escuchar, asi no vuelve sola si alguien la quita
-  musica.addEventListener("playing", dejarDeEscuchar, { once: true });
-    const pintar = (suena) => {
+  // icono del boton
+  const pintar = (suena) => {
     boton.classList.toggle("is-on", suena);
     boton.setAttribute("aria-label", suena ? "Quitar música" : "Activar música");
   };
   musica.addEventListener("play", () => pintar(true));
   musica.addEventListener("pause", () => pintar(false));
+  boton.addEventListener("click", () => (musica.paused ? sonar() : musica.pause()));
 
-  boton.addEventListener("click", () => {
-    if (musica.paused) musica.play().catch(() => {});
-    else musica.pause();
-  });
+  // respuestas
+  document.querySelector("#musicaSi").addEventListener("click", () => { sonar(); pregunta.close(); });
+  document.querySelector("#musicaNo").addEventListener("click", () => pregunta.close());
 
-  empezar();
+  // mientras esta abierta no se hace scroll por detras
+  ["wheel", "touchmove"].forEach((ev) =>
+    pregunta.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); }, { passive: false })
+  );
+
+  // espera a que la intro desaparezca y entonces pregunta
+  const intro = document.querySelector("#intro");
+  if (!intro) return pregunta.showModal();
+  new MutationObserver((cambios, observador) => {
+    if (intro.isConnected) return;
+    observador.disconnect();
+    pregunta.showModal();
+  }).observe(intro.parentElement, { childList: true });
 })();
+
+// titulo de los juegos
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.utils.toArray("#juegosTitle .linea").forEach((linea, i) => {
+    gsap.from(linea, {
+      xPercent: -70, opacity: 0, ease: "power2.out",
+      scrollTrigger: { trigger: "#juegosTitle", start: `top ${90 - i * 12}%`, end: `top ${45 - i * 10}%`, scrub: 0.8 }
+    });
+  });
+});
