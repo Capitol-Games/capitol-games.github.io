@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
           { x: 0, duration: 2.4, ease: "power3.out" },
           0);
       });
-      tl.to(words, { y: () => -window.innerHeight * 0.7, opacity: 0, duration: 0.9, ease: "power2.in", stagger: 0.08 }, "+=0.3");
+      tl.to(words, { y: () => -window.innerHeight * 0.7, opacity: 0, duration: 0.6, ease: "power2.in", stagger: 0.06 }, "+=0.3");
       tl.play();
 
       Promise.all([new Promise((r) => tl.eventCallback("onComplete", r)), pageLoaded])
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!cogido) return;
     cogido = false;
     clearTimeout(reanudar);
-    reanudar = setTimeout(syncRotation, 1200);
+    reanudar = setTimeout(syncRotation, 500);
   };
   window.addEventListener("pointerup", soltar);
   window.addEventListener("pointercancel", soltar);
@@ -346,13 +346,27 @@ document.addEventListener("DOMContentLoaded", () => {
     pregunta.addEventListener(ev, (e) => { e.preventDefault(); e.stopPropagation(); }, { passive: false })
   );
 
+  // si sales de la web (otra pestaña, minimizar) se pausa, y al volver sigue si estaba sonando
+  let pausadaAlSalir = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (!musica.paused) { pausadaAlSalir = true; musica.pause(); }
+    } else if (pausadaAlSalir) {
+      pausadaAlSalir = false;
+      sonar();
+    }
+  });
+
+  // abre la pregunta con el foco en el dialogo (no en el boton Si) para que no salga la raya hasta pasar el raton
+  const preguntar = () => { pregunta.showModal(); pregunta.focus(); };
+
   // espera a que la intro desaparezca y entonces pregunta
   const intro = document.querySelector("#intro");
-  if (!intro) return pregunta.showModal();
+  if (!intro) return preguntar();
   new MutationObserver((cambios, observador) => {
     if (intro.isConnected) return;
     observador.disconnect();
-    pregunta.showModal();
+    preguntar();
   }).observe(intro.parentElement, { childList: true });
 })();
 
@@ -364,4 +378,114 @@ gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
       scrollTrigger: { trigger: "#juegosTitle", start: `top ${90 - i * 12}%`, end: `top ${45 - i * 10}%`, scrub: 0.8 }
     });
   });
+});
+
+
+// victorias: tributos. En ordenador la seccion se queda fija y pasan en horizontal, en movil carrusel con el dedo
+document.addEventListener("DOMContentLoaded", () => {
+  if (!document.getElementById("tributos")) return;
+
+  // tributos: actualiza el contador y las rayitas segun el tributo que se ve
+  const section = document.getElementById("tributos");
+  const track = document.getElementById("tribTrack");
+  const cards = gsap.utils.toArray(".tributo");
+  const total = cards.length;
+  const countEl = document.getElementById("tribCount");
+  const segs = gsap.utils.toArray(".progress li");
+  document.getElementById("tribTotal").textContent = String(total).padStart(2, "0");
+
+  let current = -1;
+
+  const setActive = (i) => {
+    if (i === current) return;
+    current = i;
+    countEl.textContent = String(i + 1).padStart(2, "0");
+    segs.forEach((s, k) => s.classList.toggle("is-done", k <= i));
+  };
+  setActive(0);
+
+  // entrada de cada tributo (la usan la version de ordenador y la de movil)
+  // fromTo con el valor final puesto a mano: asi la foto siempre acaba a scale 1 y se ve el marco dorado
+  const revealCard = (card) => gsap.timeline()
+    .fromTo(card.querySelector(".tributo__photo"), { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: "power3.out" })
+    .fromTo(card.querySelector(".tributo__photo img"), { scale: 1.25 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0)
+    .fromTo(card.querySelectorAll(".tributo__info > *"), { x: 40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: "power2.out" }, "-=0.5");
+
+  const mm = gsap.matchMedia();
+
+  // portada: el subtitulo y "desliza para descubrir" entran despues del titulo
+  mm.add("(prefers-reduced-motion: no-preference)", () => {
+    gsap.from([".victorias__sub", ".victorias__cta"], {
+      y: 20, opacity: 0, stagger: 0.2, duration: 0.8, ease: "power3.out", delay: 0.4,
+      scrollTrigger: { trigger: "#victorias", start: "top 60%", toggleActions: "play none none reverse" }
+    });
+  });
+
+  // ordenador: la seccion se queda fija y el carril se mueve en horizontal con el scroll (pin + scrub)
+  mm.add("(prefers-reduced-motion: no-preference) and (min-width: 48rem)", () => {
+    // scroll horizontal: pin + scrub, la distancia es lo que mide el carril menos la pantalla, y snap para que pare en cada tributo
+    // distancia = donde empieza el ultimo tributo (no el scrollWidth, que en movil crece con las animaciones de entrada y descentraba las tarjetas)
+    const getDistance = () => cards[cards.length - 1].getBoundingClientRect().left - track.getBoundingClientRect().left;
+
+    const horizontal = gsap.to(track, {
+      x: () => -getDistance(),
+      ease: "none",
+      scrollTrigger: {
+        id: "tributos",
+        trigger: section,
+        pin: true,
+        scrub: 1,
+        start: "top top",
+        end: () => "+=" + getDistance(),
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        snap: {
+          snapTo: 1 / (total - 1),
+          duration: { min: 0.2, max: 0.6 },
+          delay: 0.05,
+          ease: "power1.inOut"
+        },
+        onUpdate: (self) => setActive(Math.round(self.progress * (total - 1)))
+      }
+    });
+
+    cards.forEach((card, i) => {
+      const tl = revealCard(card).pause();
+      ScrollTrigger.create(i === 0
+        ? { trigger: section, start: "top 65%", animation: tl, toggleActions: "play none none reverse" }
+        : { trigger: card, containerAnimation: horizontal, start: "left 70%", animation: tl, toggleActions: "play none none reverse" });
+    });
+  });
+
+  // movil: carrusel que se desliza con el dedo (scroll-snap en el CSS), sin pin
+  mm.add("(prefers-reduced-motion: no-preference) and (max-width: 47.99rem)", () => {
+    const viewport = document.querySelector(".tributos__viewport");
+    viewport.setAttribute("data-lenis-prevent", "");
+    // cada tarjeta empieza escondida y se anima la primera vez que llega al centro
+    const entradas = cards.map((card) => revealCard(card).pause());
+    const mostrar = (i) => entradas[i].play();
+    const alDeslizar = () => {
+      const i = gsap.utils.clamp(0, total - 1, Math.round(viewport.scrollLeft / viewport.clientWidth));
+      setActive(i);
+      mostrar(i);
+    };
+    viewport.addEventListener("scroll", alDeslizar, { passive: true });
+    ScrollTrigger.create({ trigger: section, start: "top 65%", once: true, onEnter: () => mostrar(0) });
+
+    return () => {
+      viewport.removeEventListener("scroll", alDeslizar);
+      viewport.removeAttribute("data-lenis-prevent");
+      viewport.scrollLeft = 0;
+      entradas.forEach((tl) => tl.revert());
+    };
+  });
+
+  mm.add("(prefers-reduced-motion: reduce)", () => {
+    setActive(total - 1);
+    gsap.set(track, { x: 0 });
+  });
+
+  // ordena los triggers por posicion (momentos y lema tambien tienen pin)
+  ScrollTrigger.sort();
+  ScrollTrigger.refresh();
 });
