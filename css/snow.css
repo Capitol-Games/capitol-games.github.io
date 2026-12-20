@@ -133,22 +133,8 @@
     }
   }
 }
-@layer components {
-  /* Evita que el header fijo tape el inicio al saltar con anclas */
-  #hero-snow {
-    scroll-margin-top: 5.5rem;
-  }
 
-  /* Si usas SplitText en #hs-titulo, que no se parta en dos líneas */
-  #hs-titulo {
-    white-space: nowrap;
-  }
 
-  /* Si antes tenías animaciones CSS con --d en .hs-in, deja que GSAP mande cuando cargue */
-  .hs-in {
-    will-change: transform, opacity;
-  }
-}
 @layer components {
   /* Evita que el header fijo tape la parte superior de la cara de Snow al entrar */
   #hero-snow {
@@ -248,6 +234,30 @@
   .hs-band__texto::-webkit-scrollbar {
     display: none;
   }
+
+  .hs-band__texto {
+    position: relative;
+  }
+
+  .hs-band__texto.is-typing::after {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 0.9em;
+    margin-left: 0.25em;
+    vertical-align: -0.08em;
+    background: var(--color-oro-claro);
+    animation: panem-cursor 0.85s steps(1, end) infinite;
+  }
+
+  .hs-band__texto.is-typed::after {
+    content: none;
+  }
+
+  @keyframes panem-cursor {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
 }
 
 @layer components {
@@ -316,3 +326,4 @@
     transform: translateY(-3px);
   }
 }
+
