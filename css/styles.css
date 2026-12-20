@@ -911,6 +911,8 @@
     }
   }
   .ficha__foto { filter: drop-shadow(0 12px 25px rgb(0 0 0 / .45)); }
+  /* movil: sin distrito elegido no sale el sello (en ordenador si, junto a "Conoce cada distrito") */
+  @media (max-width: 63.99rem) { .ficha.sin-distrito .ficha__foto { display: none; } }
   .ficha__cerrar {
     position: absolute;
     top: .5rem;
@@ -1040,9 +1042,6 @@
     border: 0;
     box-shadow: none;
   }
-
-  /* con la ficha abierta se puede bajar un poco mas, para que los distritos de abajo (el 10, el 5...) no queden tapados por ella */
-  .mapa-grande:has(.ficha[data-abierta="true"]) .mapa-grande__lienzo { margin-bottom: 12rem; }
 
   /* aviso de que se puede arrastrar; desaparece al mover el mapa */
   .mapa-grande__pista {
