@@ -51,7 +51,7 @@
     cursor: default;
   }
   .rebelion[hidden] { display: none; }
-  html.rebelion-activa { overflow: hidden; }
+  html.rebelion-activa { overflow-y: scroll; }   /* la barra se queda: asi la pagina no cambia de ancho (lenis ya impide el scroll) */
 
   /* la imagen: horizontal en pantallas apaisadas y vertical en el movil (picture + source) */
   .rebelion__imagen { position: absolute; inset: 0; opacity: 0; background: #0b0807; }

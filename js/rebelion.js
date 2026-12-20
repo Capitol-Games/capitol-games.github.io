@@ -15,6 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const CLAVE_VECES = "rebelion-veces";       // cuantas han salido ya
   const FRASE = "Si nosotros ardemos, tú ardes con nosotros";
 
+  // si se entra de nuevo a la web (desde fuera, o recargando) el contador empieza de cero.
+  // Sin esto, el movil guarda el tiempo de la visita anterior y la interrupcion salta a los pocos segundos.
+  const nav = performance.getEntriesByType("navigation")[0];
+  let vieneDeLaWeb = false;
+  try { vieneDeLaWeb = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+  const entradaNueva = nav ? (nav.type === "reload" || (nav.type === "navigate" && !vieneDeLaWeb)) : !vieneDeLaWeb;
+  if (entradaNueva) [CLAVE_TIEMPO, CLAVE_PROXIMA, CLAVE_VECES].forEach((c) => sessionStorage.removeItem(c));
+
   const leer = (clave) => Number(sessionStorage.getItem(clave)) || 0;
   let tiempo = leer(CLAVE_TIEMPO);
   let proxima = leer(CLAVE_PROXIMA) || Math.max(PRIMERA, tiempo + 5000);
@@ -70,11 +78,33 @@ document.addEventListener("DOMContentLoaded", () => {
     senalEstado.textContent = estado;
   };
 
+  // ---------- silbido del sinsajo (audio/silbido.mp3) ----------
+  // Suena desde que empieza el glitch. Si el himno estaba sonando, se pausa y al acabar la interrupcion sigue por donde iba.
+  const silbidoAudio = new Audio("audio/silbido.mp3");
+  silbidoAudio.preload = "auto";
+  silbidoAudio.volume = 0.8;
+  let himnoPausado = false;
+
+  const empezarSilbido = () => {
+    const musica = document.getElementById("musica");
+    himnoPausado = !!(musica && !musica.paused);
+    if (himnoPausado) musica.pause();
+    silbidoAudio.currentTime = 0;
+    silbidoAudio.play().catch(() => {});   // si el usuario aun no ha tocado la pagina, el navegador no deja que suene
+  };
+  const acabarSilbido = () => {
+    silbidoAudio.pause();
+    const musica = document.getElementById("musica");
+    if (himnoPausado && musica) musica.play().catch(() => {});
+    himnoPausado = false;
+  };
+
   // ---------- secuencia ----------
   let enCurso = false;
 
   const terminar = () => {
     enCurso = false;
+    acabarSilbido();
     window.lenis?.start();
     rebelion.hidden = true;
     rebelion.className = "rebelion";
@@ -88,6 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     enCurso = true;
     window.lenis?.stop();   // mientras dura no se puede hacer scroll
     ponerSenal("interrumpida");
+    empezarSilbido();
     rebelion.hidden = false;
     document.documentElement.classList.add("rebelion-activa");
 

@@ -150,7 +150,7 @@
           <ol class="momentos__list">
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1cosecha.webp" alt="Describe aquí la foto 1" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1cosecha.webp" alt="La cosecha: un tributo camina entre agentes de la paz y filas de jóvenes separados por edades" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">La cosecha</h3>
                 </figcaption>
@@ -159,7 +159,7 @@
 
             <li class="momento momento--ancha momento--abajo">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1presentacion.webp" alt="Describe aquí la foto 2" width="1200" height="800" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1presentacion.webp" alt="El presentador de los Juegos, con traje brillante, anuncia el nombre del tributo en un plató lleno de luces" width="1200" height="800" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">La presentación</h3>
                   
@@ -169,7 +169,7 @@
 
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1carrozas.webp" alt="Describe aquí la foto 3" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1carrozas.webp" alt="El desfile: un hombre de espaldas contempla el estadio del Capitolio lleno de público y humo de colores" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">El desfile</h3>
                   
@@ -179,7 +179,7 @@
 
             <li class="momento momento--ancha momento--abajo">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1entrevistas.webp" alt="Describe aquí la foto 4" width="1200" height="800" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1entrevistas.webp" alt="Las entrevistas: dos tributos sentados en sillones blancos conversan con el presentador ante el público" width="1200" height="800" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">Las entrevistas</h3>
                   
@@ -189,7 +189,7 @@
 
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1calentamiento.webp" alt="Describe aquí la foto 5" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1calentamiento.webp" alt="Los entrenamientos: los tributos, con uniforme negro, reunidos en un gran centro de entrenamiento" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">Los entrenamientos</h3>
                   
@@ -199,7 +199,7 @@
 
             <li class="momento momento--ancha momento--abajo">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1campo de batalla.webp" alt="Describe aquí la foto 6" width="1200" height="800" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1campo de batalla.webp" alt="La arena: la Cornucopia en un valle verde entre montañas, rodeada por los tributos en sus plataformas" width="1200" height="800" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">La arena</h3>
                   
@@ -209,7 +209,7 @@
 
             <li class="momento">
               <figure class="momento__figure">
-                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1ganador.webp" alt="Describe aquí la foto 7" width="800" height="1000" /></div>
+                <div class="momento__photo"><img src="img/home/Mesa de trabajo 1ganador.webp" alt="La vencedora, de espaldas y sola en una arena en ruinas" width="800" height="1000" /></div>
                 <figcaption class="momento__info">
                   <h3 class="momento__name">El ganador</h3>
                   
@@ -264,14 +264,14 @@
     <!-- mapa de panem: en ordenador al pasar el raton (o con el teclado) aparece el logo y la ficha a la derecha.
          En movil se toca el distrito y la ficha sube desde abajo -->
     <section id="mapa" class="mapa-panem relative flex min-h-svh flex-col justify-start px-6 pt-24 pb-16 sm:px-10 lg:justify-center lg:px-16 lg:pt-24 lg:pb-10" aria-labelledby="mapaPanemTitle">
-      <header class="mx-auto mb-6 w-full max-w-7xl">
+      <header class="mx-auto mb-6 w-full max-w-7xl lg:max-w-none">
         <h2 id="mapaPanemTitle" class="texto-oro font-capitolio text-[2.5rem] uppercase leading-none tracking-[0.04em] sm:text-5xl lg:text-[3.25rem]">El mapa de Panem</h2>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-ceniza sm:text-lg">
           <span class="lg:hidden">Toca el mapa para ampliarlo y descubrir</span><span class="hidden lg:inline">Pasa el ratón por un distrito para descubrir</span> con qué industria sirve cada distrito al Capitolio.
         </p>
       </header>
 
-      <div class="mapa-panem__rejilla mx-auto grid w-full max-w-7xl gap-8">
+      <div class="mapa-panem__rejilla mx-auto grid w-full max-w-7xl gap-8 lg:max-w-none">
         <div class="mapa-panem__mapa relative">
           <img class="block h-auto w-full" src="img/distritos/mapa/mapa.webp" alt="Mapa de Panem dividido en sus trece distritos, con el Capitolio en el centro" width="1672" height="941" />
 
@@ -565,14 +565,6 @@
       </div>
     </section>
 
-    <!-- final: lo que aparece despues de pasar los tributos -->
-    <section id="despues" class="grid min-h-[70svh] place-items-center bg-hollin px-4 text-center">
-      <div class="reveal">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-oro-claro sm:text-sm">Archivo completado</p>
-        <h2 class="mt-4 font-capitolio text-3xl uppercase tracking-[0.14em] sm:text-5xl">Que la suerte esté siempre de vuestra parte</h2>
-        <a href="#inicio" data-lenis-link class="btn-oro mt-10 inline-block">Volver arriba</a>
-      </div>
-    </section>
   </main>
 
   <!-- footer -->

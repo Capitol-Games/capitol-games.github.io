@@ -157,6 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
     gsap.utils.toArray(".reveal").forEach((el) => {
       gsap.from(el.children, {
         y: 40, opacity: 0, stagger: 0.12, duration: 0.9, ease: "power3.out", clearProps: "transform,opacity",
+        // mientras entra se quita la transicion css del boton (si no, pelea con gsap y el boton va a saltos)
+        onStart: () => gsap.set(el.children, { transition: "none" }),
+        onComplete: () => gsap.set(el.children, { clearProps: "transition" }),
         scrollTrigger: { trigger: el, start: "top 80%", toggleActions: "play none none none" }
       });
     });
@@ -411,6 +414,8 @@ document.addEventListener("DOMContentLoaded", () => {
         end: () => "+=" + getDistance(),
         invalidateOnRefresh: true,
         anticipatePin: 1,
+        // al dejar de scrollear se coloca suave en el tributo mas cercano (pasan de uno en uno, sin quedarse a medias)
+        snap: { snapTo: 1 / (total - 1), duration: { min: 0.3, max: 0.8 }, delay: 0.08, ease: "power1.inOut" },
         onUpdate: (self) => setActive(Math.round(self.progress * (total - 1)))
       }
     });
@@ -450,83 +455,6 @@ document.addEventListener("DOMContentLoaded", () => {
     setActive(total - 1);
     gsap.set(track, { x: 0 });
   });
-
-  // pasos: la portada de victorias hace de tope y los tributos van de uno en uno, sin quedarse a medias.
-  // Puntos donde se para: portada entrando, portada entera (tope), y cada tributo (en movil, los tributos).
-  // Con la rueda o el trackpad, dentro de esta zona el scroll no se mueve a mano: cada gesto desliza entero al punto
-  // siguiente (o al anterior si se sube). Con el dedo, el teclado o la barra, al parar se coloca en el punto siguiente.
-  // Solo con lenis (si esta activado reducir movimiento no hay pasos)
-  const lenisPasos = window.lenis;
-  if (lenisPasos) {
-    const portada = document.getElementById("victorias");
-    // la zona empieza cuando la portada ya ocupa media pantalla (si solo asoma por abajo, por ejemplo al ver el mapa, no hace nada)
-    const stPortada = ScrollTrigger.create({ trigger: portada, start: "top 50%", end: "top top" });
-    const stTributos = ScrollTrigger.create({ trigger: section, start: "top top" });
-    let saltando = false;
-    let esperarGestoNuevo = false;
-    let ultimoEvento = 0;
-    let espera;
-
-    const puntos = () => {
-      const lista = [stPortada.start, stPortada.end];
-      const horizontal = ScrollTrigger.getById("tributos");
-      if (horizontal) {
-        for (let i = 0; i < total; i++) lista.push(horizontal.start + (horizontal.end - horizontal.start) * i / (total - 1));
-      } else {
-        lista.push(stTributos.start);
-      }
-      return lista;
-    };
-
-    // el punto al que hay que ir desde y en esa direccion, o null si y queda fuera de la zona
-    const destinoDesde = (y, dir) => {
-      const p = puntos();
-      const ultimo = p[p.length - 1];
-      if (dir > 0) return y >= p[0] - 2 && y < ultimo - 2 ? p.find((q) => q > y + 2) : null;
-      return y > p[0] + 2 && y <= ultimo + 2 ? [...p].reverse().find((q) => q < y - 2) : null;
-    };
-
-    // cada paso: 1,2 s, arrancando y frenando poco a poco (easeInOutCubic), para que no sea brusco
-    const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    const saltar = (destino) => {
-      saltando = true;
-      esperarGestoNuevo = true;
-      lenisPasos.scrollTo(destino, { duration: 1.2, easing: suave, force: true, onComplete: () => { saltando = false; } });
-    };
-
-    // rueda / trackpad. Un gesto = un paso: lo que siga llegando del mismo gesto (inercia del trackpad) se ignora
-    window.pasoRueda = ({ deltaY, event }) => {
-      if (!event.type.includes("wheel") || event.ctrlKey) return true;
-      const ahora = performance.now();
-      const gestoNuevo = ahora - ultimoEvento > 200;
-      ultimoEvento = ahora;
-      const bloquear = () => { event.preventDefault(); return false; };
-
-      if (saltando) return bloquear();
-      if (esperarGestoNuevo && !gestoNuevo) return bloquear();
-      esperarGestoNuevo = false;
-      if (Math.abs(deltaY) < 1) return true;
-
-      const destino = destinoDesde(lenisPasos.scroll, Math.sign(deltaY));
-      if (destino === null || destino === undefined) return true;   // fuera de la zona: scroll normal
-      saltar(destino);
-      return bloquear();
-    };
-
-    // dedo, teclado o barra de scroll: al parar dentro de la zona se coloca en el punto siguiente
-    const colocar = () => {
-      if (saltando) return;
-      const y = lenisPasos.scroll;
-      const p = puntos();
-      if (p.some((q) => Math.abs(q - y) < 3)) return;
-      const destino = destinoDesde(y, lenisPasos.direction < 0 ? -1 : 1);
-      if (destino !== null && destino !== undefined) saltar(destino);
-    };
-    lenisPasos.on("scroll", () => {
-      clearTimeout(espera);
-      espera = setTimeout(colocar, 120);
-    });
-  }
 
   // ordena los triggers por posicion (momentos tambien tiene pin)
   ScrollTrigger.sort();
