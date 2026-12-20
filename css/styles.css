@@ -337,6 +337,11 @@
     color: #fff;
   }
   .momentos__track { padding: 6rem 1rem; }
+  /* titulo de la seccion (movil y tablet): sin animacion va encima de las fotos; con el scroll horizontal se queda arriba fijo */
+  .momentos__titulo { padding: 3rem 1.5rem 0; }
+  @media (min-width: 40rem) { .momentos__titulo { padding-inline: 2.5rem; } }
+  .momentos.is-horizontal .momentos__titulo { position: absolute; z-index: 1; top: 5.5rem; left: 0; padding: 0 1.5rem; }
+  @media (min-width: 40rem) { .momentos.is-horizontal .momentos__titulo { padding-inline: 2.5rem; } }
   .momentos__list {
     display: grid;
     gap: 3rem 2rem;
@@ -392,6 +397,8 @@
     padding: 5.5rem 0 3.5rem;
     will-change: transform;
   }
+  /* con el titulo visible (movil y tablet) las fotos empiezan mas abajo para no taparlo */
+  @media (max-width: 63.99rem) { .momentos.is-horizontal .momentos__track { padding-top: 12.5rem; } }
   .momentos.is-horizontal .momentos__list {
     display: flex;
     gap: clamp(2.5rem, 7vw, 8rem);
@@ -761,6 +768,30 @@
   }
 
   .mapa-panem__puntos { position: absolute; inset: 0; }
+
+  /* movil y tablet: el recuadro del mapa es mas alto (1672/1298) y el mapa va ampliado un 38 % para llenarlo.
+     Es lo maximo sin perder distritos: solo se recorta mar por los lados y se centra un poco a la izquierda
+     (translate -47.9 %) para que entren el 4 y el 13. Al tocarlo se abre el mapa grande.
+     La imagen y los puntos se amplian igual, asi cada punto sigue en su sitio */
+  @media (max-width: 63.99rem) {
+    /* la seccion ocupa la pantalla entera: titulo arriba y el mapa centrado en el resto, de borde a borde */
+    #mapa .mapa-panem__rejilla { flex: 1; align-content: center; }
+    #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) { aspect-ratio: 1672 / 1298; overflow: hidden; margin-inline: -1.5rem; }
+    #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) > img,
+    #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) > .mapa-panem__puntos {
+      position: absolute;
+      inset: auto;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      aspect-ratio: 1672 / 941;
+      translate: -47.9% -50%;
+      scale: 1.38;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    #mapa .mapa-panem__mapa:not(.mapa-grande__lienzo) { margin-inline: -2.5rem; }
+  }
 
   /* cada punto se coloca con --x y --y (en el html) */
   .punto {

@@ -1,14 +1,14 @@
 /* rebelion.js: la interrupcion de la rebelion. Se carga en TODAS las paginas.
    - Cuenta el tiempo que el usuario lleva dentro de la web (sumando todas las paginas) con sessionStorage.
    - Abajo a la izquierda se ve "Señal del Capitolio: estable". Antes de cada interrupcion pasa a "inestable" y parpadea.
-   - La primera interrupcion salta a los 15 s (inestable desde los 10 s) y despues una cada minuto y medio
+   - La primera interrupcion salta al 1:15 (inestable desde el minuto 1) y despues una cada 2 minutos
      (inestable los ultimos 15 s): glitch, "señal interrumpida", la pintada del sinsajo con una frase (unos 9 s),
      otro glitch y el aviso de "conexion restablecida". Mientras se ve no cuenta el tiempo.
    - Para probarlo sin esperar: añadir ?rebelion al final de la url (salta a los 5 segundos). */
 document.addEventListener("DOMContentLoaded", () => {
-  const PRIMERA = 15000;           // la primera interrupcion, a los 15 s de entrar
-  const AVISO_PRIMERA = 5000;      // antes de la primera, la señal parpadea 5 s (desde los 10 s)
-  const CADA = 90000;              // las siguientes, cada minuto y medio
+  const PRIMERA = 75000;           // la primera interrupcion, al 1:15 de entrar
+  const AVISO_PRIMERA = 15000;     // antes de la primera, la señal parpadea 15 s (desde el minuto 1)
+  const CADA = 120000;             // las siguientes, cada 2 minutos
   const AVISO = 15000;             // antes de las siguientes, la señal parpadea 15 s
   const CLAVE_TIEMPO = "rebelion-tiempo";     // ms que lleva dentro de la web
   const CLAVE_PROXIMA = "rebelion-proxima";   // ms (de ese tiempo) en los que salta la siguiente
