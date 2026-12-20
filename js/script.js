@@ -406,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id: "tributos",
         trigger: section,
         pin: true,
-        scrub: 0.2,
+        scrub: 0.5,
         start: "top top",
         end: () => "+=" + getDistance(),
         invalidateOnRefresh: true,
@@ -459,7 +459,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const lenisPasos = window.lenis;
   if (lenisPasos) {
     const portada = document.getElementById("victorias");
-    const stPortada = ScrollTrigger.create({ trigger: portada, start: "top bottom", end: "top top" });
+    // la zona empieza cuando la portada ya ocupa media pantalla (si solo asoma por abajo, por ejemplo al ver el mapa, no hace nada)
+    const stPortada = ScrollTrigger.create({ trigger: portada, start: "top 50%", end: "top top" });
     const stTributos = ScrollTrigger.create({ trigger: section, start: "top top" });
     let saltando = false;
     let esperarGestoNuevo = false;
@@ -485,10 +486,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return y > p[0] + 2 && y <= ultimo + 2 ? [...p].reverse().find((q) => q < y - 2) : null;
     };
 
+    // cada paso: 1,2 s, arrancando y frenando poco a poco (easeInOutCubic), para que no sea brusco
+    const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const saltar = (destino) => {
       saltando = true;
       esperarGestoNuevo = true;
-      lenisPasos.scrollTo(destino, { duration: 0.75, force: true, onComplete: () => { saltando = false; } });
+      lenisPasos.scrollTo(destino, { duration: 1.2, easing: suave, force: true, onComplete: () => { saltando = false; } });
     };
 
     // rueda / trackpad. Un gesto = un paso: lo que siga llegando del mismo gesto (inercia del trackpad) se ignora

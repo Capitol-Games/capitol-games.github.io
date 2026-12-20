@@ -21,6 +21,21 @@
   #hs-titulo {
     white-space: nowrap;
   }
+  /* "SNOW": cuando SplitText lo parte en letras para la entrada, el dorado lo pinta cada letra.
+     Si lo pintara tambien el titulo entero (texto-oro), mientras las letras suben se ven amontonadas */
+  #hs-titulo:has(> div, > span) {
+    background: none;
+    animation: none;
+  }
+  #hs-titulo > div,
+  #hs-titulo > span {
+    background: linear-gradient(90deg, var(--color-oro-viejo) 0%, var(--color-oro-palido) 61%, var(--color-oro-viejo) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: brillo 6s ease-in-out infinite alternate;
+  }
 
   .hs-in {
     will-change: transform, opacity;

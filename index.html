@@ -112,7 +112,7 @@
     </section>
 
     <!-- juegos: titulo + cuenta atras para la cosecha -->
-    <section id="juegos" class="juegos relative overflow-hidden px-6 pb-24 pt-20 sm:px-10 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
+    <section id="juegos" class="juegos relative overflow-hidden px-6 pb-12 pt-20 sm:px-10 sm:pb-24 lg:px-28 lg:pt-24" aria-labelledby="juegosTitle">
       <div class="grid items-end gap-12 lg:grid-cols-[1.3fr_1fr]">
         <div class="reveal">
           <p class="font-panem text-sm font-light uppercase sm:text-lg">El Capitolio presenta</p>
@@ -142,9 +142,9 @@
     <!-- momentos destacados de los juegos (scroll horizontal) -->
     <section id="momentos" class="momentos relative bg-sangre" aria-labelledby="momentosTitle">
       <div class="momentos__pin">
+        <!-- titulo: en movil y tablet se ve arriba (llena el hueco mientras entran las fotos); en ordenador solo para lectores de pantalla -->
+        <h2 id="momentosTitle" class="momentos__titulo texto-oro font-capitolio text-[clamp(1.7rem,7vw,2.6rem)] font-medium uppercase leading-[1.1] lg:sr-only">Así empiezan<br />los Juegos</h2>
         <div class="momentos__track">
-
-          <h2 id="momentosTitle" class="sr-only">Así empiezan los Juegos</h2>
 
           <!-- fotos momentos-->
           <ol class="momentos__list">
@@ -228,7 +228,6 @@
       <!-- mismos margenes y ancho que el mapa (px-6 sm:px-10 lg:px-16 y max-w-7xl), asi el texto empieza a la misma altura -->
       <div class="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-16">
         <div class="reveal">
-          <p class="font-capitolio text-[11px] sm:text-xs tracking-[0.22em] text-oro-claro uppercase m-0 mb-3">Archivo del Capitolio · Expediente 01</p>
           <h2 id="presidenteTitle" class="texto-oro font-capitolio font-normal text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[0.04em] m-0 mb-6">¿Quién es Coriolanus Snow?</h2>
           <div class="w-16 h-[1px] bg-oro-claro/40 mb-6" aria-hidden="true"></div>
           <p class="text-sm sm:text-base font-light leading-[1.85] text-ceniza/85 m-0 mb-4">Nacido en el seno de una de las familias más prestigiosas del Capitolio, Coriolanus Snow reconstruyó su apellido desde las cenizas de los Días Oscuros hasta convertirse en el presidente más temido y calculador de la historia de Panem.</p>
@@ -264,8 +263,8 @@
 
     <!-- mapa de panem: en ordenador al pasar el raton (o con el teclado) aparece el logo y la ficha a la derecha.
          En movil se toca el distrito y la ficha sube desde abajo -->
-    <section id="mapa" class="mapa-panem relative flex min-h-svh flex-col justify-center px-6 pt-28 pb-16 sm:px-10 lg:px-16 lg:pt-24 lg:pb-10" aria-labelledby="mapaPanemTitle">
-      <header class="mx-auto mb-8 w-full max-w-7xl lg:mb-6">
+    <section id="mapa" class="mapa-panem relative flex min-h-svh flex-col justify-start px-6 pt-24 pb-16 sm:px-10 lg:justify-center lg:px-16 lg:pt-24 lg:pb-10" aria-labelledby="mapaPanemTitle">
+      <header class="mx-auto mb-6 w-full max-w-7xl">
         <h2 id="mapaPanemTitle" class="texto-oro font-capitolio text-[2.5rem] uppercase leading-none tracking-[0.04em] sm:text-5xl lg:text-[3.25rem]">El mapa de Panem</h2>
         <p class="mt-5 max-w-xl text-base leading-relaxed text-ceniza sm:text-lg">
           <span class="lg:hidden">Toca el mapa para ampliarlo y descubrir</span><span class="hidden lg:inline">Pasa el ratón por un distrito para descubrir</span> con qué industria sirve cada distrito al Capitolio.
